@@ -1,5 +1,6 @@
 import { Redis } from "@upstash/redis";
-import { fetchMealDetail } from "./meal-detail";
+import { fetchMealDetail, MealNotFoundError } from "./meal-detail";
+import { mealSlug } from "./menu-page";
 import type { MealDetail } from "./types";
 
 /**
@@ -136,8 +137,12 @@ async function writeCache(id: string, entry: CachedEntry): Promise<void> {
  * Üçü de yoksa hata fırlatır; çağıran taraf bunu "bilgi yok" olarak
  * göstermeli, asla "alerjen yok" olarak değil.
  */
-export async function getMealDetail(id: string): Promise<MealDetailResult> {
-    const cached = await readCache(id);
+export async function getMealDetail(
+    id: string,
+    name?: string | null
+): Promise<MealDetailResult> {
+    const cacheId = name ? mealSlug(name) || id : id;
+    const cached = await readCache(cacheId);
     const now = Date.now();
 
     if (cached && now - cached.fetchedAt < FRESH_MS) {
@@ -151,14 +156,15 @@ export async function getMealDetail(id: string): Promise<MealDetailResult> {
     try {
         const detail = await fetchMealDetail(id, {
             signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+            name,
         });
-        await writeCache(id, { detail, fetchedAt: now });
+        await writeCache(cacheId, { detail, fetchedAt: now });
         return { detail, fetchedAt: new Date(now).toISOString(), stale: false };
     } catch (error) {
-        if (cached) {
+        if (cached && !(error instanceof MealNotFoundError)) {
             // Site kapalı ama elimizde son bilinen veri var. Göstermek
             // göstermemekten iyi — yeter ki bayat olduğu söylensin.
-            console.error(`meal-detail upstream failed for id=${id}, serving stale:`, error);
+            console.error(`meal-detail upstream failed for id=${cacheId}, serving stale:`, error);
             return {
                 detail: cached.detail,
                 fetchedAt: new Date(cached.fetchedAt).toISOString(),

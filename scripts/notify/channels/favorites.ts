@@ -1,4 +1,4 @@
-import { and, eq, isNotNull } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import * as schema from "../../../lib/db/schema.js";
 import { LOW_CALORIE_THRESHOLD } from "../../../lib/constants.js";
 import { SITE_URL } from "../env.js";
@@ -52,7 +52,9 @@ export const favoritesChannel: NotificationChannel = {
         let skipped = 0;
         let failed = 0;
 
-        const todayMealIds = menu.meals.map((m) => m.id);
+        const mealKey = (name: string) =>
+            name.replace(/\s+/g, " ").trim().toLocaleUpperCase("tr-TR");
+        const todayMealsByKey = new Map(menu.meals.map((m) => [mealKey(m.name), m]));
 
         const subscribedUsers = await db
             .select({
@@ -86,33 +88,30 @@ export const favoritesChannel: NotificationChannel = {
 
                 const user = userResult[0];
 
-                // Kullanıcının favorilerini çek (meal_id'si olanlar)
+                // Kullanıcının favorilerini çek
                 const userFavorites = await db
-                    .select({ mealId: schema.favorites.mealId })
+                    .select({ mealName: schema.favorites.mealName })
                     .from(schema.favorites)
-                    .where(
-                        and(
-                            eq(schema.favorites.userId, sub.userId),
-                            isNotNull(schema.favorites.mealId)
-                        )
-                    );
+                    .where(eq(schema.favorites.userId, sub.userId));
 
                 if (userFavorites.length === 0) {
                     skipped++;
                     continue;
                 }
 
-                const matchedFavIds = userFavorites
-                    .filter((f) => f.mealId && todayMealIds.includes(f.mealId))
-                    .map((f) => f.mealId!);
+                const matchedKeys = new Set(
+                    userFavorites
+                        .map((f) => mealKey(f.mealName))
+                        .filter((key) => todayMealsByKey.has(key))
+                );
 
-                if (matchedFavIds.length === 0) {
+                if (matchedKeys.size === 0) {
                     skipped++;
                     continue;
                 }
 
                 let matchedMeals = menu.meals.filter((m) =>
-                    matchedFavIds.includes(m.id)
+                    matchedKeys.has(mealKey(m.name))
                 );
 
                 // Düşük kalori filtresi

@@ -15,6 +15,8 @@ export interface DayMenu {
   hasData: boolean;        // true = veri var, false = veri yok
   meals: Meal[];           // hasData=false ise boş array
   totalCalories: number;   // 797
+  calorieBasis?: "100g";
+  totalCaloriesWithOption?: number;
 }
 
 export interface Meal {
@@ -22,6 +24,7 @@ export interface Meal {
   name: string;            // "Ekşili Köfte"
   calories: number;        // 294
   category: MealCategory;  // "ana_yemek"
+  isOption?: boolean;
 
   // ── Alerjen zenginleştirmesi ──────────────────────────────────────
   // Hepsi OPSİYONEL: public/data'daki eski JSON dosyaları bu alanları

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import type { MenuData, Meal } from './types';
-import { fetchMealDetail } from './meal-detail';
+import { fetchMealDetail, MealNotFoundError } from './meal-detail';
 import { computeMealAllergens, normalizeIngredient } from './allergens';
 
 /**
@@ -20,6 +20,7 @@ export interface EnrichmentReport {
     failed: string[];
     /** Detay sayfası boş dönen ID'ler (placeholder kayıtlar: "BOŞ", "Meyve") */
     withoutIngredients: string[];
+    notOnCurrentPage: string[];
     /** Sözlükte bulunmayan malzeme → onu içeren yemek adları */
     unknownIngredients: Map<string, string[]>;
 }
@@ -66,14 +67,15 @@ function collectMealRefs(menuData: MenuData): Map<string, Meal[]> {
     return refs;
 }
 
-async function fetchWithRetry(id: string, timeoutMs: number) {
+async function fetchWithRetry(id: string, name: string | undefined, timeoutMs: number) {
     try {
-        return await fetchMealDetail(id, { signal: AbortSignal.timeout(timeoutMs) });
-    } catch {
+        return await fetchMealDetail(id, { signal: AbortSignal.timeout(timeoutMs), name });
+    } catch (error) {
+        if (error instanceof MealNotFoundError) throw error;
         // Tek deneme yetmez: geçici ağ hatası yüzünden alerjen bilgisi
         // düşmemeli. İkinci denemede de başarısızsa enrichmentFailed işaretlenir.
         await sleep(500);
-        return await fetchMealDetail(id, { signal: AbortSignal.timeout(timeoutMs) });
+        return await fetchMealDetail(id, { signal: AbortSignal.timeout(timeoutMs), name });
     }
 }
 
@@ -99,6 +101,7 @@ export async function enrichMenuData(
         enriched: 0,
         failed: [],
         withoutIngredients: [],
+        notOnCurrentPage: [],
         unknownIngredients: new Map(),
     };
 
@@ -115,8 +118,12 @@ export async function enrichMenuData(
 
                 let detail;
                 try {
-                    detail = await fetchWithRetry(id, timeoutMs);
-                } catch {
+                    detail = await fetchWithRetry(id, uniqueMeals.get(id), timeoutMs);
+                } catch (error) {
+                    if (error instanceof MealNotFoundError) {
+                        report.notOnCurrentPage.push(id);
+                        return;
+                    }
                     report.failed.push(id);
                     for (const meal of targets) {
                         meal.enrichmentFailed = true;
@@ -183,6 +190,9 @@ export function printEnrichmentReport(
         (report.withoutIngredients.length
             ? ` (id: ${report.withoutIngredients.join(', ')})`
             : ''));
+    if (report.notOnCurrentPage.length) {
+        log(`   - Bu ayın menüsünde olmadığı için dokunulmayan: ${report.notOnCurrentPage.length}`);
+    }
     log(`   - Çekilemeyen: ${report.failed.length}` +
         (report.failed.length ? ` (id: ${report.failed.join(', ')})` : ''));
 

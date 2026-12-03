@@ -173,6 +173,7 @@ function MealDetailContent({
     const [mealDetail, setMealDetail] = useState<MealDetailResponse | null>(null)
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+    const [notFound, setNotFound] = useState(false)
 
     // Model butonlarının grubu başlığına bu id ile bağlanıyor; sunucu ve
     // istemcide aynı olsun diye useId.
@@ -189,10 +190,17 @@ function MealDetailContent({
         async function fetchMealDetail() {
             setIsLoading(true)
             setError(null)
+            setNotFound(false)
 
             try {
-                const response = await fetch(`/api/meal/${mealId}`)
+                const response = await fetch(
+                    `/api/meal/${encodeURIComponent(mealId)}?name=${encodeURIComponent(mealName)}`
+                )
 
+                if (response.status === 404) {
+                    setNotFound(true)
+                    throw new Error('Bu yemeğin detayı şu an gösterilemiyor')
+                }
                 if (!response.ok) {
                     throw new Error('Yemek detayı yüklenemedi')
                 }
@@ -208,7 +216,7 @@ function MealDetailContent({
         }
 
         fetchMealDetail()
-    }, [mealId])
+    }, [mealId, mealName])
 
     /**
      * Malzeme listesi /api/meal/[id]'den gelir; menü JSON'undaki kopya burada
@@ -258,7 +266,11 @@ function MealDetailContent({
                     <AlertCircle className="h-12 w-12 text-destructive" />
                     <div className="text-center">
                         <p className="text-sm font-medium">{error}</p>
-                        <p className="text-xs text-muted-foreground mt-1">Lütfen daha sonra tekrar deneyin</p>
+                        <p className="text-xs text-muted-foreground mt-1 text-pretty">
+                            {notFound
+                                ? "Yemekhane yalnızca bu ayın menüsünü yayınlıyor; bu yemek bu ay menüde yer almıyor."
+                                : "Lütfen daha sonra tekrar deneyin"}
+                        </p>
                     </div>
                 </div>
                 {showsWarnings ? (
