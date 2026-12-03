@@ -5,7 +5,7 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "@/components/u
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { AiPromptGrid } from "@/components/ai-prompt-menu"
+import { AiPromptGrid, AiPromptGridSkeleton } from "@/components/ai-prompt-menu"
 import { AlertCircle, Info } from "lucide-react"
 import { useMediaQuery } from "../hooks/use-media-query"
 import Image from "next/image"
@@ -103,7 +103,7 @@ function GoogleImageSearchLink({ query }: { query: string }) {
             asChild
             size="sm"
             variant="outline"
-            className="absolute right-1.5 bottom-1.5 h-7 w-[35%] min-w-[5.5rem] justify-start gap-1.5 border-border/40 bg-background px-2 text-xs shadow-sm hover:bg-accent dark:bg-background dark:hover:bg-accent"
+            className="absolute right-1.5 bottom-1.5 h-7 w-[35%] min-w-[5.5rem] justify-start gap-1.5 bg-background px-2 text-xs shadow-sm hover:bg-accent dark:bg-background dark:hover:bg-accent"
         >
             <a
                 href={`https://www.google.com/search?q=${encodeURIComponent(query)}&tbm=isch`}
@@ -134,6 +134,33 @@ function GoogleImageSearchLink({ query }: { query: string }) {
                 </span>
             </a>
         </Button>
+    )
+}
+
+const INGREDIENT_SKELETON_WIDTHS = ["38%", "26%", "44%", "30%"]
+
+const AMOUNT_CELL = "pl-3 pr-8 md:pl-4 md:pr-10"
+
+function formatAmount(amount: number) {
+    return String(Math.round(amount * 100) / 100).replace(".", ",")
+}
+
+function formatUnit(unit: string) {
+    return unit.toLocaleLowerCase("tr-TR")
+}
+
+function IngredientsTableHead() {
+    return (
+        <thead className="bg-muted/50">
+            <tr>
+                <th className="w-full text-left text-xs font-medium text-muted-foreground px-3 md:px-4 py-2.5 md:py-2">
+                    Malzeme
+                </th>
+                <th className={`text-left text-xs font-medium text-muted-foreground py-2.5 md:py-2 ${AMOUNT_CELL}`}>
+                    Miktar
+                </th>
+            </tr>
+        </thead>
     )
 }
 
@@ -193,6 +220,7 @@ function MealDetailContent({
         return computeMealAllergens(ingredients.map((i) => i.name))
     }, [ingredients])
 
+
     const triggeringIngredients = useMemo(() => {
         const set = new Set<string>()
         if (!hasAllergenSelection) return set
@@ -251,9 +279,9 @@ function MealDetailContent({
     return (
         <div className="space-y-5 md:space-y-6">
             <div className="flex items-stretch gap-3 md:gap-4">
-                <div className="relative aspect-square w-2/5 shrink-0 self-start overflow-hidden rounded-lg bg-muted">
+                <div className="relative aspect-square w-2/5 shrink-0 self-start overflow-hidden rounded-xl bg-muted">
                     {isLoading ? (
-                        <Skeleton className="w-full h-full" />
+                        <Skeleton className="w-full h-full rounded-none" />
                     ) : mealDetail?.imageUrl ? (
                         <Image
                             src={mealDetail.imageUrl}
@@ -299,12 +327,7 @@ function MealDetailContent({
                             Yapay Zeka ile Yorumla
                         </h4>
                         {ingredientsLoading ? (
-                            <div className="grid grid-cols-2 gap-1.5">
-                                <Skeleton className="h-7" />
-                                <Skeleton className="h-7" />
-                                <Skeleton className="h-7" />
-                                <Skeleton className="h-7" />
-                            </div>
+                            <AiPromptGridSkeleton />
                         ) : (
                             <AiPromptGrid
                                 prompt={generateMealAiPrompt(displayName, displayCalories, ingredients, Boolean(mealDetail))}
@@ -347,26 +370,27 @@ function MealDetailContent({
             <div>
                 <h4 className="text-sm font-medium mb-3 md:mb-3 text-muted-foreground">İçindekiler</h4>
                 {ingredientsLoading ? (
-                    <div className="space-y-2">
-                        <Skeleton className="h-10 w-full" />
-                        <Skeleton className="h-10 w-full" />
-                        <Skeleton className="h-10 w-full" />
-                        <Skeleton className="h-10 w-full" />
-                        <Skeleton className="h-10 w-full" />
+                    <div className="border border-border rounded-lg overflow-hidden" aria-hidden="true">
+                        <table className="w-full">
+                            <IngredientsTableHead />
+                            <tbody>
+                                {INGREDIENT_SKELETON_WIDTHS.map((width, idx) => (
+                                    <tr key={idx} className="border-t border-border">
+                                        <td className="px-3 md:px-4 py-3 md:py-2.5">
+                                            <Skeleton className="my-[3px] h-3.5" style={{ width }} />
+                                        </td>
+                                        <td className={`py-3 md:py-2.5 ${AMOUNT_CELL}`}>
+                                            <Skeleton className="my-[3px] h-3.5 w-10" />
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
                 ) : ingredients && ingredients.length > 0 ? (
                     <div className="border border-border rounded-lg overflow-hidden">
                         <table className="w-full">
-                            <thead className="bg-muted/50">
-                                <tr>
-                                    <th className="text-left text-xs font-medium text-muted-foreground px-3 md:px-4 py-2.5 md:py-2">
-                                        Malzeme
-                                    </th>
-                                    <th className="text-right text-xs font-medium text-muted-foreground px-3 md:px-4 py-2.5 md:py-2">
-                                        Miktar
-                                    </th>
-                                </tr>
-                            </thead>
+                            <IngredientsTableHead />
                             <tbody>
                                 {ingredients.map((ingredient, idx) => {
                                     const isTrigger = triggeringIngredients.has(
@@ -382,10 +406,10 @@ function MealDetailContent({
                                             }
                                         >
                                             <td className="px-3 md:px-4 py-3 md:py-2.5 text-sm font-medium">
-                                                {ingredient.name}
+                                                {toTitleCase(ingredient.name)}
                                             </td>
-                                            <td className="px-3 md:px-4 py-3 md:py-2.5 text-sm text-muted-foreground text-right tabular-nums">
-                                                {ingredient.amount} {ingredient.unit}
+                                            <td className={`py-3 md:py-2.5 text-sm text-muted-foreground tabular-nums whitespace-nowrap ${AMOUNT_CELL}`}>
+                                                {formatAmount(ingredient.amount)} {formatUnit(ingredient.unit)}
                                             </td>
                                         </tr>
                                     )

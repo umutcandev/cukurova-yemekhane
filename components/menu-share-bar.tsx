@@ -2,10 +2,11 @@
 
 import { useState, useRef, useCallback } from "react"
 import { Button } from "@/components/ui/button"
-import { Download, Share2, Loader2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { toPng } from "html-to-image"
 import { getMealRole } from "@/lib/meal-role"
 import { getDayCalorieLevel } from "@/lib/calorie-level"
+import { toTitleCase } from "@/lib/utils"
 import {
     Dialog,
     DialogContent,
@@ -155,7 +156,7 @@ function ShareableMenuTemplate({ day, templateRef }: { day: MenuDay; templateRef
                                     fontWeight: "500",
                                     color: "#fafafa",
                                 }}>
-                                    {meal.name}
+                                    {toTitleCase(meal.name)}
                                 </span>
                                 {getMealRole(day.meals, idx) === "main" && (
                                     <span style={{
@@ -285,20 +286,16 @@ function ShareDialog({
                     <Button
                         variant="outline"
                         size="sm"
-                        className="gap-2"
                         onClick={onDownload}
                         disabled={!isImageReady}
                     >
-                        <Download className="h-4 w-4" />
                         Görseli İndir
                     </Button>
                     <Button
                         size="sm"
-                        className="gap-2"
                         onClick={onNativeShare}
                         disabled={!isImageReady}
                     >
-                        <Share2 className="h-4 w-4" />
                         Paylaş
                     </Button>
                 </DialogFooter>
@@ -434,10 +431,9 @@ export function MenuShareButton({ day }: MenuShareBarProps) {
                 size="sm"
                 variant="outline"
                 onClick={handleShareClick}
-                className="h-7 text-xs gap-1.5 px-2.5 border-border/40 transition-colors"
+                className="h-7 text-xs px-2.5 transition-colors"
                 title="Paylaş"
             >
-                <Share2 className="w-3.5 h-3.5" />
                 <span className="font-medium">Paylaş</span>
             </Button>
 

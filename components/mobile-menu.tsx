@@ -29,7 +29,7 @@ function ThemeToggleBar() {
     return (
         <div className="flex items-center justify-between h-12 px-1">
             <span className="text-base text-muted-foreground">Tema</span>
-            <div className="flex items-center gap-0.5 rounded-[11px] border border-border/60 bg-muted/30 p-0.5">
+            <div className="flex items-center gap-0.5 rounded-[calc(var(--radius-lg)+3px)] border border-border/60 bg-muted/30 p-0.5">
                 {options.map(({ value, icon: Icon }) => (
                     <button
                         key={value}
@@ -126,7 +126,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                                         </Button>
                                         <Button
                                             variant="outline"
-                                            className="w-full h-10 text-sm font-medium border-border/60"
+                                            className="w-full h-10 text-sm font-medium"
                                             asChild
                                         >
                                             <Link href="mailto:hi@umutcan.dev">
@@ -140,7 +140,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                                     <div className="mb-5">
                                         <Button
                                             variant="outline"
-                                            className="w-full h-10 text-sm font-medium border-border/60 mb-4"
+                                            className="w-full h-10 text-sm font-medium mb-4"
                                             asChild
                                         >
                                             <Link href="mailto:hi@umutcan.dev">

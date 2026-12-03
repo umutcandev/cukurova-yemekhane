@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { Search, ArrowUp01, ArrowUp10, ArrowUpAZ, ArrowUpZA, ArrowUp, ArrowDown, CornerDownLeft } from "lucide-react"
+import { toTitleCase } from "@/lib/utils"
 import {
     CommandDialog,
     CommandInput,
@@ -13,8 +14,6 @@ import {
 } from "@/components/ui/command"
 import { Kbd } from "@/components/ui/kbd"
 import { Button } from "@/components/ui/button"
-
-// ─── Türkçe Normalize ────────────────────────────────────────────────────────
 
 const TURKISH_MAP: Record<string, string> = {
     "ç": "c", "Ç": "c",
@@ -32,8 +31,6 @@ function normalizeTurkish(str: string): string {
         .replace(/[çÇğĞıIİöÖşŞüÜ]/g, (char) => TURKISH_MAP[char] || char)
 }
 
-// ─── Types ───────────────────────────────────────────────────────────────────
-
 interface MealDate {
     date: string
     dayName: string
@@ -46,8 +43,6 @@ interface MealSearchResult {
     dates: MealDate[]
 }
 
-// ─── Component ───────────────────────────────────────────────────────────────
-
 export function MenuSearchCommand({ compact }: { compact?: boolean }) {
     const [open, setOpen] = useState(false)
     const [meals, setMeals] = useState<MealSearchResult[]>([])
@@ -58,7 +53,6 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
 
     const router = useRouter()
 
-    // Ctrl+K / ⌘K kısayolu
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
@@ -70,7 +64,6 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
         return () => document.removeEventListener("keydown", handleKeyDown)
     }, [])
 
-    // Dialog açıldığında verileri fetch et (bir kez)
     useEffect(() => {
         if (open && !loaded && !loading) {
             setLoading(true)
@@ -89,20 +82,17 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
         }
     }, [open, loaded, loading])
 
-    // Dialog kapanınca query temizle
     const handleOpenChange = useCallback((value: boolean) => {
         setOpen(value)
         if (!value) setQuery("")
     }, [])
 
-    // Sonuca tıklanınca navigate et
     const handleSelect = useCallback((date: string) => {
         setOpen(false)
         setQuery("")
         router.push(`/?date=${date}`)
     }, [router])
 
-    // Filtreleme — Türkçe normalize
     const normalizedQuery = normalizeTurkish(query)
     const isTyping = normalizedQuery.length > 0 && normalizedQuery.length < 3
     const filtered = normalizedQuery.length >= 3
@@ -111,13 +101,11 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
         )
         : []
 
-    // Tarih formatlama
     const formatDate = (dateStr: string) => {
         const [y, m, d] = dateStr.split("-")
         return `${d}.${m}.${y}`
     }
 
-    // Sıralanmış sonuçlar — YYYY-MM-DD formatında string karşılaştırma (yıl→ay→gün)
     type FlatResult = { meal: MealSearchResult; d: MealDate }
     const sortedResults = useMemo(() => {
         const flat: FlatResult[] = filtered.flatMap((meal) =>
@@ -138,9 +126,6 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
         }
     }, [filtered, sortMode])
 
-
-
-
     const toggleDateSort = useCallback(() => {
         setSortMode((prev) => prev === "date-desc" ? "date-asc" : "date-desc")
     }, [])
@@ -151,7 +136,6 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
 
     return (
         <>
-            {/* Trigger Button — compact (1:1 ikon) veya geniş input */}
             {compact ? (
                 <Button variant="outline" size="icon-sm" onClick={() => setOpen(true)}>
                     <Search />
@@ -159,18 +143,17 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
             ) : (
                 <button
                     onClick={() => setOpen(true)}
-                    className="group flex items-center gap-1.5 h-8 rounded-md border border-input bg-background shadow-xs px-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 transition-all cursor-pointer w-full max-w-[200px] md:max-w-[240px] outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
+                    className="group flex items-center gap-1.5 h-8 rounded-md border border-foreground/10 bg-background px-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:hover:bg-input/50 transition-all cursor-pointer w-full max-w-[200px] md:max-w-[240px] outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]"
                 >
                     <Search className="h-3.5 w-3.5 shrink-0 opacity-60" />
                     <span className="flex-1 text-left text-xs truncate md:hidden">Arayın</span>
                     <span className="flex-1 text-left text-xs truncate hidden md:inline">Menüde arayın...</span>
-                    <Kbd className="inline-flex h-5 px-1.5 text-[10px] pointer-events-none">
-                        <span className="text-[10px]">⌘</span>K
+                    <Kbd className="h-3.5 min-w-0 gap-px rounded-[4px] px-1 text-[10px] leading-none pointer-events-none">
+                        <span>⌘</span>K
                     </Kbd>
                 </button>
             )}
 
-            {/* Command Dialog */}
             <CommandDialog
                 open={open}
                 onOpenChange={handleOpenChange}
@@ -251,7 +234,7 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
                                     className="flex flex-col items-start gap-0.5 py-2.5"
                                 >
                                     <div className="flex items-center gap-2 w-full">
-                                        <span className="font-medium text-sm">{meal.name}</span>
+                                        <span className="font-medium text-sm">{toTitleCase(meal.name)}</span>
                                         <span className="ml-auto text-xs text-muted-foreground">
                                             {meal.calories} kcal
                                         </span>
@@ -265,7 +248,6 @@ export function MenuSearchCommand({ compact }: { compact?: boolean }) {
                     )}
                 </CommandList>
 
-                {/* Footer — Navigate / Select / Esc */}
                 <div className="flex items-center justify-between border-t border-border px-3 py-2 text-xs text-muted-foreground">
                     <div className="flex items-center gap-3">
                         <span className="flex items-center gap-1">

@@ -6,18 +6,13 @@ import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
-function LikeIcon({ className }: { className?: string }) {
+function ThumbIcon({ down = false, className }: { down?: boolean; className?: string }) {
     return (
-        <svg viewBox="0 0 16 16" fill="currentColor" className={className}>
-            <path fillRule="evenodd" clipRule="evenodd" d="M6.89531 2.23972C6.72984 2.12153 6.5 2.23981 6.5 2.44315V5.25001C6.5 6.21651 5.7165 7.00001 4.75 7.00001H2.5V13.5H12.1884C12.762 13.5 13.262 13.1096 13.4011 12.5532L14.4011 8.55318C14.5984 7.76425 14.0017 7.00001 13.1884 7.00001H9.25H8.5V6.25001V3.51458C8.5 3.43384 8.46101 3.35807 8.39531 3.31114L6.89531 2.23972ZM5 2.44315C5 1.01975 6.6089 0.191779 7.76717 1.01912L9.26717 2.09054C9.72706 2.41904 10 2.94941 10 3.51458V5.50001H13.1884C14.9775 5.50001 16.2903 7.18133 15.8563 8.91698L14.8563 12.917C14.5503 14.1412 13.4503 15 12.1884 15H1.75H1V14.25V6.25001V5.50001H1.75H4.75C4.88807 5.50001 5 5.38808 5 5.25001V2.44315Z" />
-        </svg>
-    )
-}
-
-function DislikeIcon({ className }: { className?: string }) {
-    return (
-        <svg viewBox="0 0 16 16" fill="currentColor" className={className}>
-            <path fillRule="evenodd" clipRule="evenodd" d="M6.89531 13.7603C6.72984 13.8785 6.5 13.7602 6.5 13.5569V10.75C6.5 9.7835 5.7165 9 4.75 9H2.5V2.5H12.1884C12.762 2.5 13.262 2.89037 13.4011 3.44683L14.4011 7.44683C14.5984 8.23576 14.0017 9 13.1884 9H9.25H8.5V9.75V12.4854C8.5 12.5662 8.46101 12.6419 8.39531 12.6889L6.89531 13.7603ZM5 13.5569C5 14.9803 6.6089 15.8082 7.76717 14.9809L9.26717 13.9095C9.72706 13.581 10 13.0506 10 12.4854V10.5H13.1884C14.9775 10.5 16.2903 8.81868 15.8563 7.08303L14.8563 3.08303C14.5503 1.85882 13.4503 1 12.1884 1H1.75H1V1.75V9.75V10.5H1.75H4.75C4.88807 10.5 5 10.6119 5 10.75V13.5569Z" />
+        <svg viewBox="1.5 1.5 21 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+            <g transform={down ? "matrix(1 0 0 -1 0 24)" : undefined}>
+                <path d="M7.5 10.4 10.1 5.1C10.6 4 11.9 3.6 12.9 4.1 14 4.6 14.5 5.8 14.2 7L13.6 9.6H18C19.7 9.6 20.9 11.2 20.5 12.8L19.2 18.4C18.9 19.7 17.8 20.5 16.5 20.5H7.5" />
+                <rect x="3.5" y="10.4" width="4" height="10.1" rx="1.6" />
+            </g>
         </svg>
     )
 }
@@ -194,13 +189,13 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
                 onClick={() => handleReaction("like")}
                 aria-label="Beğen"
                 className={cn(
-                    "h-6 px-1 has-[>svg]:px-1 gap-1 text-xs rounded-md border border-border/40",
+                    "h-6 min-w-6 px-1 has-[>svg]:px-1 gap-1 text-xs rounded-md border border-foreground/10",
                     userAction === "like"
                         ? "bg-green-500/10 border-green-500/50 text-green-600 dark:text-green-400 hover:bg-green-500/15 hover:text-green-600 dark:hover:text-green-400"
                         : "bg-muted/30 text-muted-foreground hover:bg-muted/50 hover:text-green-600 dark:hover:text-green-400"
                 )}
             >
-                <LikeIcon className="size-3.5 shrink-0" />
+                <ThumbIcon className="size-3.5 shrink-0" />
                 <AnimatedNumber value={likeCount ?? 0} />
             </Button>
 
@@ -210,13 +205,13 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
                 onClick={() => handleReaction("dislike")}
                 aria-label="Beğenme"
                 className={cn(
-                    "h-6 px-1 has-[>svg]:px-1 gap-1 text-xs rounded-md border border-border/40",
+                    "h-6 min-w-6 px-1 has-[>svg]:px-1 gap-1 text-xs rounded-md border border-foreground/10",
                     userAction === "dislike"
                         ? "bg-red-500/10 border-red-500/50 text-red-600 dark:text-red-400 hover:bg-red-500/15 hover:text-red-600 dark:hover:text-red-400"
                         : "bg-muted/30 text-muted-foreground hover:bg-muted/50 hover:text-red-600 dark:hover:text-red-400"
                 )}
             >
-                <DislikeIcon className="size-3.5 shrink-0" />
+                <ThumbIcon down className="size-3.5 shrink-0" />
                 <AnimatedNumber value={dislikeCount ?? 0} />
             </Button>
         </div>

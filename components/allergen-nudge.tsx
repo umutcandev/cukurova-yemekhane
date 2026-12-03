@@ -54,7 +54,7 @@ export function CalorieNudgeBadge({
                 "focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-[3px]",
                 active
                     ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "bg-secondary/50 text-muted-foreground hover:bg-secondary/70"
+                    : "bg-foreground/[0.06] text-muted-foreground hover:bg-foreground/[0.09] dark:bg-secondary/50 dark:hover:bg-secondary/70"
             )}
         >
             <AnimatePresence initial={false} mode="popLayout">

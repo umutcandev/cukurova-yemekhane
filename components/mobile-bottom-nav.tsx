@@ -72,10 +72,15 @@ export function MobileBottomNav({
     }
 
     const formatLastUpdated = (dateString: string): string => {
-        return new Date(dateString).toLocaleDateString("tr-TR", {
+        const updated = new Date(dateString)
+        const dayKey = (date: Date) => date.toLocaleDateString("en-CA", { timeZone: "Europe/Istanbul" })
+        const now = Date.now()
+        if (dayKey(updated) === dayKey(new Date(now))) return "Bugün"
+        if (dayKey(updated) === dayKey(new Date(now - 86_400_000))) return "Dün"
+        return updated.toLocaleDateString("tr-TR", {
             year: "numeric",
-            month: "numeric",
-            day: "numeric",
+            month: "2-digit",
+            day: "2-digit",
             timeZone: "Europe/Istanbul",
         })
     }

@@ -46,7 +46,6 @@ export function MessageInput({
     const [mentionQuery, setMentionQuery] = useState("")
     const [mentionVisible, setMentionVisible] = useState(false)
 
-    // Refs to avoid stale closures in handleMentionSelect — prevents re-creating callback on every keystroke
     const valueRef = useRef(value)
     valueRef.current = value
     const mentionQueryRef = useRef(mentionQuery)
@@ -54,8 +53,6 @@ export function MessageInput({
 
     const handleMentionSelect = useCallback((user: { id: string; name: string | null; image: string | null }) => {
         const name = (user.name || "Anonim").replace(/ /g, "\u00A0")
-        // Find the last @ + query in the value and replace it with @Name
-        // Non-breaking spaces keep multi-word names as a single token for badge rendering
         const currentValue = valueRef.current
         const currentQuery = mentionQueryRef.current
         const atIndex = currentValue.lastIndexOf("@" + currentQuery)
@@ -79,7 +76,6 @@ export function MessageInput({
             onChange(newValue)
         }
 
-        // Detect @ mention pattern
         const cursorPos = e.target.selectionStart || 0
         const textBeforeCursor = newValue.slice(0, cursorPos)
         const atMatch = textBeforeCursor.match(/@(\S{0,20})$/)
@@ -102,7 +98,6 @@ export function MessageInput({
     }
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-        // Mention popover açıkken keyboard olaylarını popover yönetir
         if (mentionVisible && (e.key === "ArrowDown" || e.key === "ArrowUp" || e.key === "Enter")) {
             return
         }
@@ -132,7 +127,6 @@ export function MessageInput({
     return (
         <div className={wrapperClass}>
             <div className="relative">
-                {/* Mention popover — outside overflow-hidden container */}
                 <MentionPopover
                     query={mentionQuery}
                     visible={mentionVisible}
@@ -141,8 +135,7 @@ export function MessageInput({
                     isMobile={isMobile}
                 />
 
-                <div className="rounded-xl border border-border/40 bg-muted/30 overflow-hidden">
-                    {/* Image chip */}
+                <div className="rounded-[calc(var(--radius-md)+11px)] border border-border/40 bg-muted/30 overflow-hidden">
                     {showImageChip && (
                         <div className="px-3 pt-2.5 pb-0">
                             <div className="inline-flex items-center gap-1.5 bg-muted border border-border/40 rounded-full px-2.5 py-1 text-xs text-muted-foreground max-w-[220px]">
@@ -163,7 +156,6 @@ export function MessageInput({
                         </div>
                     )}
 
-                    {/* Textarea */}
                     <textarea
                         ref={textareaRef}
                         autoFocus={mode === "reply"}
@@ -176,9 +168,7 @@ export function MessageInput({
                         className="w-full resize-none bg-transparent px-3 pt-2.5 pb-1.5 text-sm placeholder:text-muted-foreground/50 focus:outline-none"
                     />
 
-                {/* Bottom toolbar */}
-                <div className="flex items-center justify-between px-3 pb-2.5">
-                    {/* Left: image upload */}
+                <div className="flex items-center justify-between px-2.5 pb-2.5">
                     <div>
                         <input
                             ref={fileInputRef}
@@ -202,7 +192,6 @@ export function MessageInput({
                         )}
                     </div>
 
-                    {/* Right: char counter + send button */}
                     <div className="flex items-center gap-3">
                         <span className={`text-[11px] tabular-nums ${
                             value.length >= charLimit
@@ -217,7 +206,7 @@ export function MessageInput({
                             size="sm"
                             onClick={onSend}
                             disabled={sending || imageLoading || !hasContent}
-                            className="h-7 px-3 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium rounded-lg"
+                            className="h-7 px-3 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-medium rounded-md"
                         >
                             {(sending || imageLoading) ? (
                                 <span className="flex items-center gap-[3px]">

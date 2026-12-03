@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ChevronRight, Bookmark, MessageSquare, Brain, MoreHorizontal } from "lucide-react"
+import { ChevronRight, Bookmark, MoreHorizontal } from "lucide-react"
 import { motion } from "framer-motion"
 import {
     Table,
@@ -34,7 +34,7 @@ import {
     NUDGE_HOLD_MS,
     NUDGE_MORPH_DELAY_MS,
 } from "@/components/allergen-nudge"
-import { AiPromptMenu } from "@/components/ai-prompt-menu"
+import { AiModelCycleIcon, AiPromptMenu } from "@/components/ai-prompt-menu"
 import { useAllergenPreferences } from "@/hooks/use-allergen-preferences"
 import { useAllergenNudge } from "@/hooks/use-allergen-nudge"
 import type { AllergenHit, DietFlags } from "@/lib/allergens"
@@ -45,15 +45,8 @@ const CALORIE_DOT_CLASSES = { low: "bg-green-500", mid: "bg-amber-500", high: "b
 
 function KcalIcon({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 227 230" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-            <g clipPath="url(#clip0_77_65)">
-                <path d="M122.597 14.501C145.256 34.2684 185.189 77.9937 185.189 139.742C185.189 168.952 173.351 194.149 155.736 209.625C151.01 189.225 134.721 172.987 113.595 172.987C92.4689 172.987 76.1785 189.225 71.4521 209.625C53.8381 194.149 42 168.952 42 139.742C42 116.884 51.5247 98.2872 57.8594 88.4932C57.9048 88.5158 57.9578 88.5475 58.0166 88.5928L58.8711 89.25V89.251C78.1026 104.046 103.749 97.4523 115.833 76.541V76.54C120.279 68.8451 122.595 59.9165 122.595 50.8691V14.5713C122.595 14.5467 122.596 14.5232 122.597 14.501Z" stroke="currentColor" strokeWidth="20" />
-            </g>
-            <defs>
-                <clipPath id="clip0_77_65">
-                    <rect width="227" height="230" fill="white" />
-                </clipPath>
-            </defs>
+        <svg viewBox="1.5 1.5 21 21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+            <path d="M12 2.75C12.5 5.4 14.3 7.5 16.3 9.3C18.2 11 19.25 12.9 19.25 15.1C19.25 19 16 21.25 12 21.25C8 21.25 4.75 19 4.75 15.1C4.75 13.4 5.4 11.8 6.6 10.6C6.8 12.3 8 13.5 9.5 13.5C10.9 13.5 11.9 12.5 11.9 11.1C11.9 10.2 11.5 9.5 11 8.6C10.1 6.9 10.4 4.8 12 2.75Z" />
         </svg>
     )
 }
@@ -188,23 +181,23 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
 
     return (
         <Card className="bg-card overflow-hidden gap-0">
-            <div className="bg-muted/20 px-3 py-2 border-b border-border/40 flex items-center justify-between gap-2">
+            <div className="bg-muted/50 dark:bg-muted/20 px-3 pt-1.5 pb-2.5 border-b border-border/60 dark:border-border/40 flex items-center justify-between gap-2">
                 <div className="flex-1 min-w-0 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, black 85%, transparent)' }}>
                     <div className="flex items-center gap-2 whitespace-nowrap">
                         <h2 className="text-lg font-medium text-foreground tracking-tight">
                             {formatDayName(day.date)}
                         </h2>
-                        <Badge variant="secondary" className="tabular-nums font-normal text-[10px] h-5 px-2 text-muted-foreground bg-secondary/50 shrink-0">
+                        <Badge variant="secondary" className="tabular-nums font-normal text-[10px] h-5 px-2 text-muted-foreground bg-foreground/[0.06] dark:bg-secondary shrink-0">
                             {formatDateShort(day.date)}
                         </Badge>
                     </div>
                     {!noData && (
-                        <p className="text-xs text-muted-foreground/60 leading-none mt-0.5">
+                        <p className="text-xs text-muted-foreground/60 leading-4">
                             Yemek verileri son dakika değiştirilmiş olabilir.
                         </p>
                     )}
                 </div>
-                <div className={cn("shrink-0", noData && "opacity-20")} inert={noData || undefined}>
+                <div className={cn("mt-1 shrink-0", noData && "opacity-20")} inert={noData || undefined}>
                     <LikeDislikeButtons menuDate={day.date} />
                 </div>
             </div>
@@ -231,12 +224,12 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                                             />
                                             {toTitleCase(meal.name)}
                                             {getMealRole(day.meals, idx) === "main" && (
-                                                <Badge variant="secondary" className="font-normal text-[10px] h-5 px-2 text-muted-foreground bg-secondary/50 shrink-0">
+                                                <Badge variant="secondary" className="font-normal text-[10px] h-5 px-2 text-muted-foreground bg-foreground/[0.06] dark:bg-secondary/50 shrink-0">
                                                     Ana Yemek
                                                 </Badge>
                                             )}
                                             {getMealRole(day.meals, idx) === "option" && (
-                                                <Badge variant="secondary" className="font-normal text-[10px] h-5 px-2 text-muted-foreground bg-secondary/50 shrink-0">
+                                                <Badge variant="secondary" className="font-normal text-[10px] h-5 px-2 text-muted-foreground bg-foreground/[0.06] dark:bg-secondary/50 shrink-0">
                                                     Seçenek
                                                 </Badge>
                                             )}
@@ -265,9 +258,6 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                                                 </DropdownMenuTrigger>
                                                 <DropdownMenuContent align="end" className="w-48">
                                                     <DropdownMenuLabel className="text-xs font-medium">İşlemi Seçin</DropdownMenuLabel>
-                                                    <p className="px-2 pb-1.5 text-[12px] text-muted-foreground/60 leading-tight">
-                                                        Yapmak istediğiniz işlemi seçin.
-                                                    </p>
                                                     <DropdownMenuItem asChild>
                                                         <motion.button
                                                             className="cursor-pointer group w-full"
@@ -305,17 +295,16 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                 </div>
             )}
 
-            <div className={cn("border-t border-border/40 bg-muted/50 px-3 py-2 flex items-center justify-between gap-2", noData && "opacity-20")} inert={noData || undefined}>
+            <div className={cn("border-t border-border/60 dark:border-border/40 bg-muted/80 dark:bg-muted/50 px-3 py-2 flex items-center justify-between gap-2", noData && "opacity-20")} inert={noData || undefined}>
                 <div className="flex items-center gap-1.5">
                     <Button
                         size="sm"
                         variant="outline"
-                        className="h-7 text-xs gap-1.5 px-2.5 border-border/40"
+                        className="h-7 text-xs gap-1.5 px-2.5"
                         onClick={() => setShowComments(true)}
                         aria-label="Yorumlar"
                         title="Yorumlar"
                     >
-                        <MessageSquare className="w-3.5 h-3.5" />
                         <span className="font-medium">Yorumlar</span>
                         {commentCount === null ? (
                             <span className="h-4 w-6 rounded bg-muted-foreground/20 animate-pulse" />
@@ -334,10 +323,10 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                             suppressHydrationWarning
                             size="sm"
                             variant="outline"
-                            className="h-7 w-7 p-0 border-border/40 transition-colors"
+                            className="h-7 w-7 p-0 transition-colors"
                             title="Menüyü yapay zekaya yorumlat"
                         >
-                            <Brain className="w-3.5 h-3.5" />
+                            <AiModelCycleIcon className="w-3.5 h-3.5" />
                         </Button>
                     </AiPromptMenu>
 
@@ -347,12 +336,10 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                                 suppressHydrationWarning
                                 size="sm"
                                 variant="outline"
-                                className="h-7 w-7 p-0 border-border/40 transition-colors"
+                                className="h-7 w-7 p-0 transition-colors"
                                 title="Toplam Kalori"
                             >
-                                <KcalIcon
-                                    className={`w-3.5 h-3.5`}
-                                />
+                                <KcalIcon className="size-3.5" />
                             </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" className="w-56">

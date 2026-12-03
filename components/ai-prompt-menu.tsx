@@ -1,6 +1,7 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useEffect, useState } from "react"
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { ChevronRight } from "lucide-react"
 import {
     DropdownMenu,
@@ -10,6 +11,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
 function ChatGptIcon({ className }: { className?: string }) {
@@ -33,6 +35,14 @@ function ClaudeBrandIcon({ className }: { className?: string }) {
     )
 }
 
+function GeminiIcon({ className }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+            <path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
+        </svg>
+    )
+}
+
 function GrokIcon({ className }: { className?: string }) {
     return (
         <svg viewBox="0 0 512 492" fill="currentColor" className={className}>
@@ -52,6 +62,12 @@ function PerplexityIcon({ className }: { className?: string }) {
 const MODELS = [
     { key: "chatgpt", label: "ChatGPT", Icon: ChatGptIcon, url: (q: string) => `https://chat.openai.com/?q=${q}` },
     { key: "claude", label: "Claude", Icon: ClaudeBrandIcon, url: (q: string) => `https://claude.ai/new?q=${q}` },
+    {
+        key: "gemini",
+        label: "Gemini",
+        Icon: GeminiIcon,
+        url: (q: string) => `https://www.google.com/search?udm=50&aep=1&q=${q}`,
+    },
     { key: "grok", label: "Grok", Icon: GrokIcon, url: (q: string) => `https://x.com/i/grok?text=${q}` },
     {
         key: "perplexity",
@@ -61,18 +77,80 @@ const MODELS = [
     },
 ] as const
 
+const FIRST_LOOP_INTERVAL_MS = 3000
+const SETTLED_INTERVAL_MS = 10000
+
+export function AiModelCycleIcon({ className }: { className?: string }) {
+    const [index, setIndex] = useState(0)
+    const [settled, setSettled] = useState(false)
+    const reduceMotion = useReducedMotion()
+
+    useEffect(() => {
+        const timer = setTimeout(
+            () => {
+                const next = (index + 1) % MODELS.length
+                if (next === 0) setSettled(true)
+                setIndex(next)
+            },
+            settled ? SETTLED_INTERVAL_MS : FIRST_LOOP_INTERVAL_MS,
+        )
+        return () => clearTimeout(timer)
+    }, [index, settled])
+
+    const { key, Icon } = MODELS[index]
+    const hidden = reduceMotion
+        ? { opacity: 0 }
+        : { opacity: 0, scale: 0.6, filter: "blur(2px)" }
+
+    return (
+        <span className={cn("relative inline-flex", className)} aria-hidden="true">
+            <AnimatePresence initial={false}>
+                <motion.span
+                    key={key}
+                    className="absolute inset-0 flex items-center justify-center"
+                    initial={{ ...hidden, y: reduceMotion ? 0 : 6 }}
+                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
+                    exit={{ ...hidden, y: reduceMotion ? 0 : -6 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                >
+                    <Icon className="size-full" />
+                </motion.span>
+            </AnimatePresence>
+        </span>
+    )
+}
+
+const GRID_CLASSES =
+    "-m-1 flex snap-x scroll-px-1 scroll-fade-x gap-1.5 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+
+export function AiPromptGridSkeleton({ className }: { className?: string }) {
+    return (
+        <div className={cn(GRID_CLASSES, "overflow-x-hidden", className)} aria-hidden="true">
+            {MODELS.map(({ key, label }) => (
+                <Skeleton
+                    key={key}
+                    className="inline-flex h-7 shrink-0 items-center gap-1.5 border border-transparent px-2.5 text-xs"
+                >
+                    <span className="size-3.5 shrink-0" />
+                    <span className="invisible whitespace-nowrap font-medium">{label}</span>
+                </Skeleton>
+            ))}
+        </div>
+    )
+}
+
 export function AiPromptGrid({ prompt, className }: { prompt: string; className?: string }) {
     const encoded = encodeURIComponent(prompt)
 
     return (
-        <div className={cn("grid grid-cols-2 gap-1.5", className)}>
+        <div className={cn(GRID_CLASSES, className)}>
             {MODELS.map(({ key, label, Icon, url }) => (
                 <Button
                     key={key}
                     asChild
                     size="sm"
                     variant="outline"
-                    className="h-7 justify-start gap-1.5 px-2 text-xs border-border/40"
+                    className="h-7 shrink-0 snap-start gap-1.5 px-2 text-xs"
                 >
                     <a
                         href={url(encoded)}
@@ -81,7 +159,7 @@ export function AiPromptGrid({ prompt, className }: { prompt: string; className?
                         title={`${label} ile yorumlat`}
                     >
                         <Icon className="size-3.5 shrink-0 text-foreground/80" />
-                        <span className="truncate font-medium">{label}</span>
+                        <span className="whitespace-nowrap font-medium">{label}</span>
                     </a>
                 </Button>
             ))}
