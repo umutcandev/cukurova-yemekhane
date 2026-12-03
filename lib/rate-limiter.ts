@@ -118,6 +118,20 @@ export async function checkRateLimit(
     return checkInMemory(`${prefix}:${identifier}`, maxRequests);
 }
 
+/**
+ * Okuma uçları için limit anahtarı. Giriş yapmış kullanıcı kendi kotasını
+ * kullanır; kampüs Wi-Fi'ı gibi tek IP'yi paylaşan herkesin aynı kotaya
+ * sıkışmaması için IP yalnızca anonim istekte devreye girer.
+ */
+export function rateLimitIdentity(headers: Headers, userId?: string | null): string {
+    if (userId) return `user:${userId}`;
+    const ip =
+        headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+        headers.get("x-real-ip") ||
+        "anonymous";
+    return `ip:${ip}`;
+}
+
 // Tarih formatı doğrulama (YYYY-MM-DD)
 export function isValidDateFormat(dateStr: string): boolean {
     const regex = /^\d{4}-\d{2}-\d{2}$/;

@@ -4,7 +4,7 @@ import { db } from "@/lib/db/index";
 import { comments, users, commentReactions, notifications } from "@/lib/db/schema";
 import { eq, asc, desc, gt, lt, and, count, isNull, inArray, sql } from "drizzle-orm";
 import { auth } from "@/lib/auth";
-import { checkRateLimit, isValidDateFormat } from "@/lib/rate-limiter";
+import { checkRateLimit, isValidDateFormat, rateLimitIdentity } from "@/lib/rate-limiter";
 import { containsBadWord } from "@/lib/wordlist";
 import { PHOTO_UPLOAD_ENABLED } from "@/lib/feature-flags";
 import { getTurkeyDate } from "@/lib/date-utils";
@@ -161,13 +161,10 @@ function toCommentRow(raw: RawCommentRow): CommentRow {
 // GET /api/comments?menuDate=2025-12-30&limit=20&before=<id>&after=<id>
 export async function GET(request: NextRequest) {
     try {
-        // IP-based rate limiting for GET requests
-        const headersList = await headers();
-        const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim()
-            || headersList.get("x-real-ip")
-            || "anonymous";
+        const session = await auth();
+        const currentUserId = session?.user?.id ?? null;
 
-        const getRateLimit = await checkRateLimit(ip, {
+        const getRateLimit = await checkRateLimit(rateLimitIdentity(await headers(), currentUserId), {
             prefix: "comments-get",
             maxRequests: GET_RATE_LIMIT,
         });
@@ -204,10 +201,6 @@ export async function GET(request: NextRequest) {
         }
 
         const limit = Math.min(parseInt(limitParam || "20", 10) || 20, 50);
-
-        // Get current user for reaction data
-        const session = await auth();
-        const currentUserId = session?.user?.id ?? null;
 
         // afterId modunda: polling — o ID'den sonraki tüm yeni yorumlar (flat, parentId dahil)
         if (afterId) {
