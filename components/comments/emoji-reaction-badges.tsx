@@ -23,7 +23,6 @@ export function EmojiReactionBadges({
     const emojiKeys = Object.keys(reactions).filter((k) => reactions[k] > 0)
     if (emojiKeys.length === 0) return null
 
-    // Sort by the order defined in COMMENT_EMOJIS
     const order: string[] = COMMENT_EMOJIS.map((e) => e.key)
     const sorted = emojiKeys.sort((a, b) => order.indexOf(a) - order.indexOf(b))
 
@@ -41,7 +40,7 @@ export function EmojiReactionBadges({
                             }
                             onToggleReaction(commentId, key)
                         }}
-                        className={`inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 rounded-full leading-none select-none transition-colors border flex-shrink-0 ${
+                        className={`inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded-full leading-none select-none transition-colors border flex-shrink-0 ${
                             isOwn
                                 ? "bg-primary/10 border-primary/30 text-primary"
                                 : "bg-muted/60 border-border/20 text-muted-foreground hover:bg-muted/80"

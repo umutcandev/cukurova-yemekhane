@@ -2,15 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getMealDetail } from '@/lib/meal-detail-cache';
 import { MealNotFoundError } from '@/lib/meal-detail';
 
-/**
- * Önbellek lib/meal-detail-cache.ts'te (15 dk taze + son bilinen iyi kayıt).
- *
- * Burada bir `export const revalidate` YOK ve olmamalı: route dinamik
- * (params + NextRequest) olduğu için Next onu yok sayardı — eskiden duran
- * `revalidate = 86400` satırı hiçbir şey yapmıyor, sadece okuyanı yanıltıyordu.
- * Tazelik politikası tek yerde, önbellek modülünde.
- */
-
 const MAX_NAME_LENGTH = 200;
 
 export async function GET(
@@ -23,7 +14,6 @@ export async function GET(
     try {
         const { detail, fetchedAt, stale } = await getMealDetail(id, name);
 
-        // stale=true → veri son bilinen kayıttan geliyor; UI bunu etiketlemeli.
         return NextResponse.json({ ...detail, fetchedAt, stale });
     } catch (error) {
         if (error instanceof MealNotFoundError) {

@@ -1,1 +1,1 @@
-export const LOW_CALORIE_THRESHOLD = 150;
+export const LOW_CALORIE_THRESHOLD = 100;

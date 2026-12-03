@@ -4,18 +4,14 @@ import { Header } from "@/components/header"
 import { Button } from "@/components/ui/button"
 import { INDEXABLE_ROUTES, absoluteUrl } from "@/lib/site"
 
-/**
- * Gerçek HTTP 404 döner. Gövdede site haritası ve makine okunur kaynaklar
- * duruyor ki hem kullanıcı hem ajan buradan devam edebilsin.
- */
 export default function NotFound() {
     return (
         <main className="min-h-screen bg-background">
             <Header />
 
             <div className="container mx-auto px-4 py-6 md:py-8 max-w-2xl">
-                <p className="font-mono text-xs text-muted-foreground/70">404</p>
-                <h1 className="mt-2 text-lg font-semibold text-foreground">
+                <p className="tabular-nums text-xs text-muted-foreground/70">404</p>
+                <h1 className="mt-2 text-lg font-medium text-foreground">
                     Sayfa bulunamadı
                 </h1>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
@@ -28,7 +24,7 @@ export default function NotFound() {
                 </Button>
 
                 <section className="mt-8 space-y-3">
-                    <h2 className="text-base font-semibold text-foreground">Site haritası</h2>
+                    <h2 className="text-base font-medium text-foreground">Site haritası</h2>
                     <ul className="space-y-1.5">
                         {INDEXABLE_ROUTES.map((route) => (
                             <li key={route.path}>
@@ -44,7 +40,7 @@ export default function NotFound() {
                 </section>
 
                 <section className="mt-8 space-y-3">
-                    <h2 className="text-base font-semibold text-foreground">
+                    <h2 className="text-base font-medium text-foreground">
                         Makine okunur kaynaklar
                     </h2>
                     <ul className="space-y-1.5 text-sm text-muted-foreground">

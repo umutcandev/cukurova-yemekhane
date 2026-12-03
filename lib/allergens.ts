@@ -1,40 +1,19 @@
-/**
- * Alerjen etiketleme motoru.
- *
- * ÜRÜN SÖZLEŞMESİ — bu dosyayı değiştirirken ihlal etme:
- * Sistem asla "bu yemek senin için güvenli" demez. Yalnızca tek yönlü bir uyarı
- * motorudur: "bunda X var / olabilir" der, "bunda X yok" demez. Bu yüzden
- * Confidence tipinde bilinçli olarak "yok" değeri yoktur.
- *
- * Veri kaynağı yemekhanenin yayınladığı MUTFAK REÇETESİDİR, gıda etiketi değil.
- * Bileşik/hazır ürünler (puding, margarin, bulyon, pane...) alt malzemelerine
- * ayrılmıyor; bu yüzden "muhtemel" seviyesi zorunlu. Şüphede kalınan her
- * malzemede "muhtemel" seçilir — yanlış pozitif kullanıcıyı rahatsız eder,
- * yanlış negatif hastaneye gönderir.
- */
-
-/** Türk Gıda Kodeksi / EU 14 alerjen listesi */
 export type AllergenId =
-  | "gluten" // Gluten içeren tahıllar
-  | "sut" // Süt ve süt ürünleri (laktoz dahil)
+  | "gluten"
+  | "sut"
   | "yumurta"
   | "susam"
-  | "sert_kabuklu" // Ceviz, fındık, badem, antep fıstığı, çam fıstığı...
+  | "sert_kabuklu"
   | "yerfistigi"
   | "soya"
   | "balik"
-  | "kabuklu_deniz" // Kabuklu deniz hayvanları (crustacea)
-  | "yumusakca" // Yumuşakçalar (mollusca)
-  | "sulfit" // SO2 / sülfitler (>10 mg/kg)
+  | "kabuklu_deniz"
+  | "yumusakca"
+  | "sulfit"
   | "hardal"
   | "kereviz"
   | "lupen";
 
-/**
- * "kesin"    → malzeme adı alerjeni doğrudan içeriyor
- * "muhtemel" → bileşik/hazır ürün; içerebilir ama reçeteden görünmüyor
- * NOT: bilinçli olarak "yok" değeri YOKTUR.
- */
 export type Confidence = "kesin" | "muhtemel";
 
 export type AllergenMap = Partial<Record<AllergenId, Confidence>>;
@@ -42,7 +21,6 @@ export type AllergenMap = Partial<Record<AllergenId, Confidence>>;
 export interface AllergenHit {
   id: AllergenId;
   confidence: Confidence;
-  /** Bu alerjeni tetikleyen malzeme adları — UI'da "neden" göstermek için */
   from: string[];
 }
 
@@ -63,7 +41,6 @@ export const ALLERGEN_LABELS: Record<AllergenId, string> = {
   lupen: "Lüpen",
 };
 
-/** UI'da sabit sıra — Object.keys sırasına güvenme */
 export const ALLERGEN_ORDER: AllergenId[] = [
   "gluten",
   "sut",
@@ -81,31 +58,12 @@ export const ALLERGEN_ORDER: AllergenId[] = [
   "lupen",
 ];
 
-/**
- * Kullanıcıya gösterilen güven ifadesi. "muhtemel" hiçbir zaman "muhtemel"
- * diye gösterilmez — "içerebilir" daha anlaşılır ve daha uyarıcı.
- */
 export const CONFIDENCE_LABELS: Record<Confidence, string> = {
   kesin: "kesin",
   muhtemel: "içerebilir",
 };
 
-/**
- * Malzeme → alerjen sözlüğü.
- *
- * `{}` = "bakıldı, alerjen tespit edilmedi".
- * Sözlükte BULUNMAYAN token ise "bilinmiyor" demektir ve yemeği "eksik veri"
- * durumuna düşürür. Bu ikisi kesinlikle karıştırılmamalıdır.
- *
- * Anahtarlar burada okunabilirlik için ham hâlleriyle yazılır; eşleştirme
- * aşağıdaki INGREDIENT_ALLERGEN_LOOKUP üzerinden normalize edilmiş anahtarla
- * yapılır (bkz. buildLookup).
- *
- * Kapsam: 2026-09-06 tarihinde ölçülen 139 benzersiz malzeme adı
- * (örneklemler: repo public/data ID'leri, id 1..260, ID kümeleri 261..8430).
- */
 export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
-  // ── GLUTEN (kesin) ─────────────────────────────────────────────────
   UN: { gluten: "kesin" },
   "EKMEK SOMUN": { gluten: "kesin" },
   "EKMEK ROLL": { gluten: "kesin" },
@@ -115,7 +73,7 @@ export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
   "ARPA ŞEHRİYE": { gluten: "kesin" },
   İRMİK: { gluten: "kesin" },
   BULGUR: { gluten: "kesin" },
-  DÖĞME: { gluten: "kesin" }, // buğday dövmesi
+  DÖĞME: { gluten: "kesin" },
   YUFKA: { gluten: "kesin" },
   MANTI: { gluten: "kesin", yumurta: "muhtemel" },
   "TAŞ KADAYIF": { gluten: "kesin" },
@@ -127,34 +85,29 @@ export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
   "PİLİÇ PANE": { gluten: "kesin", yumurta: "muhtemel", soya: "muhtemel" },
   "BALIK PANE": {
     balik: "kesin",
-    gluten: "kesin", // galeta unu kaplama
+    gluten: "kesin",
     yumurta: "muhtemel",
     soya: "muhtemel",
   },
-  "İÇLİ KÖFTE (3 Adet)": { gluten: "kesin" }, // bulgur + irmik
+  "İÇLİ KÖFTE (3 Adet)": { gluten: "kesin" },
   "CEVİZLİ BAKLAVA": {
-    gluten: "kesin", // yufka
-    sert_kabuklu: "kesin", // ceviz
-    sut: "muhtemel", // tereyağ
+    gluten: "kesin",
+    sert_kabuklu: "kesin",
+    sut: "muhtemel",
   },
-  // TODO: doğrula — Karakuş/Kartakuş tatlısı yörelere göre ceviz veya fıstıkla
-  // yapılır; ikisi de sert kabuklu. İçi boş yapan tarifler de var.
   "KARTAKUŞ TATLISI": {
     gluten: "kesin",
     sert_kabuklu: "muhtemel",
     yumurta: "muhtemel",
     sut: "muhtemel",
   },
-  // Mustafakemalpaşa (peynir) tatlısı: irmik/un + tuzsuz taze peynir
   Kemalpaşa: { gluten: "kesin", sut: "kesin", yumurta: "muhtemel" },
 
-  // ── GLUTEN (muhtemel) ──────────────────────────────────────────────
-  NİŞASTA: { gluten: "muhtemel" }, // buğday nişastası olabilir
-  "KABARTMA TOZU": { gluten: "muhtemel" }, // nişasta dolgusu
-  "PARMAK PATATES DONMUŞ": { gluten: "muhtemel" }, // kaplamalı olabilir
-  HELVA: { susam: "muhtemel", gluten: "muhtemel" }, // tahin mi irmik mi?
+  NİŞASTA: { gluten: "muhtemel" },
+  "KABARTMA TOZU": { gluten: "muhtemel" },
+  "PARMAK PATATES DONMUŞ": { gluten: "muhtemel" },
+  HELVA: { susam: "muhtemel", gluten: "muhtemel" },
 
-  // ── SÜT ────────────────────────────────────────────────────────────
   SÜT: { sut: "kesin" },
   YOĞURT: { sut: "kesin" },
   "SÜZME YOĞURT": { sut: "kesin" },
@@ -166,27 +119,19 @@ export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
   DONDURMA: { sut: "kesin", yumurta: "muhtemel", soya: "muhtemel" },
   PUDİNG: { sut: "kesin", yumurta: "muhtemel", soya: "muhtemel" },
   "BİTKİSEL MARGARİN": { soya: "muhtemel", sut: "muhtemel" },
-  // TODO: doğrula — "pastalık yağ" genelde bitkisel margarin türevi
   "PASTALIK YAĞ": { soya: "muhtemel", sut: "muhtemel" },
 
-  // ── YUMURTA ────────────────────────────────────────────────────────
   YUMURTA: { yumurta: "kesin" },
 
-  // ── SUSAM / SERT KABUKLU ───────────────────────────────────────────
   SUSAM: { susam: "kesin" },
   "CEVİZ İÇİ": { sert_kabuklu: "kesin" },
   "ÇAM FISTIĞI": { sert_kabuklu: "kesin" },
-  "HİNDİSTAN CEVİZİ": { sert_kabuklu: "muhtemel" }, // EU listesinde değil,
-  // ABD/FDA'da tree nut
+  "HİNDİSTAN CEVİZİ": { sert_kabuklu: "muhtemel" },
 
-  // ── BALIK ──────────────────────────────────────────────────────────
   "BALIK DONMUŞ": { balik: "kesin" },
 
-  // ── SOYA / KEREVİZ / HARDAL (bileşik ürünler) ──────────────────────
   "TAVUK BULYON": { soya: "muhtemel", kereviz: "muhtemel", gluten: "muhtemel" },
   KÖRİ: { hardal: "muhtemel", kereviz: "muhtemel" },
-  // TODO: doğrula — "çeşni" tanımsız bir baharat/harç karışımı; içeriği
-  // bilinmiyor, bu yüzden bileşik ürün gibi agresif işaretlendi.
   ÇESNİ: {
     hardal: "muhtemel",
     kereviz: "muhtemel",
@@ -194,7 +139,6 @@ export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
     soya: "muhtemel",
   },
 
-  // ── SÜLFİT ─────────────────────────────────────────────────────────
   "KURU KAYISI": { sulfit: "muhtemel" },
   "KURU ÜZÜM": { sulfit: "muhtemel" },
   "KURU İNCİR": { sulfit: "muhtemel" },
@@ -205,7 +149,6 @@ export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
   "KARIŞIK TURŞU": { sulfit: "muhtemel" },
   PEKMEZ: { sulfit: "muhtemel" },
 
-  // ── ALERJEN TESPİT EDİLMEDİ (bilinçli boş) ─────────────────────────
   ARMUT: {},
   "AYSBERG MARUL": {},
   "AYÇİÇEK YAĞI": {},
@@ -256,7 +199,7 @@ export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
   PORTAKAL: {},
   PULBİBER: {},
   PİRİNÇ: {},
-  "PİRİNÇ UNU": {}, // pirinç unu glutensizdir
+  "PİRİNÇ UNU": {},
   ROKA: {},
   SALATALIK: {},
   SARIMSAK: {},
@@ -278,7 +221,6 @@ export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
   "ÇÖREK OTU": {},
   ŞEFTALİ: {},
 
-  // ── ET / HAYVANSAL (alerjen değil, diyet işareti) ──────────────────
   "DANA ETİ": {},
   "KOYUN ETİ(KEMİKSİZ)": {},
   "HİNDİ ETİ": {},
@@ -293,36 +235,20 @@ export const INGREDIENT_ALLERGENS: Record<string, AllergenMap> = {
   KAKAO: {},
 };
 
-/**
- * Malzeme adlarını normalize eder.
- *
- * Site tutarsız yazıyor: `PATLICAN  (TOPAK)` çift boşluklu, `BİBER SALÇASI.`
- * sonda nokta, `Kemalpaşa` karışık kutu, ad ile miktar arasında &nbsp;.
- *
- * toLocaleUpperCase("tr-TR") KRİTİK: düz toUpperCase() "irmik" → "IRMIK" yapar,
- * "İRMİK" ile eşleşmez ve sessiz bir yanlış negatif doğar.
- */
 export function normalizeIngredient(raw: string): string {
   return raw
-    .replace(/\s+/g, " ") // çoklu boşluk + &nbsp; tekilleşir
-    .replace(/[.\s]+$/, "") // sondaki nokta/boşluk
+    .replace(/\s+/g, " ")
+    .replace(/[.\s]+$/, "")
     .trim()
     .toLocaleUpperCase("tr-TR");
 }
 
-/**
- * Sözlüğün normalize edilmiş hâli. Ham anahtarlar ile arama anahtarı
- * uyuşmazsa sessiz yanlış negatif oluşur (ALERJENPLANI R1'in en olası
- * tetikleyicisi) — bu yüzden arama HER ZAMAN buradan yapılır.
- */
 function buildLookup(): Map<string, AllergenMap> {
   const lookup = new Map<string, AllergenMap>();
   for (const [raw, map] of Object.entries(INGREDIENT_ALLERGENS)) {
     const key = normalizeIngredient(raw);
     const existing = lookup.get(key);
     if (existing && JSON.stringify(existing) !== JSON.stringify(map)) {
-      // İki ham anahtar aynı şeye normalize oluyor ama farklı etiket taşıyor.
-      // Sessizce birini kaybetmek yerine gürültü çıkar.
       throw new Error(
         `allergens: "${key}" için çakışan sözlük girdisi (ham anahtar: "${raw}")`
       );
@@ -335,7 +261,6 @@ function buildLookup(): Map<string, AllergenMap> {
 export const INGREDIENT_ALLERGEN_LOOKUP: ReadonlyMap<string, AllergenMap> =
   buildLookup();
 
-/** Sözlükte tanımlı mı? (boş `{}` de tanımlıdır — "bilinmiyor" değildir) */
 export function isKnownIngredient(raw: string): boolean {
   return INGREDIENT_ALLERGEN_LOOKUP.has(normalizeIngredient(raw));
 }
@@ -379,18 +304,10 @@ export const ANIMAL_DERIVED_INGREDIENTS = normalizedSet([
 
 export interface MealAllergenResult {
   allergens: AllergenHit[];
-  /** Sözlükte bulunmayan malzemeler — yemeği "eksik veri" durumuna düşürür */
   unmapped: string[];
   dietFlags: { hasMeat: boolean; hasAnimalProduct: boolean };
 }
 
-/**
- * Bir yemeğin malzeme listesinden alerjen kümesini çıkarır.
- *
- * Bilinmeyen malzeme alerjen üretmez ama SESSİZCE GEÇİLMEZ: `unmapped`
- * dizisine düşer ve çağıran taraf bunu "eksik veri" olarak göstermek
- * zorundadır (ALERJENPLANI 6.3).
- */
 export function computeMealAllergens(
   ingredientNames: string[]
 ): MealAllergenResult {
@@ -421,7 +338,6 @@ export function computeMealAllergens(
       if (!existing) {
         acc.set(id, { id, confidence: conf, from: [key] });
       } else {
-        // "kesin" her zaman "muhtemel"i ezer
         if (conf === "kesin") existing.confidence = "kesin";
         if (!existing.from.includes(key)) existing.from.push(key);
       }
@@ -449,13 +365,6 @@ export const DIET_CONFLICT_LABELS = {
 
 export type DietConflict = keyof typeof DIET_CONFLICT_LABELS;
 
-/**
- * Yemek, kullanıcının beslenme tercihine aykırı mı?
- *
- * Alerjen değil, diyet işareti — ama aynı sözleşmeye tabi: "bunda et var"
- * denir, "bu vegan" DENMEZ. Reçetede görünmeyen hayvansal içerik
- * (jelatin, bulyon içindeki yağ vb.) tespit edilemez.
- */
 export function dietConflict(
   flags: DietFlags | undefined,
   preference: DietPreference
@@ -466,16 +375,6 @@ export function dietConflict(
   return null;
 }
 
-/**
- * Kullanıcının seçtiği alerjenlerle eşleşenleri süzer.
- *
- * Modal, menü kartı ve e-posta bildirimi aynı fonksiyonu kullanır — üç yerde
- * üç ayrı süzme mantığı, birinin sessizce farklı davranması demek olurdu.
- *
- * `includeProbable = false` ise yalnızca "kesin" eşleşmeler döner: hafif
- * hassasiyeti olan kullanıcı her yemekte margarin uyarısı almasın diye.
- * Çölyak gibi durumlar için varsayılan true'dur.
- */
 export function filterHitsForUser(
   hits: AllergenHit[],
   selected: readonly AllergenId[],

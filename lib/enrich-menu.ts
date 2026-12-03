@@ -3,34 +3,18 @@ import type { MenuData, Meal } from './types';
 import { fetchMealDetail, MealNotFoundError } from './meal-detail';
 import { computeMealAllergens, normalizeIngredient } from './allergens';
 
-/**
- * Menü verisini alerjen bilgisiyle zenginleştirir.
- *
- * Neden build-time: runtime'da (modal açılınca) canlı scrape yapmak alerjen
- * için kabul edilemez — site yavaş/kapalıysa uyarı görünmez ve kullanıcı
- * yemeği güvenli sanar. Uyarı, menüyle birlikte hazır gelmek zorunda.
- */
-
 export interface EnrichmentReport {
-    /** Menüdeki benzersiz yemek ID sayısı */
     uniqueMeals: number;
-    /** Malzeme listesi çekilip etiketlenen yemek sayısı */
     enriched: number;
-    /** Detay sayfası çekilemeyen ID'ler */
     failed: string[];
-    /** Detay sayfası boş dönen ID'ler (placeholder kayıtlar: "BOŞ", "Meyve") */
     withoutIngredients: string[];
     notOnCurrentPage: string[];
-    /** Sözlükte bulunmayan malzeme → onu içeren yemek adları */
     unknownIngredients: Map<string, string[]>;
 }
 
 export interface EnrichOptions {
-    /** Eşzamanlı istek sayısı — üniversite sunucusuna nazik davran */
     concurrency?: number;
-    /** Partiler arası bekleme (ms) */
     delayMs?: number;
-    /** Tek istek zaman aşımı (ms) */
     timeoutMs?: number;
     log?: (message: string) => void;
 }
@@ -43,7 +27,6 @@ const DEFAULTS = {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Menüdeki benzersiz yemek ID'lerini, adlarıyla birlikte çıkarır. */
 function collectUniqueMeals(menuData: MenuData): Map<string, string> {
     const ids = new Map<string, string>();
     for (const day of menuData.days) {
@@ -54,7 +37,6 @@ function collectUniqueMeals(menuData: MenuData): Map<string, string> {
     return ids;
 }
 
-/** Aynı ID'ye sahip TÜM Meal nesnelerini bulur (bir yemek birçok günde geçer). */
 function collectMealRefs(menuData: MenuData): Map<string, Meal[]> {
     const refs = new Map<string, Meal[]>();
     for (const day of menuData.days) {
@@ -72,19 +54,11 @@ async function fetchWithRetry(id: string, name: string | undefined, timeoutMs: n
         return await fetchMealDetail(id, { signal: AbortSignal.timeout(timeoutMs), name });
     } catch (error) {
         if (error instanceof MealNotFoundError) throw error;
-        // Tek deneme yetmez: geçici ağ hatası yüzünden alerjen bilgisi
-        // düşmemeli. İkinci denemede de başarısızsa enrichmentFailed işaretlenir.
         await sleep(500);
         return await fetchMealDetail(id, { signal: AbortSignal.timeout(timeoutMs), name });
     }
 }
 
-/**
- * menuData'yı YERİNDE zenginleştirir ve rapor döndürür.
- *
- * Kısmi başarısızlık kabul edilir, sessiz başarısızlık edilmez:
- * çekilemeyen yemek `enrichmentFailed: true` alır, tüm scrape düşürülmez.
- */
 export async function enrichMenuData(
     menuData: MenuData,
     options: EnrichOptions = {}
@@ -135,8 +109,6 @@ export async function enrichMenuData(
                 const names = detail.ingredients.map((ing) => ing.name);
 
                 if (names.length === 0) {
-                    // "BOŞ" / "Meyve" gibi placeholder kayıtlar. Detay sayfası
-                    // çekildi ama reçete yok — başarısızlık değil, veri yokluğu.
                     report.withoutIngredients.push(id);
                 }
 
@@ -150,10 +122,6 @@ export async function enrichMenuData(
                 }
 
                 for (const meal of targets) {
-                    // Malzeme listesi BİLEREK JSON'a yazılmaz: modal onu her
-                    // açılışta canlı çeker (reçete ID sabitken değişebiliyor,
-                    // bkz. K3) ve kopyası dosya boyutunu ~2 katına çıkarıyordu.
-                    // Uyarının sebebini göstermek için allergens[].from yeterli.
                     meal.allergens = allergens;
                     meal.unmappedIngredients = unmapped;
                     meal.dietFlags = dietFlags;
@@ -171,13 +139,6 @@ export async function enrichMenuData(
     return report;
 }
 
-/**
- * Raporu insan okunur biçimde basar.
- *
- * ALERJENPLANI 6.3: bilinmeyen token'lar SESSİZCE geçilemez. Bu çıktı
- * workflow'da uyarıya dönüşür — sözlük canlı tutulmadan özellik güvenilir
- * değildir.
- */
 export function printEnrichmentReport(
     report: EnrichmentReport,
     log: (message: string) => void = console.log
@@ -210,18 +171,10 @@ export function printEnrichmentReport(
     }
 }
 
-/** Normalize edilmiş bilinmeyen token listesi (workflow anotasyonu için). */
 export function unknownTokenList(report: EnrichmentReport): string[] {
     return [...report.unknownIngredients.keys()].map(normalizeIngredient);
 }
 
-/**
- * GitHub Actions içindeysek bilinmeyen malzemeleri görünür sinyale çevirir:
- * workflow anotasyonu + job özeti.
- *
- * Exit code 0 bırakılır — menü scrape'i alerjen sözlüğü eskidiği için
- * düşürülmez; ama repo sahibi bunu görmeden geçemez (ALERJENPLANI 6.3/R2).
- */
 export function emitCIAnnotations(report: EnrichmentReport): void {
     if (!process.env.GITHUB_ACTIONS) return;
 
@@ -252,6 +205,5 @@ export function emitCIAnnotations(report: EnrichmentReport): void {
     try {
         fs.appendFileSync(summaryPath, lines.join('\n'), 'utf-8');
     } catch {
-        // Özet yazılamadıysa anotasyonlar zaten basıldı.
     }
 }

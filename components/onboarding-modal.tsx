@@ -21,20 +21,12 @@ import { useIsMobile } from "@/hooks/use-mobile"
 import { useMenuData } from "@/components/menu-data-provider"
 import { ArrowRight } from "lucide-react"
 
-// ─── Steps ──────────────────────────────────────────────────────────────────
-
 const ONBOARDING_STEPS = [
     {
         title: "Favori yemek bildirimleri",
         description:
             "Sevdiğiniz yemekleri favorilere ekleyin, menüde yer aldığı gün e-posta ile bilgilendirelim. Artık favori yemeklerinizi kaçırmayın!",
         video: "/onboarding/step1.mp4",
-    },
-    {
-        title: "Yemek günlüğü ve kalori takibi",
-        description:
-            "Yediğiniz yemekleri günlük olarak işaretleyin ve toplam kalori alımınızı takip edin. Kişisel hedefinize göre ilerlemenizi görün.",
-        video: "/onboarding/step2.mp4",
     },
     {
         title: "Yapay zeka destekli menü analizi",
@@ -55,8 +47,6 @@ const ONBOARDING_STEPS = [
         video: "/onboarding/step5.mp4",
     },
 ]
-
-// ─── Step Video ─────────────────────────────────────────────────────────────
 
 function StepVideo({ src }: { src: string }) {
     const videoRef = useRef<HTMLVideoElement>(null)
@@ -83,8 +73,6 @@ function StepVideo({ src }: { src: string }) {
     )
 }
 
-// ─── Step Content ───────────────────────────────────────────────────────────
-
 function OnboardingStepContent({
     step,
     currentStep,
@@ -106,7 +94,6 @@ function OnboardingStepContent({
 
     return (
         <div className="flex flex-col">
-            {/* Image + Text with animation */}
             <AnimatePresence mode="wait">
                 <motion.div
                     key={currentStep}
@@ -115,12 +102,10 @@ function OnboardingStepContent({
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
                 >
-                    {/* Video */}
                     <StepVideo src={step.video} />
 
-                    {/* Text */}
                     <div className="mt-4 space-y-1.5 px-1">
-                        <h3 className="text-base font-semibold leading-tight">{step.title}</h3>
+                        <h3 className="text-base font-medium leading-tight">{step.title}</h3>
                         <p className="text-sm text-muted-foreground leading-relaxed">
                             {step.description}
                         </p>
@@ -128,9 +113,7 @@ function OnboardingStepContent({
                 </motion.div>
             </AnimatePresence>
 
-            {/* Footer: dots + buttons */}
             <div className="mt-6 flex items-center justify-between px-1">
-                {/* Dot indicators */}
                 <div className="flex items-center gap-1.5">
                     {Array.from({ length: totalSteps }).map((_, i) => (
                         <motion.span
@@ -151,7 +134,6 @@ function OnboardingStepContent({
                     ))}
                 </div>
 
-                {/* Buttons */}
                 <div className="flex items-center gap-2">
                     <Button
                         variant="ghost"
@@ -178,8 +160,6 @@ function OnboardingStepContent({
     )
 }
 
-// ─── Modal ──────────────────────────────────────────────────────────────────
-
 export function OnboardingModal() {
     const { onboardingCompleted, completeOnboarding, isAuthenticated } = useMenuData()
     const isMobile = useIsMobile()
@@ -189,7 +169,6 @@ export function OnboardingModal() {
 
     const shouldShow = isAuthenticated && onboardingCompleted === false
 
-    // Preload all videos before showing the modal
     useEffect(() => {
         if (!shouldShow) return
 
@@ -203,7 +182,7 @@ export function OnboardingModal() {
                     video.preload = "auto"
                     video.muted = true
                     video.onloadeddata = () => resolve()
-                    video.onerror = () => resolve() // don't block on failure
+                    video.onerror = () => resolve()
                     video.src = step.video
                 })
         )

@@ -24,7 +24,7 @@ export default function FavorilerimPage() {
     const [favorites, setFavorites] = useState<FavoriteItem[]>([])
     const [isLoading, setIsLoading] = useState(true)
     const [selectedMeal, setSelectedMeal] = useState<{ id: string; name: string } | null>(null)
-    const [currentPage, setCurrentPage] = useState(1) // 1 tabanlı
+    const [currentPage, setCurrentPage] = useState(1)
     const [pageSize, setPageSize] = useState(5)
 
     const totalPages = Math.max(1, Math.ceil(favorites.length / pageSize))
@@ -33,7 +33,6 @@ export default function FavorilerimPage() {
         (currentPage - 1) * pageSize + pageSize
     )
 
-    // Favori sayısı veya sayfa boyutu değişince (örn. silme) geçerli sayfayı sınırlar içinde tut
     useEffect(() => {
         if (currentPage > totalPages) {
             setCurrentPage(totalPages)
@@ -62,7 +61,6 @@ export default function FavorilerimPage() {
     }
 
     const handleRemoveFavorite = async (mealName: string) => {
-        // Optimistic update
         setFavorites(prev => prev.filter(f => f.mealName !== mealName))
 
         try {
@@ -75,12 +73,10 @@ export default function FavorilerimPage() {
             if (res.ok) {
                 toast.success(`${mealName} favorilerden çıkarıldı`, { duration: 2000 })
             } else {
-                // Rollback
                 setFavorites(prev => [...prev, { mealName, mealId: null }])
                 toast.error("Bir hata oluştu", { duration: 2000 })
             }
         } catch {
-            // Rollback
             setFavorites(prev => [...prev, { mealName, mealId: null }])
             toast.error("Bir hata oluştu", { duration: 2000 })
         }
@@ -90,7 +86,6 @@ export default function FavorilerimPage() {
         if (fav.mealId) {
             setSelectedMeal({ id: fav.mealId, name: fav.mealName })
         } else {
-            // mealId yoksa mealName'den türetelim (mealName'in lowercase + kebab-case hali)
             const generatedId = fav.mealName.toLowerCase().replace(/\s+/g, "-")
             setSelectedMeal({ id: generatedId, name: fav.mealName })
         }
@@ -109,11 +104,9 @@ export default function FavorilerimPage() {
 
     return (
         <main className="min-h-screen bg-background">
-            {/* Header */}
             <Header />
 
             <div className="container mx-auto px-4 py-6 md:py-8 max-w-md">
-                {/* Back button + Title */}
                 <div className="flex items-center gap-3 mb-6">
                     <Button
                         variant="ghost"
@@ -124,13 +117,12 @@ export default function FavorilerimPage() {
                         <ArrowLeft className="h-4 w-4" />
                     </Button>
                     <div>
-                        <h1 className="text-lg font-semibold text-foreground">
+                        <h1 className="text-lg font-medium text-foreground">
                             Favorilerim
                         </h1>
                     </div>
                 </div>
 
-                {/* Bildirim ayarları yönlendirmesi — her zaman görünür */}
                 <Card className="bg-card p-3 mb-4">
                     <div className="flex items-start gap-3">
                         <div className="p-1.5 rounded-md bg-muted/50 flex-shrink-0 mt-0.5">
@@ -151,7 +143,6 @@ export default function FavorilerimPage() {
                     </div>
                 </Card>
 
-                {/* Favorites List */}
                 {favorites.length === 0 ? (
                     <Card className="bg-card p-8 text-center">
                         <Bookmark className="h-8 w-8 text-muted-foreground/30 mx-auto mb-3" />
@@ -198,7 +189,6 @@ export default function FavorilerimPage() {
                             </Card>
                         ))}
 
-                        {/* Pagination */}
                         {favorites.length > 0 && (
                             <TablePagination
                                 page={currentPage}
@@ -217,7 +207,6 @@ export default function FavorilerimPage() {
                 )}
             </div>
 
-            {/* Meal Detail Modal */}
             {selectedMeal && (
                 <MealDetailModal
                     mealId={selectedMeal.id}

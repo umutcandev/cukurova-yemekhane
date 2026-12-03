@@ -27,7 +27,7 @@ export function ProfileSection({
     return (
         <section className="space-y-3">
             <div>
-                <h2 className="text-lg font-semibold text-foreground">Profil</h2>
+                <h2 className="text-lg font-medium text-foreground">Profil</h2>
                 <p className="text-sm text-muted-foreground mt-0.5">
                     Profilinizin görünümünü düzenleyin.
                 </p>

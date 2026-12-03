@@ -6,7 +6,6 @@ import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
-// Custom Like icon (Geist)
 function LikeIcon({ className }: { className?: string }) {
     return (
         <svg viewBox="0 0 16 16" fill="currentColor" className={className}>
@@ -15,7 +14,6 @@ function LikeIcon({ className }: { className?: string }) {
     )
 }
 
-// Custom Dislike icon (Geist)
 function DislikeIcon({ className }: { className?: string }) {
     return (
         <svg viewBox="0 0 16 16" fill="currentColor" className={className}>
@@ -24,7 +22,6 @@ function DislikeIcon({ className }: { className?: string }) {
     )
 }
 
-// Animated number — spring-based counting animation, hidden when 0
 function AnimatedNumber({ value }: { value: number }) {
     const motionVal = useMotionValue(value)
     const spring = useSpring(motionVal, { stiffness: 300, damping: 30 })
@@ -43,7 +40,7 @@ function AnimatedNumber({ value }: { value: number }) {
                     animate={{ opacity: 1, width: "auto" }}
                     exit={{ opacity: 0, width: 0 }}
                     transition={{ duration: 0.15 }}
-                    className="font-mono text-[10px] overflow-hidden inline-block"
+                    className="tabular-nums text-[10px] overflow-hidden inline-block"
                 >
                     <motion.span>{rounded}</motion.span>
                 </motion.span>
@@ -53,7 +50,7 @@ function AnimatedNumber({ value }: { value: number }) {
 }
 
 interface LikeDislikeButtonsProps {
-    menuDate: string // "2025-12-30" format
+    menuDate: string
 }
 
 type UserAction = "like" | "dislike" | null
@@ -67,24 +64,19 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
 
     const DEBOUNCE_MS = 300
 
-    // Storage key scoped by date (anonymous, no user ID needed)
     const storageKey = `reaction_${menuDate}`
 
-    // Load initial counts and user action from localStorage
     useEffect(() => {
-        // Reset state immediately when menuDate changes to prevent stale state
         setUserAction(null)
         setLikeCount(null)
         setDislikeCount(null)
         setIsLoading(false)
 
-        // Load user action from localStorage for this specific date
         const storedAction = localStorage.getItem(storageKey)
         if (storedAction === "like" || storedAction === "dislike") {
             setUserAction(storedAction)
         }
 
-        // Fetch counts from API
         const fetchCounts = async () => {
             try {
                 const res = await fetch(`/api/reactions?date=${menuDate}`)
@@ -104,7 +96,6 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
     }, [menuDate, storageKey])
 
     const handleReaction = useCallback(async (action: "like" | "dislike") => {
-        // Debounce protection
         const now = Date.now()
         if (now - lastClickTime < DEBOUNCE_MS) return
         setLastClickTime(now)
@@ -116,26 +107,22 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
         const previousLikeCount = likeCount
         const previousDislikeCount = dislikeCount
 
-        // Determine what actions to send
         let apiActions: string[] = []
         let newUserAction: UserAction = null
         let optimisticLike = likeCount ?? 0
         let optimisticDislike = dislikeCount ?? 0
 
         if (previousAction === action) {
-            // Toggle off - remove the reaction
             apiActions = [action === "like" ? "removeLike" : "removeDislike"]
             newUserAction = null
             if (action === "like") optimisticLike = Math.max(0, optimisticLike - 1)
             else optimisticDislike = Math.max(0, optimisticDislike - 1)
         } else if (previousAction === null) {
-            // New reaction
             apiActions = [action]
             newUserAction = action
             if (action === "like") optimisticLike += 1
             else optimisticDislike += 1
         } else {
-            // Switching from one to another
             apiActions = [
                 previousAction === "like" ? "removeLike" : "removeDislike",
                 action
@@ -150,12 +137,10 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
             }
         }
 
-        // Optimistic update - instant feedback
         setUserAction(newUserAction)
         setLikeCount(optimisticLike)
         setDislikeCount(optimisticDislike)
 
-        // Save to localStorage immediately for instant feedback
         if (newUserAction) {
             localStorage.setItem(storageKey, newUserAction)
         } else {
@@ -163,7 +148,6 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
         }
 
         try {
-            // Execute all API actions sequentially (in background)
             let finalData = { likeCount: optimisticLike, dislikeCount: optimisticDislike }
 
             for (const apiAction of apiActions) {
@@ -174,7 +158,6 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
                 })
 
                 if (res.status === 429) {
-                    // Rate limited - show toast
                     const errorData = await res.json()
                     const resetInSeconds = Math.ceil((errorData.resetIn || 60000) / 1000)
                     toast.error(`Çok fazla istek! ${resetInSeconds} saniye bekleyin.`)
@@ -186,16 +169,13 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
                 }
             }
 
-            // Silently sync with server data (usually same as optimistic)
             setLikeCount(finalData.likeCount)
             setDislikeCount(finalData.dislikeCount)
         } catch (error) {
-            // Revert on error
             console.error("Failed to update reaction:", error)
             setUserAction(previousAction)
             setLikeCount(previousLikeCount)
             setDislikeCount(previousDislikeCount)
-            // Revert localStorage
             if (previousAction) {
                 localStorage.setItem(storageKey, previousAction)
             } else {
@@ -208,7 +188,6 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
 
     return (
         <div className="flex items-center gap-1">
-            {/* Like Button */}
             <Button
                 variant="ghost"
                 size="sm"
@@ -225,7 +204,6 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
                 <AnimatedNumber value={likeCount ?? 0} />
             </Button>
 
-            {/* Dislike Button */}
             <Button
                 variant="ghost"
                 size="sm"

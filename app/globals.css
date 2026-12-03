@@ -82,9 +82,7 @@
 }
 
 @theme inline {
-  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-allo), ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -133,15 +131,20 @@
 
   body {
     @apply bg-background text-foreground;
+    font-synthesis-weight: none;
   }
 
-  /* Minimal, temayla uyumlu kaydırma çubukları (Firefox) */
+  b,
+  strong,
+  th {
+    font-weight: 500;
+  }
+
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-thumb) transparent;
   }
 
-  /* WebKit / Chromium — 8px yakalama alanı, 4px görünür çubuk */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -160,7 +163,6 @@
     transition: background-color 150ms ease;
   }
 
-  /* Hover'da 6px'e kalınlaşır: dinlenmede ince, kullanırken tutulabilir */
   ::-webkit-scrollbar-thumb:hover {
     border-width: 1px;
     background-color: var(--scrollbar-thumb-hover);
@@ -172,15 +174,6 @@
   }
 }
 
-/*
-  Derin bağlantıyla (ör. /ayarlar?vurgu=alerjen) gelinen bölümü bir kez
-  işaretler: hafifçe belirir, sonra kaybolur.
-
-  Neden keyframe ve neden `forwards`: bu bir durum değil, bir kez oynayan bir
-  dizi. Vurgu bir React state'ine bağlansaydı, o state'i geri almayı unutan /
-  atlayan her yol (StrictMode'un çift efekti dahil) çerçeveyi ekranda kalıcı
-  bırakırdı. Animasyon kendi kendine biter; şeffaflıkta durur.
-*/
 @keyframes section-highlight {
   0% {
     box-shadow: 0 0 0 0 transparent;
@@ -203,14 +196,6 @@
   }
 }
 
-/*
-  Dar bir butonun içinde sığmayan etiketi kaydırır (ör. görsel üstündeki
-  "Google Görseller ile Ara"). Şerit metnin İKİ kopyasını yan yana taşır ve
-  tam yarısı kadar kayar: ikinci kopya birincinin bittiği yeri doldurduğu için
-  döngü başa dönerken boşluk görünmez.
-
-  Başta ve sonda kısa bir duraklama var; sürekli kayan metin okunmuyor.
-*/
 @keyframes marquee-x {
   0%,
   15% {
@@ -224,7 +209,6 @@
 
 .marquee {
   overflow: hidden;
-  /* Kenarlarda metni yumuşakça kes: kırpma çizgisi yerine solma. */
   mask-image: linear-gradient(
     to right,
     transparent 0,
@@ -240,8 +224,6 @@
   animation: marquee-x 7s ease-in-out infinite;
 }
 
-/* Kopyalar arası nefes payı; -50% kaymasının sorunsuz dönmesi için her
-   kopyanın kendi payını taşıması gerekir. */
 .marquee-track > * {
   padding-inline-end: 1.5rem;
 }

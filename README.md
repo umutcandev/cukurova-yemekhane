@@ -16,7 +16,6 @@ Live: [https://cukurova.app](https://cukurova.app)
 - **Daily Menu**: Day-by-day menu cards with calorie info and meal details (ingredients and images)
 - **Allergen Labelling**: Meal recipes are matched against a hand-curated ingredient → allergen dictionary (EU/TGK 14 allergens) with `kesin` / `içerebilir` confidence levels. Warning-only by design — it never claims a meal is safe. Unrecognised ingredients raise a CI warning instead of silently reading as "no allergens".
 - **Favorites**: Favorite meals, `/favorilerim` page, email notifications when a favorite meal appears on the menu
-- **Calorie Tracking**: Daily meal logging, calorie goal setting, pie chart visualization, `/kalori-takibi` page
 - **Comments**: Date-based comments with threading (replies), photo uploads (Cloudflare R2), real-time polling, profanity filter, XSS protection
 
 ## Architecture
@@ -44,7 +43,6 @@ Live: [https://cukurova.app](https://cukurova.app)
 | Storage | Cloudflare R2 (photo uploads) |
 | Rate Limiting | Upstash Redis (optional, in-memory fallback) |
 | Animation | Framer Motion |
-| Charts | Recharts |
 | Scraping | cheerio, iconv-lite |
 | Email | nodemailer (Google SMTP) |
 | Other | html-to-image, react-day-picker, date-fns, zod, sonner |

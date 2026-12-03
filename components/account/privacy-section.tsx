@@ -41,7 +41,7 @@ export function PrivacySection({ isHidden, onChange }: PrivacySectionProps) {
     return (
         <section className="space-y-3">
             <div>
-                <h2 className="text-lg font-semibold text-foreground">Gizlilik</h2>
+                <h2 className="text-lg font-medium text-foreground">Gizlilik</h2>
                 <p className="text-sm text-muted-foreground mt-0.5">
                     Hesabınızın gizlilik tercihlerini yönetin.
                 </p>

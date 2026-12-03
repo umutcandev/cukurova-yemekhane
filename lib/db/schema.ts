@@ -4,7 +4,6 @@ import {
     timestamp,
     integer,
     primaryKey,
-    jsonb,
     date,
     serial,
     uniqueIndex,
@@ -15,10 +14,6 @@ import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import type { AdapterAccountType } from "next-auth/adapters";
 import type { AllergenId } from "../allergens";
-
-// ==========================================
-// Existing Table (preserved from raw SQL)
-// ==========================================
 
 export const menuReactions = pgTable("menu_reactions", {
     id: serial("id").primaryKey(),
@@ -31,10 +26,6 @@ export const menuReactions = pgTable("menu_reactions", {
     updatedAt: timestamp("updated_at", { mode: "date" }).defaultNow(),
 });
 
-// ==========================================
-// NextAuth.js Tables
-// ==========================================
-
 export const users = pgTable(
     "users",
     {
@@ -45,7 +36,6 @@ export const users = pgTable(
         email: text("email").unique(),
         emailVerified: timestamp("emailVerified", { mode: "date" }),
         image: text("image"),
-        calorieGoal: integer("calorie_goal"),
         onboardingCompletedAt: timestamp("onboarding_completed_at", { mode: "date" }),
         nickname: text("nickname"),
         customImage: text("custom_image"),
@@ -102,10 +92,6 @@ export const verificationTokens = pgTable(
     ]
 );
 
-// ==========================================
-// Application Tables
-// ==========================================
-
 export const favorites = pgTable(
     "favorites",
     {
@@ -139,29 +125,6 @@ export const emailPreferences = pgTable(
     ]
 );
 
-export const dailyLogs = pgTable(
-    "daily_logs",
-    {
-        id: serial("id").primaryKey(),
-        userId: text("user_id")
-            .notNull()
-            .references(() => users.id, { onDelete: "cascade" }),
-        date: date("date").notNull(),
-        totalCalories: integer("total_calories").default(0).notNull(),
-        consumedMeals: jsonb("consumed_meals")
-            .$type<Array<{ mealName: string; calories: number; mealId: string }>>()
-            .default([])
-            .notNull(),
-    },
-    (table) => [
-        uniqueIndex("daily_logs_user_date_idx").on(table.userId, table.date),
-    ]
-);
-
-// ==========================================
-// Reaction Tables
-// ==========================================
-
 export const userReactions = pgTable(
     "user_reactions",
     {
@@ -178,10 +141,6 @@ export const userReactions = pgTable(
         uniqueIndex("user_reactions_user_date_idx").on(table.userId, table.menuDate),
     ]
 );
-
-// ==========================================
-// Comment Tables
-// ==========================================
 
 export const comments = pgTable(
     "comments",
@@ -261,14 +220,6 @@ export const commentReports = pgTable(
     ]
 );
 
-// ==========================================
-// Alerjen tercihleri
-// ==========================================
-// email_preferences'a kolon eklemek yerine ayrı tablolar: bu tercih
-// bildirimlerden bağımsız olarak UI'da da (menü kartı, detay modalı)
-// kullanılıyor; ikisini aynı satıra sıkıştırmak gereksiz bağlar.
-
-/** Kullanıcının uyarı almak istediği alerjenler (çoktan seçmeli) */
 export const userAllergens = pgTable(
     "user_allergens",
     {
@@ -292,14 +243,7 @@ export const allergenPreferences = pgTable(
         userId: text("user_id")
             .notNull()
             .references(() => users.id, { onDelete: "cascade" }),
-        /**
-         * "içerebilir" seviyesindekiler de uyarı üretsin mi?
-         * Varsayılan true = güvenli taraf. Çölyak hastası muhtemelleri de
-         * görmek ister; hafif laktoz hassasiyeti olan her yemekte margarin
-         * uyarısı almak istemez.
-         */
         includeProbable: boolean("include_probable").default(true).notNull(),
-        /** Alerjen e-postası istiyor mu? Favori e-postasından BAĞIMSIZ */
         notifyAllergens: boolean("notify_allergens").default(false).notNull(),
         dietPreference: text("diet_preference")
             .$type<"none" | "vegetarian" | "vegan">()
@@ -311,24 +255,6 @@ export const allergenPreferences = pgTable(
     (table) => [uniqueIndex("allergen_prefs_user_idx").on(table.userId)]
 );
 
-// ==========================================
-// Bildirim gönderim kaydı
-// ==========================================
-
-/**
- * "Bu kullanıcıya, bu kanaldan, bu menü günü için mail gitti" kaydı.
- *
- * Tek amacı ikinci kez göndermemek: cron çift tetiklenirse, redeploy sonrası
- * task tekrar koşarsa ya da biri elle `pnpm notify` derse kullanıcı aynı maili
- * yeniden almasın.
- *
- * Kayıt gönderim BAŞARILI olduktan sonra yazılır. Tersi (önce yaz, sonra
- * gönder) SMTP hatasında kullanıcıyı sessizce uyarısız bırakırdı; alerjen
- * uyarısında kaçırılan mail, tekrarlanan mailden kötüdür.
- *
- * channel: scripts/notify kanallarının id'si ("favorites", "allergens").
- * Serbest metin, çünkü kanal listesi kodda yaşıyor ve DB'nin bilmesi gerekmiyor.
- */
 export const notificationLog = pgTable(
     "notification_log",
     {
@@ -337,7 +263,6 @@ export const notificationLog = pgTable(
             .notNull()
             .references(() => users.id, { onDelete: "cascade" }),
         channel: text("channel").notNull(),
-        /** Menünün günü (TR saatine göre) — gönderim anı değil */
         menuDate: date("menu_date", { mode: "string" }).notNull(),
         sentAt: timestamp("sent_at", { mode: "date" }).defaultNow().notNull(),
     },
@@ -347,7 +272,6 @@ export const notificationLog = pgTable(
             table.channel,
             table.menuDate
         ),
-        // Koşu başına "bugün kime gitti" sorgusu bu indeksten okunur
         index("notification_log_channel_date_idx").on(table.channel, table.menuDate),
     ]
 );

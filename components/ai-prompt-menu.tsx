@@ -12,14 +12,6 @@ import {
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-/**
- * Hazır bir istemi kullanıcının seçtiği sohbet modelinde açan menü.
- *
- * Model listesi ve marka ikonları tek yerde: hem günlük menü kartı hem de
- * öğün detayı aynı menüyü kullanıyor, ikisinin farklı model listesine
- * ayrılması bir kopyala-yapıştır hatası olurdu.
- */
-
 function ChatGptIcon({ className }: { className?: string }) {
     return (
         <svg
@@ -69,13 +61,6 @@ const MODELS = [
     },
 ] as const
 
-/**
- * Menünün açılır olmayan hâli: dört model de tek bakışta, 2x2.
- *
- * Öğün detayında yer var ve kullanıcı zaten bir modalın içinde; üstüne bir
- * açılır menü daha bindirmek yerine seçenekleri doğrudan koymak bir tık
- * kısaltıyor.
- */
 export function AiPromptGrid({ prompt, className }: { prompt: string; className?: string }) {
     const encoded = encodeURIComponent(prompt)
 
@@ -105,13 +90,10 @@ export function AiPromptGrid({ prompt, className }: { prompt: string; className?
 }
 
 interface AiPromptMenuProps {
-    /** Modele gönderilecek hazır istem. */
     prompt: string
-    /** Menü başlığının altındaki tek satırlık açıklama. */
     description: string
     align?: "start" | "center" | "end"
     contentClassName?: string
-    /** Menüyü açan öğe (asChild ile sarılır). */
     children: React.ReactNode
 }
 
@@ -128,7 +110,7 @@ export function AiPromptMenu({
         <DropdownMenu>
             <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
             <DropdownMenuContent align={align} className={cn("w-48", contentClassName)}>
-                <DropdownMenuLabel className="text-xs font-semibold">Model Seçin</DropdownMenuLabel>
+                <DropdownMenuLabel className="text-xs font-medium">Model Seçin</DropdownMenuLabel>
                 <p className="px-2 pb-1.5 text-[12px] text-muted-foreground/60 leading-tight">
                     {description}
                 </p>

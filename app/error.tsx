@@ -16,7 +16,7 @@ export default function Error({
 
     return (
         <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
-            <h2 className="text-xl font-semibold">Bir hata olustu</h2>
+            <h2 className="text-xl font-medium">Bir hata olustu</h2>
             <p className="text-sm text-muted-foreground">
                 Beklenmeyen bir sorun meydana geldi. Sayfayi yeniden yuklemeyi deneyin.
             </p>

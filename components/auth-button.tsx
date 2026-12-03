@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useSession, signOut } from "next-auth/react"
 import { useRouter } from "next/navigation"
-import { Bookmark, Flame, LogOut, Settings } from "lucide-react"
+import { Bookmark, LogOut, Settings } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { PROFILE_CUSTOMIZATION_ENABLED } from "@/lib/feature-flags"
@@ -72,14 +72,12 @@ export function AuthButton() {
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" sideOffset={8} className="w-[256px] p-2 rounded-xl">
-                {/* User info header */}
                 <div className="px-2 pt-1 pb-2">
                     <p className="text-[14px] font-medium leading-tight truncate">{displayName}</p>
                     <p className="text-[13px] text-muted-foreground leading-tight mt-1 truncate">{session.user?.email}</p>
                 </div>
                 <DropdownMenuSeparator className="mx-0 -mx-2 my-0" />
 
-                {/* Navigation items */}
                 <div className="py-1.5">
                     {PROFILE_CUSTOMIZATION_ENABLED && (
                         <DropdownMenuItem
@@ -96,17 +94,10 @@ export function AuthButton() {
                             <Bookmark className="h-4 w-4 text-muted-foreground" />
                         </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem asChild className="cursor-pointer rounded-lg h-9 px-2 gap-0 text-muted-foreground">
-                        <Link href="/kalori-takibi" className="flex items-center justify-between w-full">
-                            <span className="text-[14px]">Kalori Takibi</span>
-                            <Flame className="h-4 w-4 text-muted-foreground" />
-                        </Link>
-                    </DropdownMenuItem>
                 </div>
 
                 <DropdownMenuSeparator className="-mx-2 my-0" />
 
-                {/* Log out */}
                 <div className="pt-1.5">
                     <DropdownMenuItem
                         className="cursor-pointer rounded-lg h-9 px-2 gap-0 justify-between text-muted-foreground"

@@ -96,16 +96,9 @@ export function NicknameField({ initialNickname, fallbackName, onSaved }: Nickna
 
     return (
         <div className="rounded-xl ring-1 ring-foreground/10 bg-card overflow-hidden">
-            {/* Body — profil fotoğrafı kartıyla aynı ritim: metin solda,
-                kontrol sağda ve metin bloğuyla dikey ortalı. */}
             <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5">
-                {/* Boşluk TEK yerde: space-y-2. Daha önce hem space-y-1 hem de
-                    p üzerinde mt-2 vardı; kardeş marjları çakıştığı için gerçek
-                    aralığı mt-2 veriyor, space-y-1 hiçbir şey yapmıyordu.
-                    text-md ise Tailwind'de yok — başlık 16px'i body'den miras
-                    alıyordu, artık text-base ile açıkça söyleniyor. */}
                 <div className="min-w-0 space-y-2">
-                    <h3 className="text-base font-semibold text-foreground leading-none">
+                    <h3 className="text-base font-medium text-foreground leading-none">
                         Takma Ad
                     </h3>
                     <p className="text-sm text-muted-foreground text-pretty">
@@ -127,7 +120,6 @@ export function NicknameField({ initialNickname, fallbackName, onSaved }: Nickna
                 />
             </div>
 
-            {/* Footer — yüksekliği buton belirliyor: h-7 + py-1.5 = 40px. */}
             <div className="flex items-center justify-between gap-4 border-t border-border/40 bg-muted/50 px-4 py-1.5 sm:px-5">
                 <div className="flex-1 min-w-0">
                     {error ? (

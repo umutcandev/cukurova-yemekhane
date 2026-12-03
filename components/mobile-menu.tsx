@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useSession, signIn, signOut } from "next-auth/react"
 import { useTheme } from "next-themes"
-import { Home, Bookmark, Flame, Monitor, Sun, Moon, Loader2, Settings, Info, ShieldCheck } from "lucide-react"
+import { Home, Bookmark, Monitor, Sun, Moon, Loader2, Settings } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
@@ -16,13 +16,6 @@ import {
     AvatarFallback,
     AvatarImage,
 } from "@/components/ui/avatar"
-
-
-
-const legalLinks = [
-    { href: "/hakkinda", label: "Hakkında", icon: Info },
-    { href: "/gizlilik", label: "Gizlilik Politikası", icon: ShieldCheck },
-] as const
 
 function ThemeToggleBar() {
     const { setTheme, theme } = useTheme()
@@ -88,10 +81,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                         transition={{ duration: 0.2 }}
                         className="fixed inset-0 z-[60] dark text-foreground bg-background"
                     >
-                        {/* Header — ana header'ı yansıtır: solda logo, sağda butonlar.
-                            Buton radius'ları header'daki hamburger ile aynı kalsın
-                            diye rounded-full kullanılmıyor; morph sırasında şekil
-                            değişmiyor. */}
                         <div className="container mx-auto px-4 py-3">
                             <div className="flex items-center justify-between min-h-9">
                                 <Link
@@ -108,19 +97,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                                 </Link>
 
                                 <div className="flex items-center gap-2">
-                                    {legalLinks.map(({ href, label, icon: Icon }) => (
-                                        <Button key={href} variant="outline" size="icon-sm" asChild>
-                                            <Link
-                                                href={href}
-                                                onClick={onClose}
-                                                title={label}
-                                                aria-label={label}
-                                            >
-                                                <Icon className="h-4 w-4" />
-                                            </Link>
-                                        </Button>
-                                    ))}
-
                                     <Button variant="outline" size="icon-sm" onClick={onClose}>
                                         <svg
                                             width="16" height="16" viewBox="0 0 16 16" fill="currentColor" strokeLinejoin="round" style={{ color: 'currentcolor' }}
@@ -132,10 +108,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                             </div>
                         </div>
 
-                        {/* Scrollable content */}
                         <div className="flex-1 overflow-y-auto">
                             <div className="px-5 pt-2 pb-8">
-                                {/* Unauth: Giriş Yap + İletişime Geç */}
                                 {status !== "loading" && !session && (
                                     <div className="space-y-2.5 mb-5">
                                         <Button
@@ -162,7 +136,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                                     </div>
                                 )}
 
-                                {/* Auth: İletişime Geç (CTA) then profile */}
                                 {status !== "loading" && session && (
                                     <div className="mb-5">
                                         <Button
@@ -176,7 +149,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                                         </Button>
                                         <div className="flex items-center justify-between px-1">
                                             <div className="flex flex-col gap-0.5 overflow-hidden">
-                                                <span className="text-base font-semibold truncate">
+                                                <span className="text-base font-medium truncate">
                                                     {displayName}
                                                 </span>
                                                 <span className="text-xs text-muted-foreground truncate">
@@ -196,7 +169,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                                     </div>
                                 )}
 
-                                {/* Navigation Links */}
                                 <nav>
                                     {session ? (
                                         <>
@@ -226,14 +198,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                                                 <span>Favorilerim</span>
                                                 <Bookmark className="h-4 w-4" />
                                             </Link>
-                                            <Link
-                                                href="/kalori-takibi"
-                                                onClick={onClose}
-                                                className="flex items-center justify-between h-12 px-1 text-base text-muted-foreground hover:text-foreground transition-colors"
-                                            >
-                                                <span>Kalori Takibi</span>
-                                                <Flame className="h-4 w-4" />
-                                            </Link>
                                         </>
                                     ) : (
                                         <>
@@ -252,25 +216,15 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                                                 <span>Favorilerim</span>
                                                 <Bookmark className="h-4 w-4" />
                                             </button>
-                                            <button
-                                                onClick={() => setAuthDrawerOpen(true)}
-                                                className="flex items-center justify-between h-12 px-1 text-base text-muted-foreground hover:text-foreground transition-colors w-full text-left"
-                                            >
-                                                <span>Kalori Takibi</span>
-                                                <Flame className="h-4 w-4" />
-                                            </button>
                                         </>
                                     )}
 
-
                                 </nav>
 
-                                {/* Theme Toggle */}
                                 <div>
                                     <ThemeToggleBar />
                                 </div>
 
-                                {/* Sign Out (authenticated only) */}
                                 {session && (
                                     <button
                                         onClick={() => {
@@ -288,7 +242,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 )}
             </AnimatePresence>
 
-            {/* Auth Drawer for unauth users */}
             <AuthModal
                 open={authDrawerOpen}
                 onOpenChange={setAuthDrawerOpen}
