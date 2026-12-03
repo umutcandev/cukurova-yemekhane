@@ -193,7 +193,7 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                     </div>
                     {!noData && (
                         <p className="text-xs text-muted-foreground/60 leading-4">
-                            Yemek verileri son dakika değiştirilmiş olabilir.
+                            Menü son anda değişebilir.
                         </p>
                     )}
                 </div>

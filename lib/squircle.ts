@@ -79,6 +79,8 @@ interface Entry {
   acquired: boolean
   effects?: SvgEffectsHandle
   shadow?: DropShadowHandle
+  effectsLayer?: SVGSVGElement
+  shadowLayer?: SVGSVGElement
   clipKey: string
   signature: string
   stopResize: () => void
@@ -206,6 +208,26 @@ function placeFirst(anchor: HTMLElement) {
   if (overlay && overlay !== anchor.firstChild) anchor.insertBefore(overlay, anchor.firstChild)
 }
 
+function takeLayer(anchor: HTMLElement) {
+  const layer = anchor.lastElementChild
+  return layer instanceof SVGSVGElement ? layer : undefined
+}
+
+function pinLayer(layer: SVGSVGElement | undefined, width: number, height: number) {
+  if (!layer) return
+  Object.assign(layer.style, {
+    width: `${width}px`,
+    height: `${height}px`,
+    minWidth: "0",
+    minHeight: "0",
+    maxWidth: "none",
+    maxHeight: "none",
+    margin: "0",
+    padding: "0",
+    border: "0",
+  })
+}
+
 function dropEffects(entry: Entry) {
   entry.effects?.destroy()
   entry.shadow?.destroy()
@@ -214,6 +236,7 @@ function dropEffects(entry: Entry) {
   entry.layers?.below.remove()
   entry.layers?.above.remove()
   entry.effects = entry.shadow = entry.stopAnchor = undefined
+  entry.effectsLayer = entry.shadowLayer = undefined
   entry.anchor = entry.layers = null
   entry.acquired = false
   entry.signature = ""
@@ -307,19 +330,23 @@ function write(entry: Entry, snapshot: Snapshot) {
 
   if (!entry.effects) {
     entry.effects = createSvgEffects(effectsAnchor, el)
+    entry.effectsLayer = takeLayer(effectsAnchor)
     if (!snapshot.layered) placeFirst(effectsAnchor)
   }
   entry.effects.update(options, effects, snapshot.width, snapshot.height)
+  pinLayer(entry.effectsLayer, snapshot.width, snapshot.height)
 
   if (snapshot.drops.length > 0) {
     if (!entry.shadow) {
       entry.shadow = createDropShadow(shadowAnchor, el)
+      entry.shadowLayer = takeLayer(shadowAnchor)
       if (!snapshot.layered) placeFirst(shadowAnchor)
     }
     entry.shadow.update(options, snapshot.drops, snapshot.width, snapshot.height)
+    pinLayer(entry.shadowLayer, snapshot.width, snapshot.height)
   } else if (entry.shadow) {
     entry.shadow.destroy()
-    entry.shadow = undefined
+    entry.shadow = entry.shadowLayer = undefined
   }
 }
 
