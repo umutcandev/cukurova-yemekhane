@@ -102,7 +102,7 @@ function DisclaimerButton() {
                     variant="outline"
                     size="icon"
                     aria-label="Alerjen bilgisi hakkında uyarı"
-                    className="size-6 shrink-0 rounded-full border-amber-500/50 bg-amber-500/10 text-amber-600 hover:bg-amber-500/20 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300"
+                    className="size-6 shrink-0 rounded-full text-muted-foreground"
                 >
                     <AlertTriangle className="size-3.5" strokeWidth={2} />
                 </Button>
@@ -113,7 +113,7 @@ function DisclaimerButton() {
             >
                 <div className="flex gap-2">
                     <AlertTriangle
-                        className="size-4 shrink-0 text-amber-600 dark:text-amber-400"
+                        className="size-4 shrink-0 text-muted-foreground"
                         aria-hidden="true"
                     />
                     <AllergenDisclaimer />
@@ -205,7 +205,7 @@ export function AllergenSection() {
             ref={sectionRef}
             id="alerjen-tercihleri"
             className={cn(
-                "scroll-mt-24 space-y-3 rounded-lg",
+                "scroll-mt-24 space-y-3 [border-radius:var(--radius)]",
                 highlighted && "section-highlight"
             )}
         >
@@ -215,8 +215,7 @@ export function AllergenSection() {
                         Beslenme ve Alerjenler
                     </h2>
                     <p className="text-sm text-muted-foreground mt-0.5 text-pretty">
-                        Menüde ve yemek detayında hangi yemeklerin işaretleneceğini
-                        siz belirlersiniz.
+                        Menüde hangi yemeklerin işaretleneceğini seçin.
                     </p>
                 </div>
                 <DisclaimerButton />
@@ -224,7 +223,7 @@ export function AllergenSection() {
 
             <SettingCard
                 title="Beslenme tercihi"
-                description="Reçetede et veya hayvansal ürün geçen yemekler işaretlenir."
+                description="Et veya hayvansal ürün içerenler işaretlenir."
             >
                 <Select
                     value={preferences.dietPreference}
@@ -246,7 +245,7 @@ export function AllergenSection() {
 
             <SettingCard
                 title="Alerjen uyarıları"
-                description="Seçmezseniz menüde ve yemek detayında alerjen bilgisi gösterilmez."
+                description="Seçim yoksa alerjen bilgisi gösterilmez."
             >
                 <Popover open={pickerOpen} onOpenChange={handlePickerOpenChange}>
                     <PopoverTrigger asChild>
@@ -318,8 +317,8 @@ export function AllergenSection() {
             {hasAllergenSelection && (
                 <>
                     <SettingCard
-                        title={`"İçerebilir" uyarılarını da göster`}
-                        description="Hazır ürünlerin (puding, margarin, bulyon vb.) etiketinde görünmeyen ama içerebileceği alerjenler. Kapatırsanız yalnızca kesin eşleşmeler uyarı üretir."
+                        title={`"İçerebilir" uyarıları`}
+                        description="Hazır ürünlerden (margarin, bulyon vb.) gelebilecek alerjenler de işaretlenir."
                     >
                         <Switch
                             checked={preferences.includeProbable}
@@ -338,7 +337,7 @@ export function AllergenSection() {
 
                     <SettingCard
                         title="Alerjen e-posta uyarısı"
-                        description="Günün menüsünde seçtiğiniz alerjenlerden biri varsa e-posta gönderilir; beslenme tercihinize aykırı yemekler de aynı e-postada listelenir. Favori bildiriminden bağımsızdır."
+                        description="Menüde seçtiğiniz alerjen veya tercihinize aykırı yemek varsa e-posta gelir."
                     >
                         <Switch
                             checked={preferences.notifyAllergens}

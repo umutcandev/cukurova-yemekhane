@@ -1,12 +1,12 @@
 import * as cheerio from 'cheerio';
-import type { Ingredient } from './types';
+import type { Ingredient, Nutrition } from './types';
 import { MENU_PAGE_URL, resolveMealImageUrl } from './upstream';
 
 export interface ParsedMeal {
     id: string;
     name: string;
     calories: number;
-    macrosPer100g: { protein: number | null; fat: number | null; carb: number | null };
+    macrosPer100g: Nutrition;
     imageUrl: string | null;
     ingredients: Ingredient[];
     siteAllergenText: string | null;

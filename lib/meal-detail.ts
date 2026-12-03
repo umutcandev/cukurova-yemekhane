@@ -25,5 +25,6 @@ export async function fetchMealDetail(
         calories: meal.calories,
         imageUrl: meal.imageUrl,
         ingredients: meal.ingredients,
+        nutrition: meal.macrosPer100g,
     };
 }

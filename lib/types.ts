@@ -47,6 +47,14 @@ export interface MealDetail {
   calories: number;
   imageUrl: string | null;
   ingredients: Ingredient[];
+  nutrition?: Nutrition;
+}
+
+/** 100 g başına gram cinsinden; yemekhane değeri yayınlamadıysa null */
+export interface Nutrition {
+  protein: number | null;
+  fat: number | null;
+  carb: number | null;
 }
 
 export interface Ingredient {

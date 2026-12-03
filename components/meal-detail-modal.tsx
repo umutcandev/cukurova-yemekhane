@@ -10,7 +10,7 @@ import { AlertCircle, Info } from "lucide-react"
 import { useMediaQuery } from "../hooks/use-media-query"
 import Image from "next/image"
 import { useEffect, useId, useMemo, useRef, useState } from "react"
-import type { Ingredient, MealDetail } from "@/lib/types"
+import type { Ingredient, MealDetail, Nutrition } from "@/lib/types"
 import { toTitleCase } from "@/lib/utils"
 import { computeMealAllergens, filterHitsForUser, normalizeIngredient } from "@/lib/allergens"
 import { AllergenDisclaimer, AllergenStrip } from "@/components/allergen-info"
@@ -46,8 +46,12 @@ function generateMealAiPrompt(
     name: string,
     calories: number,
     ingredients: Ingredient[] | null,
-    per100g: boolean
+    per100g: boolean,
+    nutrition: NutritionRow[]
 ): string {
+    const nutritionLine = nutrition.length
+        ? `\nBesin değerleri (100 g için): ${nutrition.map((n) => `${n.label} ${formatAmount(n.value)} g`).join(", ")}`
+        : ""
     const ingredientLines = ingredients?.length
         ? ingredients.map((i) => `- ${i.name}: ${i.amount} ${i.unit}`).join("\n")
         : "(Malzeme listesi bulunamadı)"
@@ -59,7 +63,7 @@ function generateMealAiPrompt(
 3. **Vize Haftasındaki Öğrenci:** Sadece şuna odaklan: Bu yemek beni mutlu eder mi, doyurur mu ve uyku bastırır mı?
 
 Öğün: ${name}
-Kalori: ${calories} kcal${per100g ? " (100 g için)" : ""}
+Kalori: ${calories} kcal${per100g ? " (100 g için)" : ""}${nutritionLine}
 Malzemeler (bir porsiyon için):
 ${ingredientLines}`
 }
@@ -149,19 +153,95 @@ function formatUnit(unit: string) {
     return unit.toLocaleLowerCase("tr-TR")
 }
 
-function IngredientsTableHead() {
+interface NutritionRow {
+    label: string
+    value: number
+}
+
+const NUTRITION_FIELDS: { key: keyof Nutrition; label: string }[] = [
+    { key: "protein", label: "Protein" },
+    { key: "fat", label: "Yağ" },
+    { key: "carb", label: "Karbonhidrat" },
+]
+
+function nutritionRows(nutrition: Nutrition | undefined): NutritionRow[] {
+    if (!nutrition) return []
+    return NUTRITION_FIELDS.flatMap(({ key, label }) => {
+        const value = nutrition[key]
+        return typeof value === "number" ? [{ label, value }] : []
+    })
+}
+
+function DetailTableHead({ label }: { label: string }) {
     return (
         <thead className="bg-muted/50">
             <tr>
                 <th className="w-full text-left text-xs font-medium text-muted-foreground px-3 md:px-4 py-2.5 md:py-2">
-                    Malzeme
+                    {label}
                 </th>
-                <th className={`text-left text-xs font-medium text-muted-foreground py-2.5 md:py-2 ${AMOUNT_CELL}`}>
+                <th className={`min-w-28 text-left text-xs font-medium text-muted-foreground py-2.5 md:py-2 ${AMOUNT_CELL}`}>
                     Miktar
                 </th>
             </tr>
         </thead>
     )
+}
+
+function SkeletonTableRows({ widths }: { widths: string[] }) {
+    return (
+        <tbody>
+            {widths.map((width, idx) => (
+                <tr key={idx} className="border-t border-border">
+                    <td className="px-3 md:px-4 py-3 md:py-2.5">
+                        <Skeleton className="my-[3px] h-3.5" style={{ width }} />
+                    </td>
+                    <td className={`py-3 md:py-2.5 ${AMOUNT_CELL}`}>
+                        <Skeleton className="my-[3px] h-3.5 w-10" />
+                    </td>
+                </tr>
+            ))}
+        </tbody>
+    )
+}
+
+const NUTRITION_SKELETON_WIDTHS = ["24%", "16%", "34%"]
+
+function NutritionTable({ loading, rows }: { loading: boolean; rows: NutritionRow[] }) {
+    if (!loading && rows.length === 0) return null
+
+    return (
+        <div>
+            <h4 className="text-sm font-medium mb-3 text-muted-foreground">
+                Besin Değerleri{" "}
+                <span className="font-normal text-muted-foreground/70">(100 g)</span>
+            </h4>
+            <div className="border border-border rounded-lg overflow-hidden" aria-hidden={loading || undefined}>
+                <table className="w-full">
+                    <DetailTableHead label="Besin" />
+                    {loading ? (
+                        <SkeletonTableRows widths={NUTRITION_SKELETON_WIDTHS} />
+                    ) : (
+                        <tbody>
+                            {rows.map((row) => (
+                                <tr key={row.label} className="border-t border-border hover:bg-muted/30 transition-colors">
+                                    <td className="px-3 md:px-4 py-3 md:py-2.5 text-sm font-medium">
+                                        {row.label}
+                                    </td>
+                                    <td className={`py-3 md:py-2.5 text-sm text-muted-foreground tabular-nums whitespace-nowrap ${AMOUNT_CELL}`}>
+                                        {formatAmount(row.value)} g
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    )}
+                </table>
+            </div>
+        </div>
+    )
+}
+
+function IngredientsTableHead() {
+    return <DetailTableHead label="Malzeme" />
 }
 
 function MealDetailContent({
@@ -214,6 +294,7 @@ function MealDetailContent({
     }, [mealId, mealName])
 
     const ingredients: Ingredient[] | null = mealDetail?.ingredients ?? null
+    const nutrition = useMemo(() => nutritionRows(mealDetail?.nutrition), [mealDetail])
 
     const allergenData = useMemo(() => {
         if (!ingredients) return null
@@ -330,7 +411,7 @@ function MealDetailContent({
                             <AiPromptGridSkeleton />
                         ) : (
                             <AiPromptGrid
-                                prompt={generateMealAiPrompt(displayName, displayCalories, ingredients, Boolean(mealDetail))}
+                                prompt={generateMealAiPrompt(displayName, displayCalories, ingredients, Boolean(mealDetail), nutrition)}
                             />
                         )}
                     </div>
@@ -367,24 +448,15 @@ function MealDetailContent({
                 <AllergenNudgeCard onNavigate={onRequestClose} />
             ) : null}
 
+            <NutritionTable loading={ingredientsLoading} rows={nutrition} />
+
             <div>
                 <h4 className="text-sm font-medium mb-3 md:mb-3 text-muted-foreground">İçindekiler</h4>
                 {ingredientsLoading ? (
                     <div className="border border-border rounded-lg overflow-hidden" aria-hidden="true">
                         <table className="w-full">
                             <IngredientsTableHead />
-                            <tbody>
-                                {INGREDIENT_SKELETON_WIDTHS.map((width, idx) => (
-                                    <tr key={idx} className="border-t border-border">
-                                        <td className="px-3 md:px-4 py-3 md:py-2.5">
-                                            <Skeleton className="my-[3px] h-3.5" style={{ width }} />
-                                        </td>
-                                        <td className={`py-3 md:py-2.5 ${AMOUNT_CELL}`}>
-                                            <Skeleton className="my-[3px] h-3.5 w-10" />
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
+                            <SkeletonTableRows widths={INGREDIENT_SKELETON_WIDTHS} />
                         </table>
                     </div>
                 ) : ingredients && ingredients.length > 0 ? (

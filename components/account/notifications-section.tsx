@@ -88,10 +88,10 @@ export function NotificationsSection({
                     <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium text-foreground">
-                                Düşük kalorili yemekleri bildirme
+                                Düşük kalorili yemekler bildirilmesin
                             </p>
                             <p className="text-xs text-muted-foreground mt-0.5">
-                                100 g&apos;da kalorisi {LOW_CALORIE_THRESHOLD}&apos;den az olan favori yemekler için e-posta gönderilmez.
+                                {LOW_CALORIE_THRESHOLD} kcal altındaki favoriler bildirilmez.
                             </p>
                         </div>
                         <Switch

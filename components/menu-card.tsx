@@ -192,8 +192,9 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                         </Badge>
                     </div>
                     {!noData && (
-                        <p className="text-xs text-muted-foreground/60 leading-4">
-                            Menü son anda değişebilir.
+                        <p className="text-xs text-muted-foreground/60 leading-4 whitespace-nowrap">
+                            <span className="min-[360px]:hidden">Menü son anda değişebilir.</span>
+                            <span className="hidden min-[360px]:inline">Menü içeriği son anda değişebilir.</span>
                         </p>
                     )}
                 </div>
