@@ -5,7 +5,7 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "@/components/u
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { AiPromptGrid } from "@/components/ai-prompt-menu"
+import { AiPromptGrid, AiPromptGridSkeleton } from "@/components/ai-prompt-menu"
 import { AlertCircle, Info } from "lucide-react"
 import { useMediaQuery } from "../hooks/use-media-query"
 import Image from "next/image"
@@ -18,11 +18,6 @@ import { AllergenNudgeCard } from "@/components/allergen-nudge"
 import { useAllergenPreferences } from "@/hooks/use-allergen-preferences"
 import { useAllergenNudge } from "@/hooks/use-allergen-nudge"
 
-/**
- * /api/meal/[id] yanıtı: detay + tazelik bilgisi.
- * `stale` yalnızca üniversitenin sitesine ulaşılamadığında true olur; o durumda
- * son bilinen veri gösterilir ve kullanıcıya bunun bayat olduğu SÖYLENİR.
- */
 interface MealDetailResponse extends MealDetail {
     fetchedAt?: string
     stale?: boolean
@@ -36,9 +31,6 @@ interface MealDetailProps {
     onOpenChange: (open: boolean) => void
 }
 
-
-
-/** "12 dakika önce" / "3 saat önce" — bayat verinin yaşını insan diliyle söyler. */
 function formatAge(iso?: string): string {
     if (!iso) return "daha önce"
     const minutes = Math.floor((Date.now() - new Date(iso).getTime()) / 60000)
@@ -50,15 +42,11 @@ function formatAge(iso?: string): string {
     return `${days} gün önce`
 }
 
-/**
- * Öğün için hazır istem. Menü kartındakinin tek yemeğe inmiş hâli: aynı üç
- * karakter, ama elde malzeme listesi de olduğu için model tahmin yürütmek
- * yerine gerçek reçeteye bakabiliyor.
- */
 function generateMealAiPrompt(
     name: string,
     calories: number,
-    ingredients: Ingredient[] | null
+    ingredients: Ingredient[] | null,
+    per100g: boolean
 ): string {
     const ingredientLines = ingredients?.length
         ? ingredients.map((i) => `- ${i.name}: ${i.amount} ${i.unit}`).join("\n")
@@ -71,35 +59,23 @@ function generateMealAiPrompt(
 3. **Vize Haftasındaki Öğrenci:** Sadece şuna odaklan: Bu yemek beni mutlu eder mi, doyurur mu ve uyku bastırır mı?
 
 Öğün: ${name}
-Kalori: ${calories} kcal
+Kalori: ${calories} kcal${per100g ? " (100 g için)" : ""}
 Malzemeler (bir porsiyon için):
 ${ingredientLines}`
 }
 
-/**
- * Kalori rozeti: çerçevesiz, rengi yalnızca zeminde. Cümlenin içinde aktığı
- * için mümkün olduğunca kompakt — satır yüksekliğini bozmaz.
- */
 function getCalorieBadgeClasses(calories: number): string {
     const baseClasses =
-        "font-mono border-transparent rounded px-1 py-0 text-[10px] leading-4 align-middle"
+        "tabular-nums border-transparent rounded px-1 py-0 text-[10px] leading-4 align-middle"
     if (calories < 800) {
-        // Yeşil - düşük kalori
         return `${baseClasses} text-green-700 dark:text-green-400 bg-green-500/15`
     }
     if (calories < 1100) {
-        // Turuncu - orta kalori
         return `${baseClasses} text-amber-700 dark:text-amber-400 bg-amber-500/15`
     }
-    // Kırmızı - yüksek kalori
     return `${baseClasses} text-red-700 dark:text-red-400 bg-red-500/15`
 }
 
-/**
- * Görselin üstündeki arama bağlantısı. Etiket butona sığmıyorsa metin butonun
- * içinde kayar; sığıyorsa animasyon hiç çalışmaz — sürekli kayan, sığan bir
- * metin sadece gürültü olurdu.
- */
 function GoogleImageSearchLink({ query }: { query: string }) {
     const viewportRef = useRef<HTMLSpanElement>(null)
     const labelRef = useRef<HTMLSpanElement>(null)
@@ -123,14 +99,11 @@ function GoogleImageSearchLink({ query }: { query: string }) {
     }, [])
 
     return (
-        // Model butonlarıyla aynı kalıp: outline + h-7. Fotoğrafın üstünde
-        // durduğu için zemin her iki temada da opak sabitleniyor; outline
-        // varyantı karanlık temada `bg-input/30` ile yarı saydam geliyor.
         <Button
             asChild
             size="sm"
             variant="outline"
-            className="absolute right-1.5 bottom-1.5 h-7 w-[35%] min-w-[5.5rem] justify-start gap-1.5 border-border/40 bg-background px-2 text-xs shadow-sm hover:bg-accent dark:bg-background dark:hover:bg-accent"
+            className="absolute right-1.5 bottom-1.5 h-7 w-[35%] min-w-[5.5rem] justify-start gap-1.5 bg-background px-2 text-xs shadow-sm hover:bg-accent dark:bg-background dark:hover:bg-accent"
         >
             <a
                 href={`https://www.google.com/search?q=${encodeURIComponent(query)}&tbm=isch`}
@@ -164,6 +137,33 @@ function GoogleImageSearchLink({ query }: { query: string }) {
     )
 }
 
+const INGREDIENT_SKELETON_WIDTHS = ["38%", "26%", "44%", "30%"]
+
+const AMOUNT_CELL = "pl-3 pr-8 md:pl-4 md:pr-10"
+
+function formatAmount(amount: number) {
+    return String(Math.round(amount * 100) / 100).replace(".", ",")
+}
+
+function formatUnit(unit: string) {
+    return unit.toLocaleLowerCase("tr-TR")
+}
+
+function IngredientsTableHead() {
+    return (
+        <thead className="bg-muted/50">
+            <tr>
+                <th className="w-full text-left text-xs font-medium text-muted-foreground px-3 md:px-4 py-2.5 md:py-2">
+                    Malzeme
+                </th>
+                <th className={`text-left text-xs font-medium text-muted-foreground py-2.5 md:py-2 ${AMOUNT_CELL}`}>
+                    Miktar
+                </th>
+            </tr>
+        </thead>
+    )
+}
+
 function MealDetailContent({
     mealId,
     mealName,
@@ -175,15 +175,10 @@ function MealDetailContent({
     const [error, setError] = useState<string | null>(null)
     const [notFound, setNotFound] = useState(false)
 
-    // Model butonlarının grubu başlığına bu id ile bağlanıyor; sunucu ve
-    // istemcide aynı olsun diye useId.
     const aiSectionId = useId()
 
-    // Alerjen arayüzü yalnızca alerjen seçmiş kullanıcıya gösterilir.
     const { preferences, hasAllergenSelection, showsWarnings } = useAllergenPreferences()
 
-    // Tercih yapmamış (ve dürtmeyi reddetmemiş) kullanıcıya, alerjen şeridinin
-    // duracağı yerde tercihe yönlendiren bir katman çıkar.
     const { isEligible: showAllergenNudge } = useAllergenNudge()
 
     useEffect(() => {
@@ -218,19 +213,6 @@ function MealDetailContent({
         fetchMealDetail()
     }, [mealId, mealName])
 
-    /**
-     * Malzeme listesi /api/meal/[id]'den gelir; menü JSON'undaki kopya burada
-     * bilinçli olarak KULLANILMAZ.
-     *
-     * Sebep: yemekhane, ID'yi değiştirmeden reçeteyi güncelleyebiliyor
-     * (ALERJENPLANI K3) ve menü JSON'u günde bir kez üretiliyor — oradan
-     * okumak 24 saate kadar bayat alerjen uyarısı demek.
-     *
-     * Sunucu tarafında 15 dakikalık önbellek var (lib/meal-detail-cache.ts);
-     * bayatlık penceresi bir öğle arasının altında. Site kapalıysa son bilinen
-     * veri `stale: true` ile gelir ve yukarıda ETİKETLENİR; hiçbir şey
-     * uydurulmaz — AllergenStrip "yüklenemedi" der, "alerjen yok" demez.
-     */
     const ingredients: Ingredient[] | null = mealDetail?.ingredients ?? null
 
     const allergenData = useMemo(() => {
@@ -238,10 +220,7 @@ function MealDetailContent({
         return computeMealAllergens(ingredients.map((i) => i.name))
     }, [ingredients])
 
-    /**
-     * Malzeme satırı vurgusu — yalnızca KULLANICININ alerjenlerini tetikleyen
-     * satırlar. Alerjen seçmemiş kullanıcıda tablo hiç değişmez.
-     */
+
     const triggeringIngredients = useMemo(() => {
         const set = new Set<string>()
         if (!hasAllergenSelection) return set
@@ -258,7 +237,6 @@ function MealDetailContent({
         return set
     }, [allergenData, hasAllergenSelection, preferences])
 
-    // Malzeme listesi hiç gelmediyse hata durumu.
     if (error && !ingredients) {
         return (
             <div className="space-y-4">
@@ -293,7 +271,6 @@ function MealDetailContent({
         )
     }
 
-    // Use the fetched data or fallback to props
     const displayCalories = mealDetail?.calories ?? mealCalories
     const displayName = toTitleCase(mealName)
 
@@ -301,17 +278,11 @@ function MealDetailContent({
 
     return (
         <div className="space-y-5 md:space-y-6">
-            {/* Künye: solda 1:1 görsel, sağında yemek adı ve kalorisi. */}
-            {/* items-stretch + görselde self-start: satırın yüksekliğini kare
-                görsel belirler, sağdaki sütun o yüksekliğe uzar. Model
-                butonları böylece görselin alt kenarıyla hizalanabiliyor. */}
             <div className="flex items-stretch gap-3 md:gap-4">
-                <div className="relative aspect-square w-2/5 shrink-0 self-start overflow-hidden rounded-lg bg-muted">
+                <div className="relative aspect-square w-2/5 shrink-0 self-start overflow-hidden rounded-xl bg-muted">
                     {isLoading ? (
-                        <Skeleton className="w-full h-full" />
+                        <Skeleton className="w-full h-full rounded-none" />
                     ) : mealDetail?.imageUrl ? (
-                        // Kutu büyümeden görselin büyümesi: kareyi boşluksuz
-                        // doldur, artan kenarı kırp.
                         <Image
                             src={mealDetail.imageUrl}
                             alt={displayName}
@@ -333,11 +304,7 @@ function MealDetailContent({
                 </div>
 
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    {/* Optik hizalama: satır kutusunun üstündeki boşluk yüzünden
-                        harfler görselin üst kenarından birkaç piksel aşağıda
-                        başlıyordu; sıkı satır aralığı + küçük negatif kaydırma
-                        ile büyük harfin tepesi kenarla aynı hizaya geliyor. */}
-                    <h3 className="-mt-0.5 text-base md:text-lg font-semibold leading-tight text-pretty">
+                    <h3 className="-mt-0.5 text-base md:text-lg font-medium leading-tight text-pretty">
                         {displayName}
                     </h3>
                     <p className="text-sm text-muted-foreground text-pretty">
@@ -348,22 +315,11 @@ function MealDetailContent({
                         değerindedir.
                     </p>
 
-                    {/* Yorum istemi malzeme listesini de taşıyor; liste gelene
-                        kadar butonlar beklemede, yoksa modele eksik reçete
-                        gider. */}
-                    {/* Dört bağlantı kendi bölümü: "İçindekiler" gibi görünür
-                        bir başlığı var, grup da o başlığa bağlı. */}
-                    {/* Boşluk margin ile değil gap ile: `not-sr-only`
-                        margin'i sıfırlıyor, space-y kullanılsa başlık
-                        butonlara yapışıyor. Gizliyken (position:absolute)
-                        başlık gap'te yer kaplamıyor. */}
                     <div
                         className="mt-auto flex flex-col gap-1.5"
                         role="group"
                         aria-labelledby={aiSectionId}
                     >
-                        {/* Dar ekranda başlık gizleniyor ama SİLİNMİYOR: grup
-                            adını buradan alıyor, ekran okuyucuda kalmalı. */}
                         <h4
                             id={aiSectionId}
                             className="sr-only md:not-sr-only text-xs font-medium text-muted-foreground"
@@ -371,23 +327,16 @@ function MealDetailContent({
                             Yapay Zeka ile Yorumla
                         </h4>
                         {ingredientsLoading ? (
-                            <div className="grid grid-cols-2 gap-1.5">
-                                <Skeleton className="h-7" />
-                                <Skeleton className="h-7" />
-                                <Skeleton className="h-7" />
-                                <Skeleton className="h-7" />
-                            </div>
+                            <AiPromptGridSkeleton />
                         ) : (
                             <AiPromptGrid
-                                prompt={generateMealAiPrompt(displayName, displayCalories, ingredients)}
+                                prompt={generateMealAiPrompt(displayName, displayCalories, ingredients, Boolean(mealDetail))}
                             />
                         )}
                     </div>
                 </div>
             </div>
 
-            {/* Bayat veri uyarısı. Alerjen tercihinden BAĞIMSIZ: malzeme
-                tablosunun tamamı eski, bu herkesi ilgilendiriyor. */}
             {!isLoading && mealDetail?.stale && (
                 <div className="flex gap-2 rounded-md border border-border bg-muted/40 p-2.5">
                     <Info className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
@@ -399,11 +348,6 @@ function MealDetailContent({
                 </div>
             )}
 
-            {/* Alerjen şeridi — malzeme tablosunun ÜSTÜNDE.
-                Yalnızca alerjen seçmiş kullanıcıya görünür. Seçmemiş kullanıcı
-                aynı yerde tercihe yönlendiren CTA'yı görür: kutu, tercihi
-                yapınca ne göreceğini tam olarak duracağı yerde vaat ediyor.
-                CTA veriden bağımsız olduğu için malzeme yüklenmesini beklemez. */}
             {showsWarnings ? (
                 ingredientsLoading ? (
                     <Skeleton className="h-20 w-full" />
@@ -423,30 +367,30 @@ function MealDetailContent({
                 <AllergenNudgeCard onNavigate={onRequestClose} />
             ) : null}
 
-            {/* Ingredients Table */}
             <div>
-                <h4 className="text-sm font-semibold mb-3 md:mb-3 text-muted-foreground">İçindekiler</h4>
+                <h4 className="text-sm font-medium mb-3 md:mb-3 text-muted-foreground">İçindekiler</h4>
                 {ingredientsLoading ? (
-                    <div className="space-y-2">
-                        <Skeleton className="h-10 w-full" />
-                        <Skeleton className="h-10 w-full" />
-                        <Skeleton className="h-10 w-full" />
-                        <Skeleton className="h-10 w-full" />
-                        <Skeleton className="h-10 w-full" />
+                    <div className="border border-border rounded-lg overflow-hidden" aria-hidden="true">
+                        <table className="w-full">
+                            <IngredientsTableHead />
+                            <tbody>
+                                {INGREDIENT_SKELETON_WIDTHS.map((width, idx) => (
+                                    <tr key={idx} className="border-t border-border">
+                                        <td className="px-3 md:px-4 py-3 md:py-2.5">
+                                            <Skeleton className="my-[3px] h-3.5" style={{ width }} />
+                                        </td>
+                                        <td className={`py-3 md:py-2.5 ${AMOUNT_CELL}`}>
+                                            <Skeleton className="my-[3px] h-3.5 w-10" />
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
                 ) : ingredients && ingredients.length > 0 ? (
                     <div className="border border-border rounded-lg overflow-hidden">
                         <table className="w-full">
-                            <thead className="bg-muted/50">
-                                <tr>
-                                    <th className="text-left text-xs font-medium text-muted-foreground px-3 md:px-4 py-2.5 md:py-2">
-                                        Malzeme
-                                    </th>
-                                    <th className="text-right text-xs font-medium text-muted-foreground px-3 md:px-4 py-2.5 md:py-2">
-                                        Miktar
-                                    </th>
-                                </tr>
-                            </thead>
+                            <IngredientsTableHead />
                             <tbody>
                                 {ingredients.map((ingredient, idx) => {
                                     const isTrigger = triggeringIngredients.has(
@@ -462,10 +406,10 @@ function MealDetailContent({
                                             }
                                         >
                                             <td className="px-3 md:px-4 py-3 md:py-2.5 text-sm font-medium">
-                                                {ingredient.name}
+                                                {toTitleCase(ingredient.name)}
                                             </td>
-                                            <td className="px-3 md:px-4 py-3 md:py-2.5 text-sm text-muted-foreground text-right font-mono">
-                                                {ingredient.amount} {ingredient.unit}
+                                            <td className={`py-3 md:py-2.5 text-sm text-muted-foreground tabular-nums whitespace-nowrap ${AMOUNT_CELL}`}>
+                                                {formatAmount(ingredient.amount)} {formatUnit(ingredient.unit)}
                                             </td>
                                         </tr>
                                     )
@@ -480,7 +424,6 @@ function MealDetailContent({
                 )}
             </div>
 
-            {/* Sorumluluk reddi — alerjen bilgisi gösterildiyse zorunlu (8.4) */}
             {showsWarnings && (
                 <AllergenDisclaimer className="border-t border-border pt-4" />
             )}
@@ -508,7 +451,7 @@ export function MealDetailModal({ mealId, mealName, mealCalories, open, onOpenCh
         <Drawer open={open} onOpenChange={onOpenChange}>
             <DrawerContent className="max-h-[85vh] px-4 pb-6">
                 <DrawerHeader className="px-0 pt-2 pb-4">
-                    <DrawerTitle className="text-lg font-semibold">Öğün Detayları</DrawerTitle>
+                    <DrawerTitle className="text-lg font-medium">Öğün Detayları</DrawerTitle>
                 </DrawerHeader>
                 <div className="overflow-y-auto px-1 -mx-1">
                     <MealDetailContent mealId={mealId} mealName={mealName} mealCalories={mealCalories} onRequestClose={() => onOpenChange(false)} />

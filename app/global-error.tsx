@@ -21,7 +21,7 @@ export default function GlobalError({
                     textAlign: "center",
                     fontFamily: "system-ui, sans-serif",
                 }}>
-                    <h2 style={{ fontSize: "1.25rem", fontWeight: 600 }}>
+                    <h2 style={{ fontSize: "1.25rem", fontWeight: 500 }}>
                         Bir hata olustu
                     </h2>
                     <p style={{ fontSize: "0.875rem", color: "#6b7280" }}>

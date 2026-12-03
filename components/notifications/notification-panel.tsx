@@ -67,8 +67,6 @@ export function NotificationPanel({
     const repliesTabRef = useRef<HTMLButtonElement>(null)
     const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null)
 
-    // Liste yüksekliğini tam olarak PAGE_SIZE adet çıplak (alıntısız) satır kadar yap:
-    // gizli bir örnek satırı ölçüp 5 ile çarpıyoruz → alt boşluk veya gereksiz scroll oluşmaz.
     const rowProbeRef = useRef<HTMLDivElement>(null)
     const [listHeight, setListHeight] = useState<number | null>(null)
 
@@ -99,7 +97,6 @@ export function NotificationPanel({
         onFetch()
     }, [onFetch])
 
-    // Tab değişince sayfayı sıfırla
     useEffect(() => {
         setPage(0)
     }, [tab])
@@ -133,7 +130,6 @@ export function NotificationPanel({
 
     return (
         <div className="w-[300px] sm:w-[340px] flex flex-col">
-            {/* Gizli ölçüm satırı — gerçek çıplak satırla aynı yapı/yükseklik, layout'u etkilemez */}
             <div
                 ref={rowProbeRef}
                 aria-hidden
@@ -148,9 +144,8 @@ export function NotificationPanel({
                 </div>
             </div>
 
-            {/* Header */}
             <div className="flex items-center justify-between px-3 py-2">
-                <h2 className="text-sm font-semibold text-foreground">Bildirimler</h2>
+                <h2 className="text-sm font-medium text-foreground">Bildirimler</h2>
                 <button
                     onClick={onMarkAllAsRead}
                     disabled={unreadCount === 0}
@@ -163,7 +158,6 @@ export function NotificationPanel({
                 </button>
             </div>
 
-            {/* Tabs */}
             <div ref={tabsRef} className="relative flex items-center gap-4 px-3 pt-1 border-b border-border/40">
                 <button
                     ref={inboxTabRef}
@@ -178,7 +172,7 @@ export function NotificationPanel({
                     Gelen Kutusu
                     {unreadCount > 0 && (
                         <span className={cn(
-                            "inline-flex items-center justify-center min-w-[18px] h-[18px] px-2 rounded-sm text-[10px] font-semibold",
+                            "inline-flex items-center justify-center min-w-[18px] h-[18px] px-2 rounded-sm text-[10px] font-medium",
                             tab === "inbox"
                                 ? "bg-foreground text-background"
                                 : "bg-muted text-muted-foreground"
@@ -221,7 +215,6 @@ export function NotificationPanel({
                 )}
             </div>
 
-            {/* List — sabit yükseklik (tam 5 çıplak bildirim); sayfalar arası zıplama olmaz, uzun içerikte scroll */}
             <ScrollArea
                 className="h-[248px]"
                 style={listHeight ? { height: listHeight } : undefined}
@@ -264,7 +257,7 @@ export function NotificationPanel({
 
                                     <div className="flex-1 min-w-0">
                                         <p className="text-xs leading-snug">
-                                            <span className="font-semibold text-foreground">
+                                            <span className="font-medium text-foreground">
                                                 {notif.actorName || "Anonim"}
                                             </span>{" "}
                                             <span className="text-muted-foreground">
@@ -301,7 +294,6 @@ export function NotificationPanel({
                 )}
             </ScrollArea>
 
-            {/* Pagination */}
             {totalPages > 1 && (
                 <div className="flex items-center justify-between px-3 py-1.5 border-t border-border/40">
                     <button

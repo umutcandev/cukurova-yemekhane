@@ -89,7 +89,7 @@ export function CommentReply({
             <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-sm font-semibold text-foreground truncate">
+                        <span className="text-sm font-medium text-foreground truncate">
                             {reply.userName || "Anonim"}
                         </span>
                         <span className="text-xs text-muted-foreground/60 shrink-0">
@@ -108,7 +108,6 @@ export function CommentReply({
                     />
                 </div>
 
-                {/* Inline image */}
                 {reply.imageUrl && (
                     <div className="mt-1 mb-1">
                         <Image
@@ -161,7 +160,6 @@ export function CommentReply({
                     />
                 </div>
 
-                {/* Inline reply form — targets the parent comment */}
                 {replyingToId === reply.id && !commentsDisabled && (
                     <MessageInput
                         mode="reply"

@@ -11,7 +11,6 @@ import type {
     OutgoingEmail,
 } from "../types.js";
 
-/** Dışa açık, çünkü şablonu göndermeden önce render edip gözden geçirebilmek gerekir. */
 export function buildFavoritesEmail(
     userName: string,
     meals: MealData[],
@@ -88,7 +87,6 @@ export const favoritesChannel: NotificationChannel = {
 
                 const user = userResult[0];
 
-                // Kullanıcının favorilerini çek
                 const userFavorites = await db
                     .select({ mealName: schema.favorites.mealName })
                     .from(schema.favorites)
@@ -114,7 +112,6 @@ export const favoritesChannel: NotificationChannel = {
                     matchedKeys.has(mealKey(m.name))
                 );
 
-                // Düşük kalori filtresi
                 if (sub.excludeLowCalorie) {
                     const before = matchedMeals.length;
                     matchedMeals = matchedMeals.filter(

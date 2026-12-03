@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import { GoogleAnalytics } from "@next/third-parties/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { MenuDataProvider } from "@/components/menu-data-provider"
@@ -8,7 +8,7 @@ import { SessionProvider } from "next-auth/react"
 
 import { Toaster } from "@/components/ui/sonner"
 import { OnboardingModal } from "@/components/onboarding-modal"
-import { SiteFooter } from "@/components/site-footer"
+import { SquircleProvider } from "@/components/squircle-provider"
 import { socialMetadata } from "@/lib/seo"
 import {
   CONTACT_EMAIL,
@@ -21,13 +21,11 @@ import {
 } from "@/lib/site"
 import "./globals.css"
 
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
-})
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
+const allo = localFont({
+  src: "./fonts/Allo.woff2",
+  variable: "--font-allo",
+  weight: "400 500",
+  display: "swap",
 })
 
 export const viewport: Viewport = {
@@ -38,12 +36,6 @@ export const viewport: Viewport = {
   userScalable: false,
 }
 
-/*
- * Burada bilerek `alternates` ve `robots` yok. Root layout metadata'sı kendi
- * metadata'sı olmayan her sayfaya miras kalıyor: canonical vermek girişe bağlı
- * sayfaların ve 404'ün kendini ana sayfanın kopyası ilan etmesine yol açardı,
- * `robots: index` de Next'in 404'e bastığı noindex ile çelişirdi.
- */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -74,11 +66,6 @@ export const metadata: Metadata = {
   },
 }
 
-/**
- * Site kimliği. Tip bilerek WebApplication: burası bir kurum sitesi değil,
- * üniversiteden bağımsız bir web uygulaması. Üniversite `about` altında
- * ayrı bir varlık olarak duruyor ki ajanlar ikisini karıştırmasın.
- */
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -134,7 +121,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+      <body className={`${allo.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -148,10 +135,10 @@ export default function RootLayout({
           <SessionProvider>
             <MenuDataProvider>
               {children}
-              <SiteFooter />
               <OnboardingModal />
             </MenuDataProvider>
             <Toaster />
+            <SquircleProvider />
           </SessionProvider>
           {process.env.NEXT_PUBLIC_GA_ID && (
             <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />

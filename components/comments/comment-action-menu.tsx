@@ -66,7 +66,7 @@ export function CommentActionMenu({
                                 </button>
                             )}
                             <div className="border-t border-border/50 mt-1 pt-1 px-3 pb-0.5">
-                                <span className="text-[10px] font-mono text-muted-foreground/50 select-all">
+                                <span className="text-[10px] tabular-nums text-muted-foreground/50 select-all">
                                     #{comment.id}
                                 </span>
                             </div>
@@ -104,7 +104,7 @@ export function CommentActionMenu({
                     </DropdownMenuItem>
                 )}
                 <DropdownMenuSeparator />
-                <DropdownMenuLabel className="text-[10px] font-mono font-normal text-muted-foreground/50 py-1 select-all">
+                <DropdownMenuLabel className="text-[10px] tabular-nums font-normal text-muted-foreground/50 py-1 select-all">
                     #{comment.id}
                 </DropdownMenuLabel>
             </DropdownMenuContent>

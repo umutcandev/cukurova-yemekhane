@@ -53,7 +53,7 @@ export function NotificationsSection({
     return (
         <section className="space-y-3">
             <div>
-                <h2 className="text-lg font-semibold text-foreground">Bildirimler</h2>
+                <h2 className="text-lg font-medium text-foreground">Bildirimler</h2>
                 <p className="text-sm text-muted-foreground mt-0.5">
                     E-posta bildirim tercihlerinizi yönetin.
                 </p>
@@ -91,7 +91,7 @@ export function NotificationsSection({
                                 Düşük kalorili yemekleri bildirme
                             </p>
                             <p className="text-xs text-muted-foreground mt-0.5">
-                                Kalorisi {LOW_CALORIE_THRESHOLD}&apos;den az olan favori yemekler için e-posta gönderilmez.
+                                100 g&apos;da kalorisi {LOW_CALORIE_THRESHOLD}&apos;den az olan favori yemekler için e-posta gönderilmez.
                             </p>
                         </div>
                         <Switch

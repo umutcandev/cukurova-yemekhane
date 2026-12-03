@@ -1,16 +1,7 @@
 import type { DayMenu } from "./types";
-import type { ContentPage } from "./content/types";
 import { ALLERGEN_LABELS } from "./allergens";
 import { toTitleCase } from "./utils";
 import { SITE_URL, SITE_TITLE, UPSTREAM_URL, absoluteUrl } from "./site";
-
-/**
- * Menünün markdown/düz metin sunumu. Hem `Accept: text/markdown` yanıtları hem
- * llms.txt bu dosyadan beslenir; iki çıktı birbirinden ayrışmasın diye tek yer.
- *
- * NOT: Malzeme listesi bilerek dışarıda bırakıldı — reçete ID sabitken
- * değişebildiği için lib/types.ts'te olduğu gibi burada da bayat kopya tutulmaz.
- */
 
 export function formatLongDate(date: string): string {
     return new Date(`${date}T00:00:00`).toLocaleDateString("tr-TR", {
@@ -22,7 +13,6 @@ export function formatLongDate(date: string): string {
     });
 }
 
-/** Alerjen etiketleri: "kesin" / "muhtemel" ayrımı çıktıda korunur. */
 function formatAllergens(day: DayMenu): string[] {
     const lines: string[] = [];
 
@@ -51,7 +41,7 @@ export function formatDayMarkdown(day: DayMenu): string {
     const sections = [
         heading,
         "",
-        "| Yemek | Kalori |",
+        day.calorieBasis === "100g" ? "| Yemek | Kalori (100 g) |" : "| Yemek | Kalori |",
         "| --- | --- |",
         rows,
         "",
@@ -113,37 +103,6 @@ export function formatMenuMarkdown(days: DayMenu[], today: string): string {
         `- Ajan talimatları: ${absoluteUrl("/llms.txt")}`,
         `- Belirli bir günün menüsü (JSON): ${absoluteUrl("/api/menu/date/YYYY-MM-DD")}`,
     );
-
-    return parts.join("\n");
-}
-
-/** Metin sayfalarının markdown sunumu — React sayfasıyla aynı kaynaktan. */
-export function formatContentPageMarkdown(page: ContentPage): string {
-    const parts = [`# ${page.title}`, "", page.intro, ""];
-
-    for (const section of page.sections) {
-        parts.push(`## ${section.heading}`, "");
-
-        for (const paragraph of section.paragraphs ?? []) {
-            parts.push(paragraph, "");
-        }
-
-        if (section.bullets?.length) {
-            parts.push(...section.bullets.map((bullet) => `- ${bullet}`), "");
-        }
-
-        if (section.links?.length) {
-            parts.push(
-                ...section.links.map(
-                    (link) =>
-                        `- [${link.label}](${link.href.startsWith("http") ? link.href : absoluteUrl(link.href)})`
-                ),
-                ""
-            );
-        }
-    }
-
-    parts.push(`Kaynak: ${absoluteUrl(page.path)}`);
 
     return parts.join("\n");
 }

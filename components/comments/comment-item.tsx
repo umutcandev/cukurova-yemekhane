@@ -93,7 +93,7 @@ export function CommentItem({
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-sm font-semibold text-foreground truncate">
+                            <span className="text-sm font-medium text-foreground truncate">
                                 {comment.userName || "Anonim"}
                             </span>
                             <span className="text-xs text-muted-foreground/60 shrink-0">
@@ -112,7 +112,6 @@ export function CommentItem({
                         />
                     </div>
 
-                    {/* Inline image */}
                     {comment.imageUrl && (
                         <div className="mt-1.5 mb-1">
                             <Image
@@ -131,7 +130,6 @@ export function CommentItem({
                             <MentionText text={comment.content} />
                         </p>
                     )}
-{/* Yanıtla + emoji picker + reaction badges */}
                     <div className="flex items-center gap-1.5 mt-1 flex-wrap">
                         {!commentsDisabled && (
                             <button
@@ -168,7 +166,6 @@ export function CommentItem({
                 </div>
             </div>
 
-            {/* Replies — collapsed by default */}
             {comment.replies.length > 0 && (
                 !expandedReplies.has(comment.id) ? (
                     <button
@@ -210,7 +207,6 @@ export function CommentItem({
                 )
             )}
 
-            {/* Inline reply form (parent comment için) */}
             {replyingToId === comment.id && !commentsDisabled && (
                 <div className="ml-10">
                     <MessageInput

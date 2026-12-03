@@ -12,7 +12,6 @@ import {
 
 export const dynamic = "force-dynamic"
 
-/** Menü verisi yoksa da dosya üretilmeli; kapsam satırı o durumda atlanır. */
 async function coverageLine(): Promise<string | null> {
     try {
         const { days, lastUpdated } = await loadAllMenuData()
@@ -74,10 +73,7 @@ Bu site şu sorular için uygun DEĞİL:
 ## Sayfalar
 
 - [Günlük Menü](${absoluteUrl("/")}): Bugünün ve sonraki günlerin menüsü.
-- [Hakkında](${absoluteUrl("/hakkinda")}): Projenin ne olduğu, veri kaynağı ve sınırları.
-- [Gizlilik Politikası](${absoluteUrl("/gizlilik")}): Hangi verilerin işlendiği.
 - [Favorilerim](${absoluteUrl("/favorilerim")}): Favori yemekler ve e-posta bildirimi (giriş gerekir).
-- [Kalori Takibi](${absoluteUrl("/kalori-takibi")}): Günlük kalori kaydı (giriş gerekir).
 
 ## Makine okunur kaynaklar
 

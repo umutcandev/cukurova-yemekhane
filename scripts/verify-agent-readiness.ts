@@ -1,18 +1,5 @@
-/**
- * Ajan/arama motoru hazırlığının kabul kriterleri.
- *
- * Repoda test altyapısı yok; verify-allergens.ts gibi bu script onun yerini
- * tutar. İki modu var:
- *
- *   pnpm verify-agent            → saf fonksiyonlar (Accept pazarlığı, markdown)
- *   pnpm verify-agent --url=...  → ayrıca canlı uçları doğrular
- *
- * Örnek: pnpm verify-agent --url=http://localhost:3000
- */
 import { prefersMarkdown } from '../lib/accept-markdown.js';
-import { formatContentPageMarkdown, formatDayMarkdown, formatMenuMarkdown } from '../lib/agent-content.js';
-import { aboutPage } from '../lib/content/about.js';
-import { privacyPage } from '../lib/content/privacy.js';
+import { formatDayMarkdown, formatMenuMarkdown } from '../lib/agent-content.js';
 import { formatNotFoundMarkdown } from '../lib/markdown-response.js';
 import {
     INDEXABLE_ROUTES,
@@ -26,20 +13,12 @@ import type { DayMenu } from '../lib/types.js';
 let passed = 0;
 const failures: string[] = [];
 
-/** "Accept-Encoding" içinde "accept" geçtiği için substring kontrolü yetmiyor. */
 function varyHasAccept(header: string | null): boolean {
     return (header ?? '')
         .split(',')
         .some((token) => token.trim().toLowerCase() === 'accept');
 }
 
-/**
- * Bir sayfanın markdown pazarlığı CDN arkasında da çalışır mı?
- *
- * İki yoldan biri yeterli: yanıt `Vary: Accept` taşır, ya da paylaşımlı
- * önbelleğe hiç girmez. Next 16 page route'larında Vary'yi kendi RSC
- * değerleriyle ezdiği için pratikte ikinci yol işliyor (bkz. next.config.mjs).
- */
 function safeForSharedCache(response: Response): boolean {
     if (varyHasAccept(response.headers.get('vary'))) return true;
 
@@ -47,7 +26,6 @@ function safeForSharedCache(response: Response): boolean {
     return /no-store|private|s-maxage=0/.test(cacheControl);
 }
 
-/** Sayfanın canonical'ının işaret ettiği yol; tag yoksa null. */
 function canonicalPath(html: string): string | null {
     const match = html.match(/rel="canonical" href="([^"]+)"/);
     if (!match) return null;
@@ -68,8 +46,6 @@ function equal<T>(name: string, actual: T, expected: T) {
     check(name, actual === expected, `beklenen ${JSON.stringify(expected)}, gelen ${JSON.stringify(actual)}`);
 }
 
-// ─── Accept pazarlığı ────────────────────────────────────────────────────────
-
 console.log('\nAccept: text/markdown pazarlığı');
 
 equal('düz markdown isteği', prefersMarkdown('text/markdown'), true);
@@ -78,7 +54,6 @@ equal('markdown öncelikli liste', prefersMarkdown('text/markdown,text/html;q=0.
 equal('x-markdown eşanlamlısı', prefersMarkdown('text/x-markdown'), true);
 equal('boşluklu liste', prefersMarkdown('text/plain, text/markdown'), true);
 
-// Tarayıcı istekleri HTML almaya devam etmeli — regresyon olursa site bozulur.
 equal(
     'Chrome Accept başlığı',
     prefersMarkdown('text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8'),
@@ -90,25 +65,20 @@ equal('HTML daha yüksek q', prefersMarkdown('text/html,text/markdown;q=0.1'), f
 equal('eşit q → HTML kazanır', prefersMarkdown('text/html;q=0.9,text/markdown;q=0.9'), false);
 equal('q=0 markdown', prefersMarkdown('text/markdown;q=0'), false);
 
-// ─── Yol eşlemesi ────────────────────────────────────────────────────────────
-
 console.log('\nMarkdown karşılığı olan yollar');
 
 equal('ana sayfa', hasMarkdownRendition('/'), true);
-equal('sondaki eğik çizgi', hasMarkdownRendition('/hakkinda/'), true);
-equal('gizlilik', hasMarkdownRendition('/gizlilik'), true);
+equal('sondaki eğik çizgi', hasMarkdownRendition('/favorilerim/'), true);
 equal('girişe bağlı sayfa', hasMarkdownRendition('/favorilerim'), true);
 equal('bilinmeyen yol', hasMarkdownRendition('/yok-boyle-bir-sey'), false);
-equal('yol öneki eşleşmesin', hasMarkdownRendition('/hakkinda-degil'), false);
-equal('alt yol eşleşmesin', hasMarkdownRendition('/hakkinda/alt'), false);
+equal('yol öneki eşleşmesin', hasMarkdownRendition('/favorilerim-degil'), false);
+equal('alt yol eşleşmesin', hasMarkdownRendition('/favorilerim/alt'), false);
 equal('normalizePath boş', normalizePath(''), '/');
-equal('normalizePath çoklu çizgi', normalizePath('/gizlilik///'), '/gizlilik');
+equal('normalizePath çoklu çizgi', normalizePath('/favorilerim///'), '/favorilerim');
 
 check('404 markdown gövdesinde llms.txt', formatNotFoundMarkdown().includes('/llms.txt'));
 check('404 markdown gövdesinde sitemap', formatNotFoundMarkdown().includes('/sitemap.xml'));
 check('404 markdown H1', formatNotFoundMarkdown().startsWith('# 404'));
-
-// ─── Menü markdown çıktısı ───────────────────────────────────────────────────
 
 console.log('\nMenü markdown çıktısı');
 
@@ -175,38 +145,6 @@ check('500 karakterden uzun', menuMarkdown.length > 500, `${menuMarkdown.length}
 const missingToday = formatMenuMarkdown([sampleDay], '2026-09-10');
 check('bugün verisi yoksa da üretiliyor', missingToday.includes('menü verisi bulunmuyor'), missingToday.slice(0, 200));
 
-// ─── Metin sayfaları ─────────────────────────────────────────────────────────
-
-console.log('\nGüven sayfaları (about / privacy)');
-
-for (const page of [aboutPage, privacyPage]) {
-    const markdown = formatContentPageMarkdown(page);
-    const textLength = page.intro.length + page.sections.reduce(
-        (total, section) =>
-            total +
-            section.heading.length +
-            (section.paragraphs?.join('').length ?? 0) +
-            (section.bullets?.join('').length ?? 0),
-        0
-    );
-
-    check(`${page.path} 500+ karakter içerik`, textLength >= 500, `${textLength} karakter`);
-    check(`${page.path} markdown H1`, markdown.startsWith(`# ${page.title}`));
-    check(`${page.path} tüm bölümler H2`, page.sections.every((s) => markdown.includes(`## ${s.heading}`)));
-    check(`${page.path} description dolu`, page.description.length > 50);
-    check(
-        `${page.path} göreli bağlantılar mutlaklaştırılmış`,
-        !/\]\(\/(?!\/)/.test(markdown),
-        'markdown içinde göreli bağlantı kaldı'
-    );
-    check(
-        `${page.path} sitemap'te listeli`,
-        INDEXABLE_ROUTES.some((route) => route.path === page.path)
-    );
-}
-
-// ─── Canlı uçlar (opsiyonel) ─────────────────────────────────────────────────
-
 const urlArg = process.argv.find((arg) => arg.startsWith('--url='));
 
 async function verifyLive(baseUrl: string) {
@@ -215,7 +153,6 @@ async function verifyLive(baseUrl: string) {
     const get = (path: string, headers?: Record<string, string>) =>
         fetch(new URL(path, baseUrl), { headers, redirect: 'manual' });
 
-    // 1. Ana sayfa ham HTML'i: H1 + menü içeriği
     const home = await get('/');
     equal('/ 200 döner', home.status, 200);
     const html = await home.text();
@@ -225,9 +162,6 @@ async function verifyLive(baseUrl: string) {
     check('/ og:type var', /property="og:type"/.test(html));
     check('/ lang="tr"', /<html[^>]+lang="tr"/.test(html));
     check('/ JSON-LD var', html.includes('application/ld+json'));
-    // Yasal sayfalara giden bağlantılar footer'da; ham HTML'den düşmemeli.
-    check('/ ham HTML\'de /hakkinda bağlantısı', html.includes('href="/hakkinda"'));
-    check('/ ham HTML\'de /gizlilik bağlantısı', html.includes('href="/gizlilik"'));
     check('/ og:image mutlak adres', /property="og:image" content="https?:/.test(html));
     const textOnly = html
         .replace(/<script[\s\S]*?<\/script>/g, '')
@@ -242,7 +176,6 @@ async function verifyLive(baseUrl: string) {
         `vary: ${home.headers.get('vary') ?? '(yok)'} | cache-control: ${home.headers.get('cache-control') ?? '(yok)'}`
     );
 
-    // 2. Markdown pazarlığı — her yol kendi gövdesini döndürmeli
     const markdown = await get('/', { Accept: 'text/markdown' });
     equal('/ markdown 200', markdown.status, 200);
     check(
@@ -258,21 +191,6 @@ async function verifyLive(baseUrl: string) {
     const markdownBody = await markdown.text();
     check('/ markdown gövdesi menü başlığıyla başlıyor', markdownBody.startsWith(`# ${SITE_TITLE}`), markdownBody.slice(0, 60));
 
-    /*
-     * Yol eşlemesinin gerçekten çalıştığı burada anlaşılıyor: yol route
-     * handler'a ulaşmazsa her istek ana sayfa menüsünü döndürür.
-     */
-    for (const page of [aboutPage, privacyPage]) {
-        const response = await get(page.path, { Accept: 'text/markdown' });
-        equal(`${page.path} markdown 200`, response.status, 200);
-        const body = await response.text();
-        check(
-            `${page.path} markdown gövdesi sayfaya ait`,
-            body.startsWith(`# ${page.title}`),
-            body.slice(0, 60)
-        );
-    }
-
     for (const route of LOGIN_REQUIRED_ROUTES) {
         const response = await get(route.path, { Accept: 'text/markdown' });
         const body = await response.text();
@@ -283,7 +201,6 @@ async function verifyLive(baseUrl: string) {
         );
     }
 
-    // 3. Gerçek 404 + kurtarma gövdesi
     const missing = await get('/bulunmayan-bir-yol-42');
     equal('bilinmeyen yol 404', missing.status, 404);
     const missingBody = await missing.text();
@@ -298,7 +215,6 @@ async function verifyLive(baseUrl: string) {
         missingMarkdown.headers.get('content-type') ?? '(yok)'
     );
 
-    // 4. Makine okunur dosyalar
     const llms = await get('/llms.txt');
     equal('/llms.txt 200', llms.status, 200);
     const llmsBody = await llms.text();
@@ -318,7 +234,6 @@ async function verifyLive(baseUrl: string) {
     for (const route of INDEXABLE_ROUTES) {
         check(`sitemap ${route.path} içeriyor`, sitemapLocs.includes(route.path), sitemapLocs.join(', '));
     }
-    // Girişe bağlı sayfalar sitemap'te olmamalı; içerik kişiye özel.
     for (const route of LOGIN_REQUIRED_ROUTES) {
         check(`sitemap ${route.path} içermiyor`, !sitemapLocs.includes(route.path), sitemapLocs.join(', '));
     }
@@ -332,32 +247,6 @@ async function verifyLive(baseUrl: string) {
         check(`robots ${route.path} disallow`, robotsBody.includes(`Disallow: ${route.path}`), robotsBody);
     }
 
-    // 5. Güven sayfaları
-    for (const page of [aboutPage, privacyPage]) {
-        const response = await get(page.path);
-        equal(`${page.path} 200`, response.status, 200);
-        const body = await response.text();
-        check(`${page.path} <h1> var`, /<h1[\s>]/.test(body));
-        check(
-            `${page.path} CDN yanlış varyantı servis edemez`,
-            safeForSharedCache(response),
-            `vary: ${response.headers.get('vary') ?? '(yok)'} | cache-control: ${response.headers.get('cache-control') ?? '(yok)'}`
-        );
-        equal(`${page.path} canonical kendini gösteriyor`, canonicalPath(body), page.path);
-        // Next openGraph'ı merge etmiyor; sayfa kendi og:title'ını verince görsel düşerdi.
-        check(`${page.path} og:image korunmuş`, /property="og:image"/.test(body));
-        check(`${page.path} og:site_name korunmuş`, /property="og:site_name"/.test(body));
-        check(
-            `${page.path} twitter:title sayfaya ait`,
-            body.includes(`name="twitter:title" content="${page.title}"`),
-            'ana sayfanın başlığı kalmış olabilir'
-        );
-    }
-
-    /*
-     * canonical root layout'tan miras kalmamalı: girişe bağlı sayfalar ve 404
-     * aksi halde kendini ana sayfanın kopyası ilan eder.
-     */
     for (const route of LOGIN_REQUIRED_ROUTES) {
         const response = await get(route.path, { Cookie: '' });
         const body = await response.text();

@@ -5,7 +5,6 @@ import type { ReadonlyURLSearchParams } from "next/navigation"
 import { MealDetailModal } from "@/components/meal-detail-modal"
 import { MobileBottomNav } from "@/components/mobile-bottom-nav"
 import { MenuCard } from "@/components/menu-card"
-import { NetvayCard } from "@/components/netvay-card"
 import { Header } from "@/components/header"
 import { MenuDataProvider } from "@/components/menu-data-provider"
 import { SearchParamsSync } from "@/components/search-params-sync"
@@ -16,19 +15,15 @@ import { X } from "lucide-react"
 import type { DateRange } from "react-day-picker"
 import type { MenuData } from "@/lib/types"
 
-
 export default function MenuPage({ menuData }: { menuData: MenuData }) {
-    // Tarih her zaman client'ta hesaplanır — cache'li sayfada bile doğru değer döner.
     const initialDate = getTurkeyDate()
 
-    // JSON aralığındaki tüm eksik günler + bugün için sentetik girişler oluştur
     const [augmentedDays] = useState(() => {
         if (menuData.days.length === 0) return menuData.days
 
         const existingDates = new Set(menuData.days.map((day) => day.date))
         const syntheticDays: typeof menuData.days = []
 
-        // JSON'daki ilk ve son tarih arasındaki tüm eksik günleri bul
         const firstDate = menuData.days[0].date
         const lastDate = menuData.days[menuData.days.length - 1].date
         const current = new Date(firstDate + "T00:00:00")
@@ -52,7 +47,6 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
             current.setDate(current.getDate() + 1)
         }
 
-        // Bugün aralık dışındaysa ve veride yoksa, bugün için de ekle
         if (!existingDates.has(initialDate) && (initialDate < firstDate || initialDate > lastDate)) {
             syntheticDays.push({
                 ymk: 0,
@@ -74,10 +68,8 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
         return days
     })
 
-    // menuData.days yerine augmentedDays kullan
     const effectiveMenuData = { ...menuData, days: augmentedDays }
 
-    // Gün değişimini izle; yeni güne geçildiğinde sayfayı otomatik yenile.
     useDayChange()
 
     const [selectedDateRange, setSelectedDateRange] = useState<DateRange | undefined>(undefined)
@@ -97,27 +89,20 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
         localStorage.setItem('hide-github-notice-until', thirtyDaysFromNow.toString())
     }
 
-    // Find today's date or nearest available date for mobile initial view
     const findInitialDateIndex = (): number => {
-        // Use server-provided date to avoid hydration mismatch
         const today = initialDate
 
-        // Try to find today's menu
         const todayIndex = effectiveMenuData.days.findIndex((day) => day.date === today)
         if (todayIndex !== -1) return todayIndex
 
-        // If today not found, find nearest future date
         const futureIndex = effectiveMenuData.days.findIndex((day) => day.date > today)
         if (futureIndex !== -1) return futureIndex
 
-        // If no future dates, use the last available date
         return effectiveMenuData.days.length - 1
     }
 
     const [mobileSelectedDateIndex, setMobileSelectedDateIndex] = useState<number>(findInitialDateIndex())
 
-    // URL'den ?date= parametresini oku → arama sonuçlarından navigasyon.
-    // Hook SearchParamsSync içinde: bkz. components/search-params-sync.tsx
     const [autoOpenCommentsDate, setAutoOpenCommentsDate] = useState<string | null>(null)
     const handleCommentsOpened = useCallback(() => setAutoOpenCommentsDate(null), [])
     const handleSearchParams = useCallback(
@@ -137,12 +122,10 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
         [effectiveMenuData.days]
     )
 
-    // Use initialDate here as well to avoid mismatch
     const today = initialDate
 
     const todayMenu = effectiveMenuData.days.find((day) => day.date === today)
 
-    // Create dates in local timezone to avoid off-by-one errors
     const availableDates = effectiveMenuData.days.map((day) => {
         const [year, month, dayNum] = day.date.split("-").map(Number)
         return new Date(year, month - 1, dayNum)
@@ -150,8 +133,7 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
 
     const selectedDateMenus = selectedDateRange?.from
         ? effectiveMenuData.days.filter((day) => {
-            const dayDateStr = day.date // Already in ISO format: "2025-11-03"
-            // Convert Date to local date string (YYYY-MM-DD) without timezone conversion
+            const dayDateStr = day.date
             const fromDate = selectedDateRange.from!
             const fromStr = `${fromDate.getFullYear()}-${String(fromDate.getMonth() + 1).padStart(2, '0')}-${String(fromDate.getDate()).padStart(2, '0')}`
             const toDate = selectedDateRange.to || selectedDateRange.from!
@@ -176,17 +158,14 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
         setSelectedMeal(null)
     }
 
-    // Mobile navigation handlers
     const handleMobileDateRangeSelect = (range: DateRange | undefined) => {
         if (range?.from) {
-            // Find the index of the selected date
             const index = availableDates.findIndex(
                 (d) => d.toISOString().split("T")[0] === range.from!.toISOString().split("T")[0]
             )
             if (index !== -1) {
                 setMobileSelectedDateIndex(index)
             }
-            // Also update the selected date range for potential display
             setSelectedDateRange(range)
         }
     }
@@ -208,16 +187,12 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
     const mobileCurrentDate = availableDates[mobileSelectedDateIndex]
     const mobileCurrentMenu = effectiveMenuData.days[mobileSelectedDateIndex]
 
-    // Logo kartı yalnızca üstünde gerçekten bir menü kartı varsa gösterilir
-    const hasMenuCard = (!!selectedDateRange?.from && selectedDateMenus.length > 0) || !!mobileCurrentMenu
-
     return (
         <main className="relative min-h-screen bg-background pb-20 md:pb-8">
             <Suspense fallback={null}>
                 <SearchParamsSync onChange={handleSearchParams} />
             </Suspense>
 
-            {/* Halftone Background */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[28rem] w-full bg-[url('/Halftone-Dots-forlight.png')] bg-[length:100%_auto] bg-bottom bg-no-repeat opacity-20 md:hidden dark:bg-[url('/Halftone-Dots-fordark.png')]"
@@ -227,20 +202,15 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
                 }}
             />
 
-            {/* Tüm içerik — halftone DOM sırası nedeniyle zaten üstte, ayrı z-index gerekmez */}
             <div className="relative">
                 <Header />
 
                 <div className="container mx-auto px-4 py-6 md:py-8">
 
-                    {/* Sayfanın tek H1'i. Görsel tasarımda logo bu işi görüyor,
-                        ama logo bir <img> — ekran okuyucular ve tarayıcılar için
-                        metin bir başlık gerekiyor. */}
                     <h1 className="sr-only">
                         Çukurova Üniversitesi Yemekhane Günlük Menüsü
                     </h1>
 
-                    {/* Notice Banner */}
                     {showNotice && (
                         <div className="max-w-md mx-auto mb-4 relative">
                             <button
@@ -256,35 +226,26 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
                         </div>
                     )}
 
-                    {/* MenuDataProvider — favorites, calorie-goal, daily-log API çağrıları burada 1 kez yapılır */}
                     <MenuDataProvider>
-                        {/* Mobile Menu View - Shows selected date(s) from mobile navigation */}
                         <section className="max-w-md mx-auto">
 
-
-
                             {selectedDateRange?.from && selectedDateMenus.length > 0 ? (
-                                // Show range of menus if date range is selected
                                 <div className="grid gap-4">
                                     {selectedDateMenus.map((day, index) => (
                                         <MenuCard key={day.date} day={day} onMealClick={handleMealClick} autoOpenComments={autoOpenCommentsDate === day.date} onCommentsOpened={handleCommentsOpened} allowAllergenNudge={index === 0} />
                                     ))}
                                 </div>
                             ) : mobileCurrentMenu ? (
-                                // Show single menu from arrow navigation
                                 <div className="max-w-md mx-auto">
                                     <MenuCard day={mobileCurrentMenu} onMealClick={handleMealClick} autoOpenComments={autoOpenCommentsDate === mobileCurrentMenu.date} onCommentsOpened={handleCommentsOpened} allowAllergenNudge />
                                 </div>
                             ) : null}
 
-                            {/* Menü kartının hemen altında, aynı genişlikte ortalanmış logo kartı */}
-                            {hasMenuCard && <NetvayCard className="mt-4" />}
                         </section>
                     </MenuDataProvider>
                 </div>
             </div>
 
-            {/* Mobile Bottom Navigation */}
             <MobileBottomNav
                 availableDates={availableDates}
                 currentDate={mobileCurrentDate}
@@ -297,7 +258,6 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
                 totalDays={menuData.totalDays}
             />
 
-            {/* Meal Detail Modal */}
             {selectedMeal && (
                 <MealDetailModal
                     mealId={selectedMeal.id}

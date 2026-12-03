@@ -150,14 +150,9 @@ export function AvatarUploader({
     return (
         <>
             <div className="rounded-xl ring-1 ring-foreground/10 bg-card overflow-hidden">
-                {/* Body — title + description left, avatar right.
-                    Avatar yüksekliği metin bloğuyla eşit (16px başlık + 8px
-                    space-y-2 + tek satır açıklama ≈ 44px); kart bu sayede
-                    kompakt kalıyor. Başlığın leading-none'u ve space-y-2 bu
-                    hesabın parçası — değiştirirken avatar hizası kayar. */}
                 <div className="flex items-center justify-between gap-4 px-4 py-4 sm:gap-6 sm:px-5">
                     <div className="min-w-0 space-y-2">
-                        <h3 className="text-base font-semibold text-foreground leading-none">
+                        <h3 className="text-base font-medium text-foreground leading-none">
                             Profil Fotoğrafı
                         </h3>
                         <p className="text-sm text-muted-foreground text-pretty">
@@ -198,7 +193,6 @@ export function AvatarUploader({
                     />
                 </div>
 
-                {/* Footer — yüksekliği buton belirliyor: h-7 + py-1.5 = 40px. */}
                 <div className="flex items-center justify-between gap-4 border-t border-border/40 bg-muted/50 px-4 py-1.5 sm:px-5">
                     <p className="text-xs text-muted-foreground">
                         Profil fotoğrafı isteğe bağlıdır.

@@ -1,4 +1,3 @@
-// Build'de sabitlenir: YEMEKHANE_ORIGIN buildtime'da da tanımlı olmalı.
 const upstreamOrigin = process.env.YEMEKHANE_ORIGIN
 const proxyImagePattern = upstreamOrigin
   ? [
@@ -10,7 +9,6 @@ const proxyImagePattern = upstreamOrigin
     ]
   : []
 
-/** @type {import('next').NextConfig} */
 const nextConfig = {
   async headers() {
     return [
@@ -25,21 +23,11 @@ const nextConfig = {
         ],
       },
       {
-        // Ana sayfa her ziyarette sunucudan taze alınır; tarayıcı ve CDN cache'i devre dışı.
         source: '/',
         headers: [
           {
             key: 'Cache-Control',
             value: 'no-store, must-revalidate',
-          },
-        ],
-      },
-      {
-        source: '/(hakkinda|gizlilik)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'private, no-cache, must-revalidate',
           },
         ],
       },
