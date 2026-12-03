@@ -39,6 +39,7 @@ import { AiPromptMenu } from "@/components/ai-prompt-menu"
 import { useAllergenPreferences } from "@/hooks/use-allergen-preferences"
 import { useAllergenNudge } from "@/hooks/use-allergen-nudge"
 import type { AllergenHit, DietFlags } from "@/lib/allergens"
+import { getMealRole } from "@/lib/meal-role"
 
 function KcalIcon({ className }: { className?: string }) {
     return (
@@ -93,6 +94,7 @@ interface Meal {
     allergens?: AllergenHit[]
     unmappedIngredients?: string[]
     dietFlags?: DietFlags
+    isOption?: boolean
 }
 
 interface MenuDay {
@@ -101,6 +103,7 @@ interface MenuDay {
     hasData: boolean
     meals: Meal[]
     totalCalories: number
+    calorieBasis?: "100g"
 }
 
 interface MenuCardProps {
@@ -328,12 +331,12 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                                                 dietPreference={allergenPrefs.dietPreference}
                                             />
                                             {toTitleCase(meal.name)}
-                                            {day.meals.length === 5 && idx === 0 && (
+                                            {getMealRole(day.meals, idx) === "main" && (
                                                 <Badge variant="secondary" className="font-mono font-normal text-[10px] h-5 px-2 text-muted-foreground bg-secondary/50 shrink-0">
                                                     Ana Yemek
                                                 </Badge>
                                             )}
-                                            {day.meals.length === 5 && idx === 1 && (
+                                            {getMealRole(day.meals, idx) === "option" && (
                                                 <Badge variant="secondary" className="font-mono font-normal text-[10px] h-5 px-2 text-muted-foreground bg-secondary/50 shrink-0">
                                                     Seçenek
                                                 </Badge>
@@ -498,6 +501,11 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                                 <span className="font-mono font-semibold text-foreground/80">{day.totalCalories}</span>
                                 {" kcal şeklindedir."}
                             </p>
+                            {day.calorieBasis === "100g" && (
+                                <p className="px-2 pb-1.5 text-[12px] text-muted-foreground/60 leading-tight">
+                                    Yemek kalorileri 100 g içindir.
+                                </p>
+                            )}
                         </DropdownMenuContent>
                     </DropdownMenu>
                 </div>

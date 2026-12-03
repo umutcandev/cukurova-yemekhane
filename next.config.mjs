@@ -55,6 +55,11 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'yemekhaneyonetim.cu.edu.tr',
+        pathname: '/static/yemekler/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'r2-bucket.cukurova.app',
         pathname: '/**',
       },

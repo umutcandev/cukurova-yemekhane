@@ -4,6 +4,7 @@ import { useState, useRef, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Download, Share2, Loader2 } from "lucide-react"
 import { toPng } from "html-to-image"
+import { getMealRole } from "@/lib/meal-role"
 import {
     Dialog,
     DialogContent,
@@ -18,6 +19,7 @@ interface Meal {
     id: string
     name: string
     calories: number
+    isOption?: boolean
 }
 
 interface MenuDay {
@@ -165,7 +167,7 @@ function ShareableMenuTemplate({ day, templateRef }: { day: MenuDay; templateRef
                                 }}>
                                     {meal.name}
                                 </span>
-                                {day.meals.length === 5 && idx === 0 && (
+                                {getMealRole(day.meals, idx) === "main" && (
                                     <span style={{
                                         fontSize: "10px",
                                         fontWeight: "500",
@@ -179,7 +181,7 @@ function ShareableMenuTemplate({ day, templateRef }: { day: MenuDay; templateRef
                                         Ana Yemek
                                     </span>
                                 )}
-                                {day.meals.length === 5 && idx === 1 && (
+                                {getMealRole(day.meals, idx) === "option" && (
                                     <span style={{
                                         fontSize: "10px",
                                         fontWeight: "500",
