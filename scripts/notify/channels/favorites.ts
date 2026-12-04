@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import * as schema from "../../../lib/db/schema.js";
 import { LOW_CALORIE_THRESHOLD } from "../../../lib/constants.js";
+import { mealSlug } from "../../../lib/menu-page.js";
 import { SITE_URL } from "../env.js";
 import { emailShell, safeTitle, maskEmail } from "../format.js";
 import type {
@@ -51,8 +52,10 @@ export const favoritesChannel: NotificationChannel = {
         let skipped = 0;
         let failed = 0;
 
-        const mealKey = (name: string) =>
-            name.replace(/\s+/g, " ").trim().toLocaleUpperCase("tr-TR");
+        // Yemek ID'leri site güncellemesinde sayısaldan slug'a döndüğü için
+        // eşleşme isim üzerinden: büyük/küçük harf, Türkçe karakter, boşluk ve
+        // noktalama farkları slug'da yok olur ("TERBİYELİ KÖFTE" = "Terbiyeli Köfte").
+        const mealKey = (name: string) => mealSlug(name);
         const todayMealsByKey = new Map(menu.meals.map((m) => [mealKey(m.name), m]));
 
         const subscribedUsers = await db

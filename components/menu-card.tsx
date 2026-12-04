@@ -12,6 +12,7 @@ import {
     TableCell,
 } from "@/components/ui/table"
 import { LikeDislikeButtons } from "@/components/like-dislike-buttons"
+import { refreshMenuStats, useMenuStats } from "@/hooks/use-menu-stats"
 import { MenuShareButton } from "@/components/menu-share-bar"
 import { AuthModal } from "@/components/auth-modal"
 import { Button } from "@/components/ui/button"
@@ -147,16 +148,9 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
             onCommentsOpened?.()
         }
     }, [autoOpenComments, onCommentsOpened])
-    const [commentCount, setCommentCount] = useState<number | null>(null)
+    const commentCount = useMenuStats(day.date)?.comments ?? null
     const noData = day.meals.length === 0
     const prompt = generateAiPrompt(day)
-
-    useEffect(() => {
-        fetch(`/api/comments?menuDate=${day.date}&count=true`)
-            .then((r) => r.json())
-            .then((d) => setCommentCount(d.count ?? 0))
-            .catch(() => setCommentCount(0))
-    }, [day.date])
 
     const handleFavoriteClick = async (e: React.MouseEvent, mealName: string, mealId?: string) => {
         e.stopPropagation()
@@ -192,8 +186,9 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                         </Badge>
                     </div>
                     {!noData && (
-                        <p className="text-xs text-muted-foreground/60 leading-4">
-                            Menü son anda değişebilir.
+                        <p className="text-xs text-muted-foreground/60 leading-4 whitespace-nowrap">
+                            <span className="min-[360px]:hidden">Menü son anda değişebilir.</span>
+                            <span className="hidden min-[360px]:inline">Menü içeriği son anda değişebilir.</span>
                         </p>
                     )}
                 </div>
@@ -375,12 +370,7 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                 open={showComments}
                 onOpenChange={(open) => {
                     setShowComments(open)
-                    if (!open) {
-                        fetch(`/api/comments?menuDate=${day.date}&count=true`)
-                            .then((r) => r.json())
-                            .then((d) => setCommentCount(d.count ?? 0))
-                            .catch(() => { })
-                    }
+                    if (!open) refreshMenuStats(day.date)
                 }}
                 menuDate={day.date}
             />

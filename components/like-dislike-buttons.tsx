@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { updateMenuStats, useMenuStats } from "@/hooks/use-menu-stats"
 
 function ThumbIcon({ down = false, className }: { down?: boolean; className?: string }) {
     return (
@@ -59,6 +60,8 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
 
     const DEBOUNCE_MS = 300
 
+    const stats = useMenuStats(menuDate)
+
     const storageKey = `reaction_${menuDate}`
 
     useEffect(() => {
@@ -71,24 +74,13 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
         if (storedAction === "like" || storedAction === "dislike") {
             setUserAction(storedAction)
         }
-
-        const fetchCounts = async () => {
-            try {
-                const res = await fetch(`/api/reactions?date=${menuDate}`)
-                if (res.ok) {
-                    const data = await res.json()
-                    setLikeCount(data.likeCount)
-                    setDislikeCount(data.dislikeCount)
-                }
-            } catch (error) {
-                console.error("Failed to fetch reaction counts:", error)
-                setLikeCount(0)
-                setDislikeCount(0)
-            }
-        }
-
-        fetchCounts()
     }, [menuDate, storageKey])
+
+    useEffect(() => {
+        if (!stats || isLoading) return
+        setLikeCount(stats.likes)
+        setDislikeCount(stats.dislikes)
+    }, [stats, isLoading])
 
     const handleReaction = useCallback(async (action: "like" | "dislike") => {
         const now = Date.now()
@@ -166,6 +158,10 @@ export function LikeDislikeButtons({ menuDate }: LikeDislikeButtonsProps) {
 
             setLikeCount(finalData.likeCount)
             setDislikeCount(finalData.dislikeCount)
+            updateMenuStats(menuDate, {
+                likes: finalData.likeCount,
+                dislikes: finalData.dislikeCount,
+            })
         } catch (error) {
             console.error("Failed to update reaction:", error)
             setUserAction(previousAction)
