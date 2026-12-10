@@ -1,7 +1,7 @@
 {
   "month": "2026-12",
-  "lastUpdated": "2026-12-04T05:01:08.833Z",
-  "scrapeDate": "2026-12-04",
+  "lastUpdated": "2026-12-10T05:01:07.768Z",
+  "scrapeDate": "2026-12-10",
   "totalDays": 24,
   "days": [
     {
@@ -43,7 +43,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "patates-tava-etsiz",
@@ -65,7 +65,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "meyhane-pilavi",
@@ -86,12 +86,12 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "pancar-salata",
           "name": "Pancar Salata",
-          "calories": 85,
+          "calories": 74,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -107,7 +107,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "meyve-elma",
@@ -120,11 +120,11 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 380,
-      "totalCaloriesWithOption": 337,
+      "totalCalories": 369,
+      "totalCaloriesWithOption": 326,
       "calorieBasis": "100g"
     },
     {
@@ -152,7 +152,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "etsiz-nohut-yahnisi",
@@ -174,7 +174,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sehriyeli-pirinc-pilavi",
@@ -195,7 +195,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "yogurt",
@@ -216,7 +216,7 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "salatalik-tursusu",
@@ -237,7 +237,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
       "totalCalories": 469,
@@ -253,7 +253,7 @@
         {
           "id": "tavuk-doner-pat-kizartma",
           "name": "Tavuk Döner+Pat.Kızartma",
-          "calories": 189,
+          "calories": 151,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -269,7 +269,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "firin-patates-etsiz",
@@ -291,7 +291,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "nohutlu-pirinc-pilavi",
@@ -304,7 +304,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "mevsim-salata",
@@ -326,7 +326,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "ayran",
@@ -347,10 +347,10 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 471,
+      "totalCalories": 433,
       "totalCaloriesWithOption": 427,
       "calorieBasis": "100g"
     },
@@ -379,7 +379,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "etsiz-kapuska",
@@ -393,7 +393,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sehriyeli-bulgur-pilavi",
@@ -415,7 +415,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "cacik",
@@ -436,7 +436,7 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "halka-tatli",
@@ -464,7 +464,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
       "totalCalories": 760,
@@ -510,33 +510,20 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "kabak-kizartma-yogurtlu",
-          "name": "Kabak Kızartma (Yoğurtlu)",
-          "calories": 132,
+          "id": "firin-patates-etsiz",
+          "name": "Fırın Patates (Etsiz)",
+          "calories": 145,
           "category": "ana_yemek",
           "isOption": true,
-          "allergens": [],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "salgam",
-          "name": "Şalgam",
-          "calories": 11,
-          "category": "ana_yemek",
           "allergens": [
             {
-              "id": "sulfit",
-              "confidence": "muhtemel",
+              "id": "gluten",
+              "confidence": "kesin",
               "from": [
-                "ŞALGAM"
+                "UN"
               ]
             }
           ],
@@ -545,7 +532,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "soslu-makarna",
@@ -566,7 +553,28 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "salgam",
+          "name": "Şalgam",
+          "calories": 11,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "sulfit",
+              "confidence": "muhtemel",
+              "from": [
+                "ŞALGAM"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "meyve-elma",
@@ -579,17 +587,118 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
       "totalCalories": 418,
-      "totalCaloriesWithOption": 347,
+      "totalCaloriesWithOption": 360,
       "calorieBasis": "100g"
     },
     {
       "ymk": 6,
       "date": "2026-12-08",
       "dayName": "Salı",
+      "hasData": true,
+      "meals": [
+        {
+          "id": "etli-kuru-fasulye",
+          "name": "Etli Kuru Fasulye",
+          "calories": 187,
+          "category": "ana_yemek",
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": true,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "kuru-fasulye-etsiz",
+          "name": "Kuru Fasülye (Etsiz)",
+          "calories": 130,
+          "category": "ana_yemek",
+          "isOption": true,
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "sehriyeli-pirinc-pilavi",
+          "name": "Şehriyeli Pirinç Pilavı",
+          "calories": 191,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "ARPA ŞEHRİYE"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "yogurt",
+          "name": "Yoğurt",
+          "calories": 78,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "sut",
+              "confidence": "kesin",
+              "from": [
+                "YOĞURT"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "salatalik-tursusu",
+          "name": "Salatalık Turşusu",
+          "calories": 14,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "sulfit",
+              "confidence": "muhtemel",
+              "from": [
+                "SALATALIK TURŞUSU"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        }
+      ],
+      "totalCalories": 470,
+      "totalCaloriesWithOption": 413,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 7,
+      "date": "2026-12-09",
+      "dayName": "Çarşamba",
       "hasData": true,
       "meals": [
         {
@@ -611,7 +720,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "patatesli-borek",
@@ -654,35 +763,7 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "tahin-helva",
-          "name": "Tahin Helva",
-          "calories": 487,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "muhtemel",
-              "from": [
-                "HELVA"
-              ]
-            },
-            {
-              "id": "susam",
-              "confidence": "muhtemel",
-              "from": [
-                "HELVA"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "mercimek-corba",
@@ -703,7 +784,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "roka-salata",
@@ -724,173 +805,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        }
-      ],
-      "totalCalories": 799,
-      "totalCaloriesWithOption": 850,
-      "calorieBasis": "100g"
-    },
-    {
-      "ymk": 7,
-      "date": "2026-12-09",
-      "dayName": "Çarşamba",
-      "hasData": true,
-      "meals": [
-        {
-          "id": "hasan-pasa-kofte-pureli",
-          "name": "Hasan Paşa Köfte (Püreli)",
-          "calories": 222,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "EKMEK SOMUN",
-                "UN"
-              ]
-            },
-            {
-              "id": "sut",
-              "confidence": "kesin",
-              "from": [
-                "KAŞAR PEYNİRİ",
-                "SÜT",
-                "BİTKİSEL MARGARİN"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "kesin",
-              "from": [
-                "YUMURTA"
-              ]
-            },
-            {
-              "id": "soya",
-              "confidence": "muhtemel",
-              "from": [
-                "BİTKİSEL MARGARİN"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "peynirli-borek",
-          "name": "Peynirli Börek",
-          "calories": 240,
-          "category": "ana_yemek",
-          "isOption": true,
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "YUFKA"
-              ]
-            },
-            {
-              "id": "sut",
-              "confidence": "kesin",
-              "from": [
-                "TAM YAĞLI BEYAZ PEYNİR",
-                "YOĞURT"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "kesin",
-              "from": [
-                "YUMURTA"
-              ]
-            },
-            {
-              "id": "susam",
-              "confidence": "kesin",
-              "from": [
-                "SUSAM"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "sebzeli-eriste-pilavi",
-          "name": "Sebzeli Erişte Pilavı",
-          "calories": 144,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "ERİŞTE MAKARNA",
-                "TAVUK BULYON",
-                "ÇESNİ"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "muhtemel",
-              "from": [
-                "ERİŞTE MAKARNA"
-              ]
-            },
-            {
-              "id": "soya",
-              "confidence": "muhtemel",
-              "from": [
-                "TAVUK BULYON",
-                "ÇESNİ"
-              ]
-            },
-            {
-              "id": "hardal",
-              "confidence": "muhtemel",
-              "from": [
-                "ÇESNİ"
-              ]
-            },
-            {
-              "id": "kereviz",
-              "confidence": "muhtemel",
-              "from": [
-                "TAVUK BULYON",
-                "ÇESNİ"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "besamel-soslu-misir-corbasi",
-          "name": "Beşamel Soslu Mısır Çorbası",
-          "calories": 45,
-          "category": "ana_yemek",
-          "allergens": [],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "meyve-muz",
@@ -903,11 +818,11 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 509,
-      "totalCaloriesWithOption": 527,
+      "totalCalories": 410,
+      "totalCaloriesWithOption": 461,
       "calorieBasis": "100g"
     },
     {
@@ -919,15 +834,15 @@
         {
           "id": "icli-kofte-par-pat",
           "name": "İçli Köfte+Par.Pat.",
-          "calories": 350,
+          "calories": 348,
           "category": "ana_yemek",
           "allergens": [
             {
               "id": "gluten",
               "confidence": "kesin",
               "from": [
-                "İÇLİ KÖFTE (3 ADET)",
-                "PARMAK PATATES DONMUŞ"
+                "PARMAK PATATES DONMUŞ",
+                "İÇLİ KÖFTE (3 ADET)"
               ]
             }
           ],
@@ -936,7 +851,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "mantar-kavurma",
@@ -950,12 +865,12 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "terbiyeli-tavuk-corba",
-          "name": "Terbiyeli Tavuk Çorba",
-          "calories": 50,
+          "id": "yayla-corba",
+          "name": "Yayla Çorba",
+          "calories": 65,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -982,15 +897,15 @@
           ],
           "unmappedIngredients": [],
           "dietFlags": {
-            "hasMeat": true,
+            "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "pancar-salata",
           "name": "Pancar Salata",
-          "calories": 85,
+          "calories": 74,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -1006,7 +921,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "tulumba-tatli",
@@ -1041,11 +956,11 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 822,
-      "totalCaloriesWithOption": 540,
+      "totalCalories": 824,
+      "totalCaloriesWithOption": 544,
       "calorieBasis": "100g"
     },
     {
@@ -1055,141 +970,10 @@
       "hasData": true,
       "meals": [
         {
-          "id": "etli-kuru-fasulye",
-          "name": "Etli Kuru Fasulye",
-          "calories": 187,
+          "id": "soslu-firin-tavuk",
+          "name": "Soslu Fırın Tavuk",
+          "calories": 255,
           "category": "ana_yemek",
-          "allergens": [],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "kuru-fasulye-etsiz",
-          "name": "Kuru Fasülye (Etsiz)",
-          "calories": 130,
-          "category": "ana_yemek",
-          "isOption": true,
-          "allergens": [],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "sehriyeli-pirinc-pilavi",
-          "name": "Şehriyeli Pirinç Pilavı",
-          "calories": 191,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "ARPA ŞEHRİYE"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "yogurt",
-          "name": "Yoğurt",
-          "calories": 78,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "sut",
-              "confidence": "kesin",
-              "from": [
-                "YOĞURT"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "salatalik-tursusu",
-          "name": "Salatalık Turşusu",
-          "calories": 14,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "sulfit",
-              "confidence": "muhtemel",
-              "from": [
-                "SALATALIK TURŞUSU"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        }
-      ],
-      "totalCalories": 470,
-      "totalCaloriesWithOption": 413,
-      "calorieBasis": "100g"
-    },
-    {
-      "ymk": 10,
-      "date": "2026-12-14",
-      "dayName": "Pazartesi",
-      "hasData": true,
-      "meals": [
-        {
-          "id": "sini-kofte",
-          "name": "Sini Köfte",
-          "calories": 226,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "UN",
-                "EKMEK SOMUN"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "kesin",
-              "from": [
-                "YUMURTA"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "etsiz-nohut-yahnisi",
-          "name": "Etsiz Nohut Yahnisi",
-          "calories": 153,
-          "category": "ana_yemek",
-          "isOption": true,
           "allergens": [
             {
               "id": "gluten",
@@ -1201,10 +985,24 @@
           ],
           "unmappedIngredients": [],
           "dietFlags": {
+            "hasMeat": true,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "zeytinyagli-barbunya",
+          "name": "Zeytinyağlı Barbunya",
+          "calories": 126,
+          "category": "ana_yemek",
+          "isOption": true,
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sebzeli-eriste-pilavi",
@@ -1257,40 +1055,69 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "ayran",
-          "name": "Ayran",
-          "calories": 35,
+          "id": "besamel-soslu-misir-corbasi",
+          "name": "Beşamel Soslu Mısır Çorbası",
+          "calories": 52,
           "category": "ana_yemek",
           "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "UN",
+                "TAVUK BULYON"
+              ]
+            },
             {
               "id": "sut",
               "confidence": "kesin",
               "from": [
-                "AYRAN"
+                "SÜT"
+              ]
+            },
+            {
+              "id": "soya",
+              "confidence": "muhtemel",
+              "from": [
+                "TAVUK BULYON"
+              ]
+            },
+            {
+              "id": "kereviz",
+              "confidence": "muhtemel",
+              "from": [
+                "TAVUK BULYON"
               ]
             }
           ],
           "unmappedIngredients": [],
           "dietFlags": {
-            "hasMeat": false,
+            "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "turlu-tursu",
-          "name": "Türlü Turşu",
-          "calories": 14,
+          "id": "tahin-helva",
+          "name": "Tahin Helva",
+          "calories": 487,
           "category": "ana_yemek",
           "allergens": [
             {
-              "id": "sulfit",
+              "id": "gluten",
               "confidence": "muhtemel",
               "from": [
-                "KARIŞIK TURŞU"
+                "HELVA"
+              ]
+            },
+            {
+              "id": "susam",
+              "confidence": "muhtemel",
+              "from": [
+                "HELVA"
               ]
             }
           ],
@@ -1299,11 +1126,135 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 419,
-      "totalCaloriesWithOption": 346,
+      "totalCalories": 938,
+      "totalCaloriesWithOption": 809,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 10,
+      "date": "2026-12-14",
+      "dayName": "Pazartesi",
+      "hasData": true,
+      "meals": [
+        {
+          "id": "soslu-dalyan-kofte-patates-puresi",
+          "name": "SOSLU DALYAN KÖFTE + PATATES PÜRESİ",
+          "calories": 185,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "UN",
+                "EKMEK SOMUN"
+              ]
+            },
+            {
+              "id": "sut",
+              "confidence": "kesin",
+              "from": [
+                "SÜT",
+                "BİTKİSEL MARGARİN"
+              ]
+            },
+            {
+              "id": "yumurta",
+              "confidence": "kesin",
+              "from": [
+                "YUMURTA"
+              ]
+            },
+            {
+              "id": "soya",
+              "confidence": "muhtemel",
+              "from": [
+                "BİTKİSEL MARGARİN"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": true,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "etsiz-kapuska",
+          "name": "Etsiz Kapuska",
+          "calories": 47,
+          "category": "ana_yemek",
+          "isOption": true,
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "nohutlu-pirinc-pilavi",
+          "name": "Nohutlu Pirinç Pilavı",
+          "calories": 183,
+          "category": "ana_yemek",
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "yogurt",
+          "name": "Yoğurt",
+          "calories": 78,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "sut",
+              "confidence": "kesin",
+              "from": [
+                "YOĞURT"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "salatalik-tursusu",
+          "name": "Salatalık Turşusu",
+          "calories": 14,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "sulfit",
+              "confidence": "muhtemel",
+              "from": [
+                "SALATALIK TURŞUSU"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        }
+      ],
+      "totalCalories": 460,
+      "totalCaloriesWithOption": 322,
       "calorieBasis": "100g"
     },
     {
@@ -1313,9 +1264,9 @@
       "hasData": true,
       "meals": [
         {
-          "id": "patates-musakka",
-          "name": "Patates Musakka",
-          "calories": 146,
+          "id": "soslu-firin-baget",
+          "name": "Soslu Fırın Baget",
+          "calories": 151,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -1331,12 +1282,12 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "patates-musakka-etsiz",
-          "name": "Patates Musakka (Etsiz)",
-          "calories": 144,
+          "id": "firin-patates-etsiz",
+          "name": "Fırın Patates (Etsiz)",
+          "calories": 145,
           "category": "ana_yemek",
           "isOption": true,
           "allergens": [
@@ -1353,7 +1304,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sehriyeli-bulgur-pilavi",
@@ -1375,7 +1326,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "cacik",
@@ -1396,7 +1347,7 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "meyve-portakal",
@@ -1409,17 +1360,191 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 465,
-      "totalCaloriesWithOption": 463,
+      "totalCalories": 470,
+      "totalCaloriesWithOption": 464,
       "calorieBasis": "100g"
     },
     {
       "ymk": 12,
       "date": "2026-12-16",
       "dayName": "Çarşamba",
+      "hasData": true,
+      "meals": [
+        {
+          "id": "anali-kizli",
+          "name": "Analı kızlı",
+          "calories": 1,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "UN"
+              ]
+            }
+          ],
+          "unmappedIngredients": [
+            "ANALI KIZLI(20*3 ANALI ,60 GR KIZLI)"
+          ],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "zeytinyagli-barbunya",
+          "name": "Zeytinyağlı Barbunya",
+          "calories": 126,
+          "category": "ana_yemek",
+          "isOption": true,
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "sebzeli-eriste-pilavi",
+          "name": "Sebzeli Erişte Pilavı",
+          "calories": 144,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "ERİŞTE MAKARNA",
+                "TAVUK BULYON",
+                "ÇESNİ"
+              ]
+            },
+            {
+              "id": "yumurta",
+              "confidence": "muhtemel",
+              "from": [
+                "ERİŞTE MAKARNA"
+              ]
+            },
+            {
+              "id": "soya",
+              "confidence": "muhtemel",
+              "from": [
+                "TAVUK BULYON",
+                "ÇESNİ"
+              ]
+            },
+            {
+              "id": "hardal",
+              "confidence": "muhtemel",
+              "from": [
+                "ÇESNİ"
+              ]
+            },
+            {
+              "id": "kereviz",
+              "confidence": "muhtemel",
+              "from": [
+                "TAVUK BULYON",
+                "ÇESNİ"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": true,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "mevsim-salata",
+          "name": "Mevsim Salata",
+          "calories": 64,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "sulfit",
+              "confidence": "muhtemel",
+              "from": [
+                "SİRKE",
+                "SALATALIK TURŞUSU"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "browni",
+          "name": "Browni",
+          "calories": 260,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "UN",
+                "KABARTMA TOZU"
+              ]
+            },
+            {
+              "id": "sut",
+              "confidence": "kesin",
+              "from": [
+                "BİTKİSEL MARGARİN",
+                "SÜT"
+              ]
+            },
+            {
+              "id": "yumurta",
+              "confidence": "kesin",
+              "from": [
+                "YUMURTA"
+              ]
+            },
+            {
+              "id": "sert_kabuklu",
+              "confidence": "muhtemel",
+              "from": [
+                "HİNDİSTAN CEVİZİ"
+              ]
+            },
+            {
+              "id": "soya",
+              "confidence": "muhtemel",
+              "from": [
+                "BİTKİSEL MARGARİN"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        }
+      ],
+      "totalCalories": 469,
+      "totalCaloriesWithOption": 594,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 13,
+      "date": "2026-12-17",
+      "dayName": "Perşembe",
       "hasData": true,
       "meals": [
         {
@@ -1441,20 +1566,41 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "firin-karnabahar",
-          "name": "Fırın Karnabahar",
-          "calories": 37,
+          "id": "kabak-kizartma-yogurtlu",
+          "name": "Kabak Kızartma (Yoğurtlu)",
+          "calories": 129,
           "category": "ana_yemek",
           "isOption": true,
+          "allergens": [
+            {
+              "id": "sut",
+              "confidence": "kesin",
+              "from": [
+                "YOĞURT"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "sehriyeli-pirinc-pilavi",
+          "name": "Şehriyeli Pirinç Pilavı",
+          "calories": 191,
+          "category": "ana_yemek",
           "allergens": [
             {
               "id": "gluten",
               "confidence": "kesin",
               "from": [
-                "UN"
+                "ARPA ŞEHRİYE"
               ]
             }
           ],
@@ -1463,20 +1609,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "nohutlu-pirinc-pilavi",
-          "name": "Nohutlu Pirinç Pilavı",
-          "calories": 183,
-          "category": "ana_yemek",
-          "allergens": [],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "salgam",
@@ -1497,7 +1630,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "revani",
@@ -1549,17 +1682,17 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 752,
-      "totalCaloriesWithOption": 534,
+      "totalCalories": 760,
+      "totalCaloriesWithOption": 634,
       "calorieBasis": "100g"
     },
     {
-      "ymk": 13,
-      "date": "2026-12-17",
-      "dayName": "Perşembe",
+      "ymk": 14,
+      "date": "2026-12-18",
+      "dayName": "Cuma",
       "hasData": true,
       "meals": [
         {
@@ -1581,7 +1714,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "etsiz-nohut-yahnisi",
@@ -1603,7 +1736,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sehriyeli-bulgur-pilavi",
@@ -1625,12 +1758,12 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "yogurt",
-          "name": "Yoğurt",
-          "calories": 78,
+          "name": "yoğurt",
+          "calories": 71,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -1646,7 +1779,7 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "salatalik-tursusu",
@@ -1667,159 +1800,11 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 478,
-      "totalCaloriesWithOption": 445,
-      "calorieBasis": "100g"
-    },
-    {
-      "ymk": 14,
-      "date": "2026-12-18",
-      "dayName": "Cuma",
-      "hasData": true,
-      "meals": [
-        {
-          "id": "eksili-kofte",
-          "name": "Ekşili Köfte",
-          "calories": 215,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "UN",
-                "EKMEK SOMUN"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "kesin",
-              "from": [
-                "YUMURTA"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "kuru-fasulye-etsiz",
-          "name": "Kuru Fasülye (Etsiz)",
-          "calories": 130,
-          "category": "ana_yemek",
-          "isOption": true,
-          "allergens": [],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "soslu-makarna",
-          "name": "Soslu Makarna",
-          "calories": 146,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "MAKARNA"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "browni",
-          "name": "Browni",
-          "calories": 260,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "UN",
-                "KABARTMA TOZU"
-              ]
-            },
-            {
-              "id": "sut",
-              "confidence": "kesin",
-              "from": [
-                "BİTKİSEL MARGARİN",
-                "SÜT"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "kesin",
-              "from": [
-                "YUMURTA"
-              ]
-            },
-            {
-              "id": "sert_kabuklu",
-              "confidence": "muhtemel",
-              "from": [
-                "HİNDİSTAN CEVİZİ"
-              ]
-            },
-            {
-              "id": "soya",
-              "confidence": "muhtemel",
-              "from": [
-                "BİTKİSEL MARGARİN"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "mevsim-salata",
-          "name": "Mevsim Salata",
-          "calories": 64,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "sulfit",
-              "confidence": "muhtemel",
-              "from": [
-                "SİRKE",
-                "SALATALIK TURŞUSU"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        }
-      ],
-      "totalCalories": 685,
-      "totalCaloriesWithOption": 600,
+      "totalCalories": 471,
+      "totalCaloriesWithOption": 438,
       "calorieBasis": "100g"
     },
     {
@@ -1829,9 +1814,146 @@
       "hasData": true,
       "meals": [
         {
-          "id": "arap-tava",
-          "name": "Arap Tava",
-          "calories": 110,
+          "id": "antep-usulu-etli-patates",
+          "name": "Antep Usulü Etli Patates",
+          "calories": 149,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "UN"
+              ]
+            },
+            {
+              "id": "sut",
+              "confidence": "kesin",
+              "from": [
+                "YOĞURT"
+              ]
+            },
+            {
+              "id": "yumurta",
+              "confidence": "kesin",
+              "from": [
+                "YUMURTA"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": true,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "antep-usulu-etsiz-patates",
+          "name": "Antep Usulü Etsiz Patates",
+          "calories": 103,
+          "category": "ana_yemek",
+          "isOption": true,
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "UN"
+              ]
+            },
+            {
+              "id": "sut",
+              "confidence": "kesin",
+              "from": [
+                "YOĞURT"
+              ]
+            },
+            {
+              "id": "yumurta",
+              "confidence": "kesin",
+              "from": [
+                "YUMURTA"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "meyhane-pilavi",
+          "name": "Meyhane Pilavı",
+          "calories": 117,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "kesin",
+              "from": [
+                "BULGUR"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "salgam",
+          "name": "Şalgam",
+          "calories": 11,
+          "category": "ana_yemek",
+          "allergens": [
+            {
+              "id": "sulfit",
+              "confidence": "muhtemel",
+              "from": [
+                "ŞALGAM"
+              ]
+            }
+          ],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "meyve-mandalina",
+          "name": "Meyve (Mandalina)",
+          "calories": 59,
+          "category": "ana_yemek",
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        }
+      ],
+      "totalCalories": 336,
+      "totalCaloriesWithOption": 290,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 16,
+      "date": "2026-12-22",
+      "dayName": "Salı",
+      "hasData": true,
+      "meals": [
+        {
+          "id": "tavuk-sote",
+          "name": "Tavuk Sote",
+          "calories": 102,
           "category": "ana_yemek",
           "allergens": [],
           "unmappedIngredients": [],
@@ -1839,7 +1961,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "kabak-tava-etsiz",
@@ -1861,162 +1983,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "sebzeli-eriste-pilavi",
-          "name": "Sebzeli Erişte Pilavı",
-          "calories": 144,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "ERİŞTE MAKARNA",
-                "TAVUK BULYON",
-                "ÇESNİ"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "muhtemel",
-              "from": [
-                "ERİŞTE MAKARNA"
-              ]
-            },
-            {
-              "id": "soya",
-              "confidence": "muhtemel",
-              "from": [
-                "TAVUK BULYON",
-                "ÇESNİ"
-              ]
-            },
-            {
-              "id": "hardal",
-              "confidence": "muhtemel",
-              "from": [
-                "ÇESNİ"
-              ]
-            },
-            {
-              "id": "kereviz",
-              "confidence": "muhtemel",
-              "from": [
-                "TAVUK BULYON",
-                "ÇESNİ"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "yogurt",
-          "name": "Yoğurt",
-          "calories": 78,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "sut",
-              "confidence": "kesin",
-              "from": [
-                "YOĞURT"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "meyve-mandalina",
-          "name": "Meyve (Mandalina)",
-          "calories": 59,
-          "category": "ana_yemek",
-          "allergens": [],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        }
-      ],
-      "totalCalories": 391,
-      "totalCaloriesWithOption": 403,
-      "calorieBasis": "100g"
-    },
-    {
-      "ymk": 16,
-      "date": "2026-12-22",
-      "dayName": "Salı",
-      "hasData": true,
-      "meals": [
-        {
-          "id": "tavuk-haslama",
-          "name": "Tavuk Haşlama",
-          "calories": 120,
-          "category": "ana_yemek",
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "UN"
-              ]
-            },
-            {
-              "id": "sut",
-              "confidence": "kesin",
-              "from": [
-                "YOĞURT"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "kesin",
-              "from": [
-                "YUMURTA"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "patates-tava-etsiz",
-          "name": "Patates Tava (Etsiz)",
-          "calories": 77,
-          "category": "ana_yemek",
-          "isOption": true,
-          "allergens": [
-            {
-              "id": "gluten",
-              "confidence": "kesin",
-              "from": [
-                "UN"
-              ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "soslu-makarna",
@@ -2037,19 +2004,20 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "salgam",
-          "name": "Şalgam",
-          "calories": 11,
+          "id": "mevsim-salata",
+          "name": "Mevsim Salata",
+          "calories": 64,
           "category": "ana_yemek",
           "allergens": [
             {
               "id": "sulfit",
               "confidence": "muhtemel",
               "from": [
-                "ŞALGAM"
+                "SİRKE",
+                "SALATALIK TURŞUSU"
               ]
             }
           ],
@@ -2058,7 +2026,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sutlu-irmik-tatlisi",
@@ -2101,11 +2069,11 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 418,
-      "totalCaloriesWithOption": 375,
+      "totalCalories": 453,
+      "totalCaloriesWithOption": 473,
       "calorieBasis": "100g"
     },
     {
@@ -2115,10 +2083,24 @@
       "hasData": true,
       "meals": [
         {
-          "id": "terbiyeli-kofte",
-          "name": "Terbiyeli Köfte",
-          "calories": 203,
+          "id": "kiymali-mantar-sote",
+          "name": "Kıymalı Mantar Sote",
+          "calories": 69,
           "category": "ana_yemek",
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": true,
+            "hasAnimalProduct": true
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "etsiz-nohut-yahnisi",
+          "name": "Etsiz Nohut Yahnisi",
+          "calories": 153,
+          "category": "ana_yemek",
+          "isOption": true,
           "allergens": [
             {
               "id": "gluten",
@@ -2126,54 +2108,27 @@
               "from": [
                 "UN"
               ]
-            },
-            {
-              "id": "sut",
-              "confidence": "kesin",
-              "from": [
-                "YOĞURT"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "kesin",
-              "from": [
-                "YUMURTA"
-              ]
             }
           ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "mantar-kavurma",
-          "name": "Mantar Kavurma",
-          "calories": 68,
-          "category": "ana_yemek",
-          "isOption": true,
-          "allergens": [],
           "unmappedIngredients": [],
           "dietFlags": {
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "mercimekli-bulgur-pilavi",
-          "name": "Mercimekli Bulgur Pilavı",
-          "calories": 206,
+          "id": "sehriyeli-bulgur-pilavi",
+          "name": "Şehriyeli Bulgur Pilavı",
+          "calories": 200,
           "category": "ana_yemek",
           "allergens": [
             {
               "id": "gluten",
               "confidence": "kesin",
               "from": [
-                "BULGUR"
+                "BULGUR",
+                "ARPA ŞEHRİYE"
               ]
             }
           ],
@@ -2182,7 +2137,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "karnabahar-salatasi",
@@ -2203,7 +2158,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "halka-tatli",
@@ -2231,11 +2186,11 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 813,
-      "totalCaloriesWithOption": 678,
+      "totalCalories": 673,
+      "totalCaloriesWithOption": 757,
       "calorieBasis": "100g"
     },
     {
@@ -2245,16 +2200,38 @@
       "hasData": true,
       "meals": [
         {
-          "id": "kayseri-tava",
-          "name": "Kayseri Tava",
-          "calories": 159,
+          "id": "pilic-izgara-pure",
+          "name": "Piliç Izgara+Püre",
+          "calories": 42,
           "category": "ana_yemek",
           "allergens": [
             {
-              "id": "gluten",
+              "id": "sut",
               "confidence": "kesin",
               "from": [
-                "UN"
+                "SÜT",
+                "BİTKİSEL MARGARİN"
+              ]
+            },
+            {
+              "id": "soya",
+              "confidence": "muhtemel",
+              "from": [
+                "BİTKİSEL MARGARİN"
+              ]
+            },
+            {
+              "id": "hardal",
+              "confidence": "muhtemel",
+              "from": [
+                "KÖRİ"
+              ]
+            },
+            {
+              "id": "kereviz",
+              "confidence": "muhtemel",
+              "from": [
+                "KÖRİ"
               ]
             }
           ],
@@ -2263,7 +2240,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "peynirli-borek",
@@ -2307,7 +2284,7 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sehriyeli-pirinc-pilavi",
@@ -2328,7 +2305,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "domates-corba",
@@ -2357,24 +2334,39 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "meyve-muz",
-          "name": "Meyve (Muz)",
-          "calories": 98,
+          "id": "tahin-helva",
+          "name": "Tahin Helva",
+          "calories": 487,
           "category": "ana_yemek",
-          "allergens": [],
+          "allergens": [
+            {
+              "id": "gluten",
+              "confidence": "muhtemel",
+              "from": [
+                "HELVA"
+              ]
+            },
+            {
+              "id": "susam",
+              "confidence": "muhtemel",
+              "from": [
+                "HELVA"
+              ]
+            }
+          ],
           "unmappedIngredients": [],
           "dietFlags": {
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 511,
-      "totalCaloriesWithOption": 592,
+      "totalCalories": 783,
+      "totalCaloriesWithOption": 981,
       "calorieBasis": "100g"
     },
     {
@@ -2394,7 +2386,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "kuru-fasulye-etsiz",
@@ -2408,7 +2400,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sehriyeli-bulgur-pilavi",
@@ -2430,7 +2422,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "yogurt",
@@ -2451,11 +2443,11 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "turlu-tursu",
-          "name": "Türlü Turşu",
+          "id": "salatalik-tursusu",
+          "name": "Salatalık Turşusu",
           "calories": 14,
           "category": "ana_yemek",
           "allergens": [
@@ -2463,7 +2455,7 @@
               "id": "sulfit",
               "confidence": "muhtemel",
               "from": [
-                "KARIŞIK TURŞU"
+                "SALATALIK TURŞUSU"
               ]
             }
           ],
@@ -2472,7 +2464,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
       "totalCalories": 479,
@@ -2486,24 +2478,23 @@
       "hasData": true,
       "meals": [
         {
-          "id": "eksili-kofte",
-          "name": "Ekşili Köfte",
-          "calories": 215,
+          "id": "kiymali-eristeli-yesil-mercimek",
+          "name": "Kıymalı Erişteli Yeşil Mercimek",
+          "calories": 124,
           "category": "ana_yemek",
           "allergens": [
             {
               "id": "gluten",
               "confidence": "kesin",
               "from": [
-                "UN",
-                "EKMEK SOMUN"
+                "ERİŞTE MAKARNA"
               ]
             },
             {
               "id": "yumurta",
-              "confidence": "kesin",
+              "confidence": "muhtemel",
               "from": [
-                "YUMURTA"
+                "ERİŞTE MAKARNA"
               ]
             }
           ],
@@ -2512,7 +2503,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "kabak-tava-etsiz",
@@ -2534,19 +2525,20 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "soslu-makarna",
-          "name": "Soslu Makarna",
-          "calories": 146,
+          "id": "sehriyeli-bulgur-pilavi",
+          "name": "Şehriyeli Bulgur Pilavı",
+          "calories": 200,
           "category": "ana_yemek",
           "allergens": [
             {
               "id": "gluten",
               "confidence": "kesin",
               "from": [
-                "MAKARNA"
+                "BULGUR",
+                "ARPA ŞEHRİYE"
               ]
             }
           ],
@@ -2555,28 +2547,53 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "yogurt",
-          "name": "Yoğurt",
-          "calories": 78,
+          "id": "sogan-corbasi",
+          "name": "Soğan Çorbası",
+          "calories": 56,
           "category": "ana_yemek",
           "allergens": [
             {
-              "id": "sut",
+              "id": "gluten",
               "confidence": "kesin",
               "from": [
-                "YOĞURT"
+                "TAVUK BULYON",
+                "ÇESNİ",
+                "UN"
+              ]
+            },
+            {
+              "id": "soya",
+              "confidence": "muhtemel",
+              "from": [
+                "TAVUK BULYON",
+                "ÇESNİ"
+              ]
+            },
+            {
+              "id": "hardal",
+              "confidence": "muhtemel",
+              "from": [
+                "ÇESNİ"
+              ]
+            },
+            {
+              "id": "kereviz",
+              "confidence": "muhtemel",
+              "from": [
+                "TAVUK BULYON",
+                "ÇESNİ"
               ]
             }
           ],
           "unmappedIngredients": [],
           "dietFlags": {
-            "hasMeat": false,
+            "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "meyve-armut",
@@ -2589,11 +2606,11 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 503,
-      "totalCaloriesWithOption": 410,
+      "totalCalories": 444,
+      "totalCaloriesWithOption": 442,
       "calorieBasis": "100g"
     },
     {
@@ -2603,9 +2620,9 @@
       "hasData": true,
       "meals": [
         {
-          "id": "pilic-izgara",
-          "name": "Piliç Izgara",
-          "calories": 147,
+          "id": "pilic-izgara-pure",
+          "name": "Piliç Izgara+Püre",
+          "calories": 42,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -2643,62 +2660,75 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "patatesli-borek",
-          "name": "Patatesli Börek",
-          "calories": 180,
+          "id": "etsiz-kapuska",
+          "name": "Etsiz Kapuska",
+          "calories": 47,
           "category": "ana_yemek",
           "isOption": true,
+          "allergens": [],
+          "unmappedIngredients": [],
+          "dietFlags": {
+            "hasMeat": false,
+            "hasAnimalProduct": false
+          },
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
+        },
+        {
+          "id": "besamel-soslu-misir-corbasi",
+          "name": "Beşamel Soslu Mısır Çorbası",
+          "calories": 52,
+          "category": "ana_yemek",
           "allergens": [
             {
               "id": "gluten",
               "confidence": "kesin",
               "from": [
-                "YUFKA"
+                "UN",
+                "TAVUK BULYON"
               ]
             },
             {
               "id": "sut",
               "confidence": "kesin",
               "from": [
-                "YOĞURT"
+                "SÜT"
               ]
             },
             {
-              "id": "yumurta",
-              "confidence": "kesin",
+              "id": "soya",
+              "confidence": "muhtemel",
               "from": [
-                "YUMURTA"
+                "TAVUK BULYON"
               ]
             },
             {
-              "id": "susam",
-              "confidence": "kesin",
+              "id": "kereviz",
+              "confidence": "muhtemel",
               "from": [
-                "SUSAM"
+                "TAVUK BULYON"
               ]
             }
           ],
           "unmappedIngredients": [],
           "dietFlags": {
-            "hasMeat": false,
+            "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "mevsim-salata",
-          "name": "Mevsim Salata",
-          "calories": 64,
+          "id": "pancar-salata",
+          "name": "Pancar Salata",
+          "calories": 74,
           "category": "ana_yemek",
           "allergens": [
             {
               "id": "sulfit",
               "confidence": "muhtemel",
               "from": [
-                "SİRKE",
                 "SALATALIK TURŞUSU"
               ]
             }
@@ -2708,41 +2738,48 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "sehriye-corba",
-          "name": "Şehriye Çorba",
-          "calories": 64,
+          "id": "irmik-helvasi",
+          "name": "İrmik Helvası",
+          "calories": 358,
           "category": "ana_yemek",
           "allergens": [
             {
               "id": "gluten",
               "confidence": "kesin",
               "from": [
-                "ARPA ŞEHRİYE",
-                "UN"
+                "İRMİK"
               ]
-            }
-          ],
-          "unmappedIngredients": [],
-          "dietFlags": {
-            "hasMeat": false,
-            "hasAnimalProduct": false
-          },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
-        },
-        {
-          "id": "ayran",
-          "name": "Ayran",
-          "calories": 35,
-          "category": "ana_yemek",
-          "allergens": [
+            },
             {
               "id": "sut",
               "confidence": "kesin",
               "from": [
-                "AYRAN"
+                "SÜT",
+                "BİTKİSEL MARGARİN"
+              ]
+            },
+            {
+              "id": "sert_kabuklu",
+              "confidence": "kesin",
+              "from": [
+                "ÇAM FISTIĞI"
+              ]
+            },
+            {
+              "id": "soya",
+              "confidence": "muhtemel",
+              "from": [
+                "BİTKİSEL MARGARİN"
+              ]
+            },
+            {
+              "id": "sulfit",
+              "confidence": "muhtemel",
+              "from": [
+                "KUŞ ÜZÜMÜ"
               ]
             }
           ],
@@ -2751,11 +2788,11 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 310,
-      "totalCaloriesWithOption": 343,
+      "totalCalories": 526,
+      "totalCaloriesWithOption": 531,
       "calorieBasis": "100g"
     },
     {
@@ -2783,12 +2820,12 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "patates-musakka-etsiz",
-          "name": "Patates Musakka (Etsiz)",
-          "calories": 144,
+          "id": "patates-tava-etsiz",
+          "name": "Patates Tava (Etsiz)",
+          "calories": 77,
           "category": "ana_yemek",
           "isOption": true,
           "allergens": [
@@ -2805,7 +2842,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sebzeli-eriste-pilavi",
@@ -2858,12 +2895,12 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
-          "id": "terbiyeli-tavuk-corba",
-          "name": "Terbiyeli Tavuk Çorba",
-          "calories": 50,
+          "id": "mercimek-corba",
+          "name": "Mercimek Çorba",
+          "calories": 99,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -2872,28 +2909,14 @@
               "from": [
                 "UN"
               ]
-            },
-            {
-              "id": "sut",
-              "confidence": "kesin",
-              "from": [
-                "YOĞURT"
-              ]
-            },
-            {
-              "id": "yumurta",
-              "confidence": "kesin",
-              "from": [
-                "YUMURTA"
-              ]
             }
           ],
           "unmappedIngredients": [],
           "dietFlags": {
-            "hasMeat": true,
-            "hasAnimalProduct": true
+            "hasMeat": false,
+            "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "tulumba-tatli",
@@ -2928,11 +2951,11 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 677,
-      "totalCaloriesWithOption": 675,
+      "totalCalories": 726,
+      "totalCaloriesWithOption": 657,
       "calorieBasis": "100g"
     },
     {
@@ -2942,9 +2965,9 @@
       "hasData": true,
       "meals": [
         {
-          "id": "etli-nohut",
-          "name": "Etli Nohut",
-          "calories": 186,
+          "id": "soslu-firin-tavuk",
+          "name": "Soslu Fırın Tavuk",
+          "calories": 255,
           "category": "ana_yemek",
           "allergens": [
             {
@@ -2960,7 +2983,7 @@
             "hasMeat": true,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "etsiz-nohut-yahnisi",
@@ -2982,7 +3005,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "sehriyeli-pirinc-pilavi",
@@ -3003,7 +3026,7 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "yogurt",
@@ -3024,7 +3047,7 @@
             "hasMeat": false,
             "hasAnimalProduct": true
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         },
         {
           "id": "salatalik-tursusu",
@@ -3045,10 +3068,10 @@
             "hasMeat": false,
             "hasAnimalProduct": false
           },
-          "enrichedAt": "2026-12-04T05:01:08.833Z"
+          "enrichedAt": "2026-12-10T05:01:07.768Z"
         }
       ],
-      "totalCalories": 469,
+      "totalCalories": 538,
       "totalCaloriesWithOption": 436,
       "calorieBasis": "100g"
     },
