@@ -11,6 +11,7 @@ import { SearchParamsSync } from "@/components/search-params-sync"
 import { getTurkeyDate } from "@/lib/date-utils"
 import { useDayChange } from "@/hooks/use-day-change"
 import { X } from "lucide-react"
+import { DehostLogo } from "@/components/dehost-logo"
 
 import type { DateRange } from "react-day-picker"
 import type { MenuData } from "@/lib/types"
@@ -220,9 +221,22 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
                             >
                                 <X className="w-3 h-3" />
                             </button>
-                            <p className="block border border-dashed border-border rounded-lg px-3 py-3 text-xs text-muted-foreground/80 bg-muted/20">
-                                Bu proje <a href="https://yemekhane.cu.edu.tr/" title="Çukurova Yemekhane" target="_blank" rel="noopener noreferrer nofollow" style={{ textDecoration: "underline" }}>Çukurova Üniversitesinden</a> bağımsız, tamamen gönüllü ve <a href="https://github.com/umutcandev/cukurova-yemekhane" title="Çukurova Yemekhane GitHub" target="_blank" rel="noopener noreferrer nofollow" style={{ textDecoration: "underline" }}>açık kaynak</a> geliştirilmektedir.
-                            </p>
+                            <div className="flex items-center gap-3 border border-dashed border-border rounded-lg pl-3 pr-7 py-2.5 text-xs text-muted-foreground/80 bg-muted/20">
+                                <a
+                                    href="https://dehost.com.tr/?utm_source=cukurova-yemekhane&utm_medium=sponsor&utm_campaign=notice_banner"
+                                    title="dehost"
+                                    target="_blank"
+                                    rel="sponsored noopener noreferrer"
+                                    className="shrink-0 flex flex-col items-start gap-[3px] text-foreground/80 hover:text-foreground transition-colors"
+                                >
+                                    <span className="text-[6.5px] leading-none font-medium tracking-[0.14em] text-muted-foreground/70">SPONSORLU</span>
+                                    <DehostLogo className="h-4 w-auto" />
+                                </a>
+                                <span aria-hidden className="h-6 w-px shrink-0 bg-border" />
+                                <p className="leading-snug">
+                                    Bu proje üniversiteden bağımsız, gönüllü ve <a href="https://github.com/umutcandev/cukurova-yemekhane" title="Çukurova Yemekhane GitHub" target="_blank" rel="noopener noreferrer nofollow" style={{ textDecoration: "underline" }}>açık kaynak</a> bir projedir.
+                                </p>
+                            </div>
                         </div>
                     )}
 
