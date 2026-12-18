@@ -125,7 +125,7 @@ export function parseMenuPage(html: string): ParsedMenuPage {
         const regular: ParsedMeal[] = [];
         const options: ParsedMeal[] = [];
 
-        $container.find('[onclick^="openFoodModalFromEl"]').each((_, el) => {
+         $container.find('[onclick^="openFoodModalFromEl"], [data-on-click="openFoodModalFromEl"]').each((_, el) => {
             const $el = $(el);
             const name = ($el.attr('data-ad') || '').replace(/\s+/g, ' ').trim();
             if (!name) return;
