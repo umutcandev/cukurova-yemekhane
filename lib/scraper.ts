@@ -12,6 +12,13 @@ export async function scrapeFullMonth(): Promise<MenuData> {
     throw new Error('Menü sayfasında hiç gün bulunamadı');
   }
 
+  const totalMeals = page.days.reduce((sum, d) => sum + d.meals.length, 0);
+  if (totalMeals === 0) {
+    throw new Error(
+      `Menü sayfasında ${page.days.length} gün bulundu ama hiç yemek parse edilemedi — site yapısı değişmiş olabilir (lib/menu-page.ts selector'larını kontrol et)`
+    );
+  }
+  
   const days: DayMenu[] = page.days.map((day) => ({
     ymk: 0,
     date: day.date,
