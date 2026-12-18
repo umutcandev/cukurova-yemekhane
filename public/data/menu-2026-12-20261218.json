@@ -1,0 +1,248 @@
+{
+  "month": "2026-12",
+  "lastUpdated": "2026-12-18T05:00:54.139Z",
+  "scrapeDate": "2026-12-18",
+  "totalDays": 24,
+  "days": [
+    {
+      "ymk": 1,
+      "date": "2026-12-01",
+      "dayName": "Salı",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 369,
+      "totalCaloriesWithOption": 326,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 2,
+      "date": "2026-12-02",
+      "dayName": "Çarşamba",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 469,
+      "totalCaloriesWithOption": 436,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 3,
+      "date": "2026-12-03",
+      "dayName": "Perşembe",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 433,
+      "totalCaloriesWithOption": 427,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 4,
+      "date": "2026-12-04",
+      "dayName": "Cuma",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 760,
+      "totalCaloriesWithOption": 651,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 5,
+      "date": "2026-12-07",
+      "dayName": "Pazartesi",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 418,
+      "totalCaloriesWithOption": 360,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 6,
+      "date": "2026-12-08",
+      "dayName": "Salı",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 470,
+      "totalCaloriesWithOption": 413,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 7,
+      "date": "2026-12-09",
+      "dayName": "Çarşamba",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 410,
+      "totalCaloriesWithOption": 461,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 8,
+      "date": "2026-12-10",
+      "dayName": "Perşembe",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 824,
+      "totalCaloriesWithOption": 544,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 9,
+      "date": "2026-12-11",
+      "dayName": "Cuma",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 884,
+      "totalCaloriesWithOption": 809,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 10,
+      "date": "2026-12-14",
+      "dayName": "Pazartesi",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 421,
+      "totalCaloriesWithOption": 389,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 11,
+      "date": "2026-12-15",
+      "dayName": "Salı",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 487,
+      "totalCaloriesWithOption": 482,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 12,
+      "date": "2026-12-16",
+      "dayName": "Çarşamba",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 564,
+      "totalCaloriesWithOption": 534,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 13,
+      "date": "2026-12-17",
+      "dayName": "Perşembe",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 374,
+      "totalCaloriesWithOption": 499,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 14,
+      "date": "2026-12-18",
+      "dayName": "Cuma",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 422,
+      "totalCaloriesWithOption": 400,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 15,
+      "date": "2026-12-21",
+      "dayName": "Pazartesi",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 402,
+      "totalCaloriesWithOption": 437,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 16,
+      "date": "2026-12-22",
+      "dayName": "Salı",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 453,
+      "totalCaloriesWithOption": 473,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 17,
+      "date": "2026-12-23",
+      "dayName": "Çarşamba",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 815,
+      "totalCaloriesWithOption": 734,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 18,
+      "date": "2026-12-24",
+      "dayName": "Perşembe",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 978,
+      "totalCaloriesWithOption": 902,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 19,
+      "date": "2026-12-25",
+      "dayName": "Cuma",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 478,
+      "totalCaloriesWithOption": 445,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 20,
+      "date": "2026-12-28",
+      "dayName": "Pazartesi",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 438,
+      "totalCaloriesWithOption": 436,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 21,
+      "date": "2026-12-29",
+      "dayName": "Salı",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 335,
+      "totalCaloriesWithOption": 340,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 22,
+      "date": "2026-12-30",
+      "dayName": "Çarşamba",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 306,
+      "totalCaloriesWithOption": 459,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 23,
+      "date": "2026-12-31",
+      "dayName": "Perşembe",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 663,
+      "totalCaloriesWithOption": 696,
+      "calorieBasis": "100g"
+    },
+    {
+      "ymk": 24,
+      "date": "2027-01-01",
+      "dayName": "Cuma",
+      "hasData": false,
+      "meals": [],
+      "totalCalories": 0,
+      "totalCaloriesWithOption": 0,
+      "calorieBasis": "100g"
+    }
+  ]
+}
