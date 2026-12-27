@@ -24,3 +24,16 @@ export function parseScrapeDate(filename: string): string | null {
     return match ? match[1] : null;
 }
 
+
+/**
+ * Get minutes elapsed since midnight in Turkey (Europe/Istanbul) timezone
+ */
+export function getTurkeyMinutes(): number {
+    const [hours, minutes] = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Istanbul',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+    }).format(new Date()).split(':').map(Number);
+    return hours * 60 + minutes;
+}
