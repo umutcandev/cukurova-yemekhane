@@ -106,7 +106,7 @@ export function AllergenStrip({
         return (
             <div className={className}>
                 <Notice>
-                    Bu yemek için malzeme listesi yayınlanmamış, bu yüzden alerjen
+                    Bu yemek için malzeme listesi yayımlanmamış, bu yüzden alerjen
                     analizi yapılamıyor.
                 </Notice>
             </div>
@@ -144,8 +144,8 @@ export function AllergenStrip({
                 </div>
             ) : (
                 <Notice>
-                    Yayınlanan reçetede seçtiğiniz alerjenler geçmiyor. Bu bir güvenlik
-                    güvencesi değildir; aşağıdaki notu okuyun.
+                    Yayımlanan reçetede seçtiğiniz alerjenler geçmiyor. Bu bir güvenlik
+                    güvencesi değildir, aşağıdaki notu okuyun.
                 </Notice>
             )}
 
@@ -252,9 +252,9 @@ export function AllergenDisclaimer({ className }: { className?: string }) {
                 className
             )}
         >
-        Bu bilgi yemekhanenin yayınladığı reçeteden otomatik olarak
-        türetilmiştir; resmî bir gıda etiketi değildir.
-        Hazır ürünlerin içeriği ve mutfaktaki çapraz bulaşma bu listeye dahil
+        Bu bilgi yemekhanenin yayımladığı reçeteden otomatik olarak
+        türetilmiştir, resmî bir gıda etiketi değildir.
+        Hazır ürünlerin içeriği ve mutfaktaki çapraz bulaşma bu listeye dâhil
         değildir. Ciddi bir gıda alerjiniz varsa yemeği tüketmeden önce mutlaka
         yemekhane yetkililerine danışın. Kaynak:{" "}
             <a

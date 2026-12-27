@@ -285,7 +285,7 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
             ) : (
                 <div className="px-4 py-8 text-center">
                     <p className="text-sm text-muted-foreground">
-                        Tatil günlerinde Üniversite Merkezi Kafeteryası hizmet vermemektedir.
+                        Tatil günlerinde Üniversite Merkezi Kafeteryası hizmet vermiyor.
                     </p>
                 </div>
             )}
@@ -340,14 +340,16 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
                         <DropdownMenuContent align="start" className="w-56">
                             <DropdownMenuLabel className="text-xs font-medium">Toplam Kalori</DropdownMenuLabel>
                             <p className="px-2 pb-1.5 text-[12px] text-muted-foreground/60 leading-tight">
-                                Bu menünün toplam kalorisi,
+                                Bu menünün toplam kalorisi
                                 {" "}
-                                <span
-                                    className={`inline-block w-2 h-2 rounded-full align-middle ${CALORIE_DOT_CLASSES[getDayCalorieLevel(day.totalCalories, day.calorieBasis)]}`}
-                                />
-                                {" "}
-                                <span className="tabular-nums font-medium text-foreground/80">{day.totalCalories}</span>
-                                {" kcal şeklindedir."}
+                                <span className="whitespace-nowrap">
+                                    <span
+                                        className={`inline-block w-2 h-2 rounded-full align-middle ${CALORIE_DOT_CLASSES[getDayCalorieLevel(day.totalCalories, day.calorieBasis)]}`}
+                                    />
+                                    {" "}
+                                    <span className="tabular-nums font-medium text-foreground/80">{day.totalCalories}</span>
+                                    {" kcal."}
+                                </span>
                             </p>
                             {day.calorieBasis === "100g" && (
                                 <p className="px-2 pb-1.5 text-[12px] text-muted-foreground/60 leading-tight">

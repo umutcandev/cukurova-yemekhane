@@ -46,7 +46,7 @@ export function CalorieNudgeBadge({
             aria-label={
                 active
                     ? `Alerjin mi var? ${mealName} detayını açıp alerjen tercihlerinizi ayarlayın. ${calories} kcal`
-                    : `${calories} kcal — ${mealName} detayını aç`
+                    : `${calories} kcal, ${mealName} detayını aç`
             }
             className={cn(
                 "relative inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md px-2 text-[10px] font-normal whitespace-nowrap",

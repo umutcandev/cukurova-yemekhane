@@ -115,7 +115,7 @@ export async function PATCH(request: NextRequest) {
                     }
                     if (containsBadWord(sanitized)) {
                         return NextResponse.json(
-                            { error: "Takma ad uygunsuz içerik barındırmaktadır." },
+                            { error: "Takma ad uygunsuz içerik barındırıyor." },
                             { status: 400 }
                         );
                     }

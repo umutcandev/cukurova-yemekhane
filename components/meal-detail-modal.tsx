@@ -327,7 +327,7 @@ function MealDetailContent({
                         <p className="text-sm font-medium">{error}</p>
                         <p className="text-xs text-muted-foreground mt-1 text-pretty">
                             {notFound
-                                ? "Yemekhane yalnızca bu ayın menüsünü yayınlıyor; bu yemek bu ay menüde yer almıyor."
+                                ? "Yemekhane yalnızca bu ayın menüsünü yayımlıyor. Bu yemek bu ay menüde yer almıyor."
                                 : "Lütfen daha sonra tekrar deneyin"}
                         </p>
                     </div>
@@ -392,8 +392,8 @@ function MealDetailContent({
                         Bu öğünün kalorisi{" "}
                         <Badge className={getCalorieBadgeClasses(displayCalories)}>
                             {displayCalories} kcal
-                        </Badge>{" "}
-                        değerindedir.
+                        </Badge>
+                        .
                     </p>
 
                     <div
@@ -424,7 +424,7 @@ function MealDetailContent({
                     <p className="text-xs text-muted-foreground text-pretty">
                         Yemekhanenin sitesine şu an ulaşılamıyor. Aşağıdakiler{" "}
                         <strong>{formatAge(mealDetail.fetchedAt)}</strong> alınmış son
-                        bilinen bilgiler; reçete o zamandan beri değişmiş olabilir.
+                        bilinen bilgiler. Reçete o zamandan beri değişmiş olabilir.
                     </p>
                 </div>
             )}

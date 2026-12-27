@@ -31,7 +31,7 @@ export function formatDayMarkdown(day: DayMenu): string {
     const heading = `## ${formatLongDate(day.date)}`;
 
     if (!day.hasData || day.meals.length === 0) {
-        return `${heading}\n\nBu tarihte menü yok. Tatil günlerinde Üniversite Merkezi Kafeteryası hizmet vermemektedir.`;
+        return `${heading}\n\nBu tarihte menü yok. Tatil günlerinde Üniversite Merkezi Kafeteryası hizmet vermiyor.`;
     }
 
     const rows = day.meals
@@ -73,7 +73,7 @@ export function formatMenuMarkdown(days: DayMenu[], today: string): string {
     const parts = [
         `# ${SITE_TITLE}`,
         "",
-        `Çukurova Üniversitesi Merkezi Kafeterya'nın günlük yemek menüsü. Veriler ${UPSTREAM_URL}`,
+        `Çukurova Üniversitesi Merkezi Kafeteryanın günlük yemek menüsü. Veriler ${UPSTREAM_URL}`,
         "adresinden düzenli olarak çekilir. Bu site üniversiteden bağımsız, gönüllü bir açık kaynak projesidir.",
         "",
     ];

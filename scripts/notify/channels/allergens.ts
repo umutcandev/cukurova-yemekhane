@@ -97,8 +97,8 @@ export function buildAllergenEmail(
         ${dietBlock}`,
         footer: `
         <p style="color: #999; font-size: 11px;">
-            Bu bilgi yemekhanenin yayınladığı reçeteden otomatik olarak
-            türetilmiştir; resmî bir gıda etiketi değildir. Hazır ürünlerin içeriği ve mutfaktaki çapraz bulaşma bu listeye dahil değildir.
+            Bu bilgi yemekhanenin yayımladığı reçeteden otomatik olarak
+            türetilmiştir, resmî bir gıda etiketi değildir. Hazır ürünlerin içeriği ve mutfaktaki çapraz bulaşma bu listeye dâhil değildir.
             Ciddi bir gıda alerjiniz varsa yemeği tüketmeden önce mutlaka yemekhane
             yetkililerine danışın. Kaynak:
             <a href="https://yemekhane.cu.edu.tr" style="color: #999;">yemekhane.cu.edu.tr</a>

@@ -34,7 +34,7 @@ function formatPriceRange({ prices }: CafeteriaHall) {
     // Öğrencide 2. çekim istisna; başlıkta standart ücret gösterilir.
     if (prices.length <= 2) return `₺${prices[0].price}`
     const values = prices.map(({ price }) => price)
-    return `₺${Math.min(...values)}–${Math.max(...values)}`
+    return `₺${Math.min(...values)}-${Math.max(...values)}`
 }
 
 function ServiceTimeline({ slots, now, closed }: { slots: MealSlot[]; now: number | null; closed: boolean }) {
@@ -79,7 +79,7 @@ function ServiceTimeline({ slots, now, closed }: { slots: MealSlot[]; now: numbe
                         >
                             <span className="block">{slot.label}</span>
                             <span className="block tabular-nums">
-                                {formatSlotTime(slot.start)}–{formatSlotTime(slot.end)}
+                                {formatSlotTime(slot.start)}-{formatSlotTime(slot.end)}
                             </span>
                             {isActive(slot) && <span className="sr-only">Şu an servis var</span>}
                         </li>

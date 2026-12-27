@@ -33,7 +33,7 @@ export async function GET() {
 
 > ${SITE_DESCRIPTION}
 
-Bu site Çukurova Üniversitesi'nden bağımsız, gönüllü ve açık kaynak bir öğrenci
+Bu site Çukurova Üniversitesinden bağımsız, gönüllü ve açık kaynak bir öğrenci
 projesidir. Resmî üniversite sitesi değildir. Menü verisi ${UPSTREAM_URL}
 adresinden her sabah çekilir ve olduğu gibi sunulur.
 ${coverage ? `\n${coverage}\n` : ""}
