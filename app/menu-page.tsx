@@ -5,6 +5,7 @@ import type { ReadonlyURLSearchParams } from "next/navigation"
 import { MealDetailModal } from "@/components/meal-detail-modal"
 import { MobileBottomNav } from "@/components/mobile-bottom-nav"
 import { MenuCard } from "@/components/menu-card"
+import { CafeteriaInfoCard } from "@/components/cafeteria-info-card"
 import { Header } from "@/components/header"
 import { MenuDataProvider } from "@/components/menu-data-provider"
 import { SearchParamsSync } from "@/components/search-params-sync"
@@ -173,8 +174,12 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
     const mobileCurrentDate = availableDates[mobileSelectedDateIndex]
     const mobileCurrentMenu = effectiveMenuData.days[mobileSelectedDateIndex]
 
+    const visibleMenus = selectedDateRange?.from && selectedDateMenus.length > 0
+        ? selectedDateMenus
+        : mobileCurrentMenu ? [mobileCurrentMenu] : []
+
     return (
-        <main className="relative min-h-screen bg-background pb-20 md:pb-8">
+        <main className="relative min-h-screen bg-background pb-20">
             <Suspense fallback={null}>
                 <SearchParamsSync onChange={handleSearchParams} />
             </Suspense>
@@ -228,6 +233,13 @@ export default function MenuPage({ menuData }: { menuData: MenuData }) {
                                     <MenuCard day={mobileCurrentMenu} onMealClick={handleMealClick} autoOpenComments={autoOpenCommentsDate === mobileCurrentMenu.date} onCommentsOpened={handleCommentsOpened} allowAllergenNudge />
                                 </div>
                             ) : null}
+
+                            {visibleMenus.length > 0 && (
+                                <CafeteriaInfoCard
+                                    isToday={visibleMenus.length === 1 && visibleMenus[0].date === today}
+                                    closed={visibleMenus.every((day) => day.meals.length === 0)}
+                                />
+                            )}
 
                         </section>
                     </MenuDataProvider>

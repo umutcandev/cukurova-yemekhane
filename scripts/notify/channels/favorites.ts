@@ -29,7 +29,7 @@ export function buildFavoritesEmail(
             "Favori yemeğiniz bugün Çukurova Üniversitesi Yemekhane menüsünde!",
         date: today,
         userName,
-        intro: "Bugünkü menüde favorilediğiniz yemekler var:",
+        intro: "Bugünkü menüdeki favori yemekleriniz:",
         body: `
         <ul style="list-style: disc; padding-left: 20px; margin: 16px 0; font-size: 14px;">
             ${mealList}
@@ -37,7 +37,7 @@ export function buildFavoritesEmail(
         footer: `
         <p style="color: #999; font-size: 11px;">
             Bu e-postayı <a href="${SITE_URL}" style="color: #999;">cukurova.app</a> üzerinden favori bildirimlerini
-            açtığınız için alıyorsunuz. Bildirimleri kapatmak için
+            açtığınız için aldınız. Bildirimleri kapatmak için
             <a href="${SITE_URL}/favorilerim" style="color: #999;">Favorilerim</a> sayfasını ziyaret edin.
         </p>`,
     });

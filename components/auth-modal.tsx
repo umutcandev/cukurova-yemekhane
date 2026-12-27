@@ -71,7 +71,7 @@ export function AuthModal({ open, onOpenChange, message }: AuthModalProps) {
     const isMobile = useIsMobile()
 
     const title = "Giriş Yapın"
-    const description = message || "Bu özelliği kullanabilmek için giriş yapmanız gerekiyor."
+    const description = message || "Bu özelliği kullanmak için giriş yapın."
 
     if (isMobile) {
         return (

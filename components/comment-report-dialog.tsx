@@ -85,7 +85,7 @@ export function CommentReportDialog({ comment, onClose }: CommentReportDialogPro
                 <AlertDialogHeader className="gap-1">
                     <AlertDialogTitle>Yorumu Raporla</AlertDialogTitle>
                     <AlertDialogDescription>
-                        <span className="font-medium text-foreground">{comment?.userName || "Anonim"}</span> kullanıcısının yorumunu raporlamak üzeresiniz.
+                        <span className="font-medium text-foreground">{comment?.userName || "Anonim"}</span> kullanıcısının yorumunu raporluyorsunuz.
                     </AlertDialogDescription>
                 </AlertDialogHeader>
 

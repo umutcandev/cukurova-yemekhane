@@ -184,7 +184,7 @@ export function CommentsPanel({ open, onOpenChange, menuDate }: CommentsPanelPro
     // Image handlers — comment
     const handleCommentImageSelect = useCallback(async (file: File) => {
         if (file.size > MAX_FILE_SIZE) {
-            toast.error("Dosya boyutu en fazla 50MB olabilir.")
+            toast.error("Dosya boyutu en fazla 50 MB olabilir.")
             return
         }
         if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
@@ -214,7 +214,7 @@ export function CommentsPanel({ open, onOpenChange, menuDate }: CommentsPanelPro
     // Image handlers — reply
     const handleReplyImageSelect = useCallback(async (file: File) => {
         if (file.size > MAX_FILE_SIZE) {
-            toast.error("Dosya boyutu en fazla 50MB olabilir.")
+            toast.error("Dosya boyutu en fazla 50 MB olabilir.")
             return
         }
         if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {

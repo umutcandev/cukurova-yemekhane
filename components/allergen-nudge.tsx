@@ -46,7 +46,7 @@ export function CalorieNudgeBadge({
             aria-label={
                 active
                     ? `Alerjin mi var? ${mealName} detayını açıp alerjen tercihlerinizi ayarlayın. ${calories} kcal`
-                    : `${calories} kcal — ${mealName} detayını aç`
+                    : `${calories} kcal, ${mealName} detayını aç`
             }
             className={cn(
                 "relative inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md px-2 text-[10px] font-normal whitespace-nowrap",
@@ -126,8 +126,8 @@ export function AllergenNudgeCard({ onNavigate, className }: AllergenNudgeCardPr
             </p>
             <p className="mt-1 text-xs leading-snug text-pretty text-muted-foreground">
                 {isAuthenticated
-                    ? "Alerjenlerinizi seçin, öğünlerinizde bulunduğunda uyaralım."
-                    : "Giriş yapıp alerjenlerinizi seçin, öğünlerinizde bulunduğunda uyaralım."}
+                    ? "Alerjenlerinizi seçin, menüde çıktıklarında uyaralım."
+                    : "Giriş yapıp alerjenlerinizi seçin, menüde çıktıklarında uyaralım."}
             </p>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">

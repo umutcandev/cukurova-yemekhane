@@ -22,10 +22,10 @@ export default function GlobalError({
                     fontFamily: "system-ui, sans-serif",
                 }}>
                     <h2 style={{ fontSize: "1.25rem", fontWeight: 500 }}>
-                        Bir hata olustu
+                        Bir hata oluştu
                     </h2>
                     <p style={{ fontSize: "0.875rem", color: "#6b7280" }}>
-                        Uygulama beklenmeyen bir hatayla karsilasti.
+                        Uygulama beklenmeyen bir hatayla karşılaştı.
                     </p>
                     <button
                         onClick={reset}

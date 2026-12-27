@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
 
         if (file.size > MAX_FILE_SIZE) {
             return NextResponse.json(
-                { error: "Dosya boyutu en fazla 10MB olabilir." },
+                { error: "Dosya boyutu en fazla 10 MB olabilir." },
                 { status: 400 }
             );
         }
@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
 
         if (!mimeMatchesMagic) {
             return NextResponse.json(
-                { error: "Dosya içeriği ile dosya türü uyuşmuyor. Sadece gerçek resim dosyaları kabul edilir." },
+                { error: "Dosya içeriği türüyle uyuşmuyor. Geçerli bir resim dosyası yükleyin." },
                 { status: 400 }
             );
         }

@@ -50,8 +50,8 @@ export default function NotFound() {
                                 className="text-foreground underline underline-offset-2 hover:text-primary"
                             >
                                 /llms.txt
-                            </a>{" "}
-                            — ajanlar için kullanım talimatları
+                            </a>
+                            : ajanlar için kullanım talimatları
                         </li>
                         <li>
                             <a
@@ -59,14 +59,14 @@ export default function NotFound() {
                                 className="text-foreground underline underline-offset-2 hover:text-primary"
                             >
                                 /sitemap.xml
-                            </a>{" "}
-                            — indekslenebilir adresler
+                            </a>
+                            : indekslenebilir adresler
                         </li>
                         <li>
                             <code className="text-xs">
                                 {absoluteUrl("/api/menu/date/YYYY-MM-DD")}
-                            </code>{" "}
-                            — belirli bir günün menüsü (JSON)
+                            </code>
+                            : belirli bir günün menüsü (JSON)
                         </li>
                     </ul>
                 </section>

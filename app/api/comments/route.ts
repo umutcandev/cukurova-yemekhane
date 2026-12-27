@@ -429,7 +429,7 @@ export async function POST(request: NextRequest) {
             // Reject if sanitization removed all content (e.g. pure HTML/XSS payloads)
             if (sanitizedContent.trim().length === 0 && !validatedImageUrl) {
                 return NextResponse.json(
-                    { error: "Yorum metni geçersiz içerik barındırmaktadır." },
+                    { error: "Yorum metni geçersiz içerik barındırıyor." },
                     { status: 400 }
                 );
             }
@@ -437,7 +437,7 @@ export async function POST(request: NextRequest) {
             // Profanity check
             if (sanitizedContent.trim().length > 0 && containsBadWord(sanitizedContent)) {
                 return NextResponse.json(
-                    { error: "Yorumunuz uygunsuz içerik barındırmaktadır." },
+                    { error: "Yorumunuz uygunsuz içerik barındırıyor." },
                     { status: 400 }
                 );
             }

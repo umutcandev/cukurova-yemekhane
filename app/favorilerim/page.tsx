@@ -130,14 +130,14 @@ export default function FavorilerimPage() {
                         </div>
                         <div className="flex-1 min-w-0">
                             <p className="text-xs text-muted-foreground">
-                                Favori e-posta gönderimi varsayılan olarak açıktır. Bu ayarı değiştirmek için{" "}
+                                Favori yemekleriniz için e-posta bildirimi varsayılan olarak açıktır. Ayarı{" "}
                                 <Link
                                     href="/ayarlar"
                                     className="text-foreground font-medium underline underline-offset-2 hover:text-primary"
                                 >
                                     Hesap Ayarları
                                 </Link>
-                                {" "}sayfasını ziyaret edin.
+                                {" "}sayfasından değiştirebilirsiniz.
                             </p>
                         </div>
                     </div>
@@ -147,7 +147,7 @@ export default function FavorilerimPage() {
                     <Card className="bg-card p-8 text-center">
                         <Bookmark className="h-8 w-8 text-muted-foreground/30 mx-auto mb-3" />
                         <p className="text-sm text-muted-foreground">
-                            Henüz favori yemeğiniz yok. Hemen favori yemeğinizi ekleyin!
+                            Henüz favori yemeğiniz yok. Menüden ekleyebilirsiniz.
                         </p>
                         <Button
                             variant="outline"

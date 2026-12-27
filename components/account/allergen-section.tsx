@@ -29,7 +29,7 @@ import { ALLERGEN_LABELS, ALLERGEN_ORDER, type AllergenId } from "@/lib/allergen
 import { cn } from "@/lib/utils"
 
 const DIET_OPTIONS: { value: DietPreference; label: string }[] = [
-    { value: "none", label: "Farketmez" },
+    { value: "none", label: "Fark etmez" },
     { value: "vegetarian", label: "Vejetaryen" },
     { value: "vegan", label: "Vegan" },
 ]
@@ -337,7 +337,7 @@ export function AllergenSection() {
 
                     <SettingCard
                         title="Alerjen e-posta uyarısı"
-                        description="Menüde seçtiğiniz alerjen veya tercihinize aykırı yemek varsa e-posta gelir."
+                        description="Menüde seçtiğiniz alerjeni içeren veya tercihinize uymayan yemek varsa e-posta alırsınız."
                     >
                         <Switch
                             checked={preferences.notifyAllergens}

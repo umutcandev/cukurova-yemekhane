@@ -56,7 +56,7 @@ function generateMealAiPrompt(
         ? ingredients.map((i) => `- ${i.name}: ${i.amount} ${i.unit}`).join("\n")
         : "(Malzeme listesi bulunamadı)"
 
-    return `Çukurova Üniversitesi yemekhanesi menüsünü en iyi bilen yapay zeka sensin. Aşağıdaki tek öğünü incele ve şu üç farklı karakter gibi yorumla:
+    return `Çukurova Üniversitesi yemekhanesi menüsünü en iyi bilen yapay zekâ sensin. Aşağıdaki tek öğünü incele ve şu üç farklı karakter gibi yorumla:
 
 1. **Şüpheci Diyetisyen:** Bu öğündeki "gizli tehlikeleri" veya "sağlıklı yanları" esprili bir dille anlat.
 2. **Gym Rat (Sporcu):** "Bu öğün basmak için yeterli mi?" sorusuna odaklan. Protein durumunu sorgula.
@@ -327,7 +327,7 @@ function MealDetailContent({
                         <p className="text-sm font-medium">{error}</p>
                         <p className="text-xs text-muted-foreground mt-1 text-pretty">
                             {notFound
-                                ? "Yemekhane yalnızca bu ayın menüsünü yayınlıyor; bu yemek bu ay menüde yer almıyor."
+                                ? "Bu yemek bu ayın menüsünde yok. Yemekhane yalnızca bu ayın menüsünü yayımlıyor."
                                 : "Lütfen daha sonra tekrar deneyin"}
                         </p>
                     </div>
@@ -392,8 +392,8 @@ function MealDetailContent({
                         Bu öğünün kalorisi{" "}
                         <Badge className={getCalorieBadgeClasses(displayCalories)}>
                             {displayCalories} kcal
-                        </Badge>{" "}
-                        değerindedir.
+                        </Badge>
+                        .
                     </p>
 
                     <div
@@ -405,7 +405,7 @@ function MealDetailContent({
                             id={aiSectionId}
                             className="sr-only md:not-sr-only text-xs font-medium text-muted-foreground"
                         >
-                            Yapay Zeka ile Yorumla
+                            Yapay Zekâ ile Yorumla
                         </h4>
                         {ingredientsLoading ? (
                             <AiPromptGridSkeleton />
@@ -422,9 +422,9 @@ function MealDetailContent({
                 <div className="flex gap-2 rounded-md border border-border bg-muted/40 p-2.5">
                     <Info className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                     <p className="text-xs text-muted-foreground text-pretty">
-                        Yemekhanenin sitesine şu an ulaşılamıyor. Aşağıdakiler{" "}
-                        <strong>{formatAge(mealDetail.fetchedAt)}</strong> alınmış son
-                        bilinen bilgiler; reçete o zamandan beri değişmiş olabilir.
+                        Yemekhanenin sitesine şu an ulaşılamıyor. Bu bilgiler{" "}
+                        <strong>{formatAge(mealDetail.fetchedAt)}</strong> alındı, reçete o
+                        zamandan beri değişmiş olabilir.
                     </p>
                 </div>
             )}

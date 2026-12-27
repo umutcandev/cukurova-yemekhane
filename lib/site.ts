@@ -5,7 +5,7 @@ export const SITE_NAME = "Yemekhane";
 export const SITE_TITLE = "Çukurova Üniversitesi Yemekhane";
 
 export const SITE_DESCRIPTION =
-    "Çukurova Üniversitesi Merkezi Kafeterya'nın günlük yemek menüsü: yemekler, kalori değerleri, alerjen uyarıları ve favori bildirimleri.";
+    "Çukurova Üniversitesi Merkezi Kafeteryanın günlük yemek menüsü: yemekler, kalori değerleri, alerjen uyarıları ve favori bildirimleri.";
 
 export const REPO_URL = "https://github.com/umutcandev/cukurova-yemekhane";
 
