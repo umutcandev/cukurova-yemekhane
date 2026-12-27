@@ -23,9 +23,7 @@ const at = (hour: number, minute = 0) => hour * 60 + minute
 /** Şeridin kapsadığı servis günü */
 export const SERVICE_DAY = { start: at(8), end: at(17) }
 
-export const PRICE_YEAR = 2026
-
-/** Kaynak: https://yemekhane.cu.edu.tr/ */
+/** Kaynak: https://yemekhane.cu.edu.tr/ (2026 mali yılı ücretleri) */
 export const CAFETERIA_HALLS: CafeteriaHall[] = [
     {
         id: "student",
@@ -37,7 +35,7 @@ export const CAFETERIA_HALLS: CafeteriaHall[] = [
         ],
         prices: [
             { label: "Öğrenci", price: 40 },
-            { label: "Öğrenci 2. çekim", price: 133 },
+            { label: "Öğrenci (2. çekim)", price: 133 },
         ],
     },
     {
@@ -48,12 +46,12 @@ export const CAFETERIA_HALLS: CafeteriaHall[] = [
             { label: "Ek gösterge 2800'e kadar", price: 68 },
             { label: "Ek gösterge 4200'e kadar", price: 86 },
             { label: "Ek gösterge 5400'e kadar", price: 119 },
-            { label: "Ek gösterge 5400 üzeri", price: 130 },
+            { label: "Ek gösterge 5400'ün üzeri", price: 130 },
             { label: "Sözleşmeli", price: 157 },
-            { label: "İşçi *", price: 235 },
+            { label: "İşçi*", price: 235 },
             { label: "Misafir", price: 235 },
         ],
-        priceNote: "* Toplu iş sözleşmesindeki zam oranına göre güncellenecektir.",
+        priceNote: "* İşçi ücreti, toplu iş sözleşmesindeki zam oranına göre güncellenecektir.",
     },
 ]
 

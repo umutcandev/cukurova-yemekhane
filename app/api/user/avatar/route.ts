@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
 
         if (file.size > MAX_FILE_SIZE) {
             return NextResponse.json(
-                { error: "Dosya boyutu en fazla 10MB olabilir." },
+                { error: "Dosya boyutu en fazla 10 MB olabilir." },
                 { status: 400 }
             );
         }

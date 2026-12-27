@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
         // Validate file size
         if (file.size > MAX_FILE_SIZE) {
             return NextResponse.json(
-                { error: "Dosya boyutu en fazla 50MB olabilir." },
+                { error: "Dosya boyutu en fazla 50 MB olabilir." },
                 { status: 400 }
             );
         }

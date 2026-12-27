@@ -70,7 +70,7 @@ function formatDateShort(dateString: string) {
 
 function generateAiPrompt(menuDay: MenuDay) {
     const jsonStr = JSON.stringify(menuDay, null, 2);
-    return `Çukurova Üniversitesi yemekhanesi menüsünü en iyi bilen yapay zeka sensin. Aşağıdaki menüyü incele ve şu üç farklı karakter gibi yorumla:
+    return `Çukurova Üniversitesi yemekhanesi menüsünü en iyi bilen yapay zekâ sensin. Aşağıdaki menüyü incele ve şu üç farklı karakter gibi yorumla:
 
 1. **Şüpheci Diyetisyen:** Menüdeki "gizli tehlikeleri" veya "sağlıklı yanları" esprili bir dille anlat.
 2. **Gym Rat (Sporcu):** "Bu menü basmak için yeterli mi?" sorusuna odaklan. Protein durumunu sorgula.
@@ -285,7 +285,7 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
             ) : (
                 <div className="px-4 py-8 text-center">
                     <p className="text-sm text-muted-foreground">
-                        Tatil günlerinde Üniversite Merkezi Kafeterya&apos;sı hizmet vermemektedir.
+                        Tatil günlerinde Üniversite Merkezi Kafeteryası hizmet vermemektedir.
                     </p>
                 </div>
             )}
@@ -312,14 +312,14 @@ export function MenuCard({ day, onMealClick, autoOpenComments, onCommentsOpened,
 
                     <AiPromptMenu
                         prompt={prompt}
-                        description="Menüyü yapay zekaya yorumlatarak fikir edinin."
+                        description="Menüyü yapay zekâya yorumlatarak fikir edinin."
                     >
                         <Button
                             suppressHydrationWarning
                             size="sm"
                             variant="outline"
                             className="h-7 w-7 p-0 transition-colors"
-                            title="Menüyü yapay zekaya yorumlat"
+                            title="Menüyü yapay zekâya yorumlat"
                         >
                             <AiModelCycleIcon className="w-3.5 h-3.5" />
                         </Button>

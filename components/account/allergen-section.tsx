@@ -29,7 +29,7 @@ import { ALLERGEN_LABELS, ALLERGEN_ORDER, type AllergenId } from "@/lib/allergen
 import { cn } from "@/lib/utils"
 
 const DIET_OPTIONS: { value: DietPreference; label: string }[] = [
-    { value: "none", label: "Farketmez" },
+    { value: "none", label: "Fark etmez" },
     { value: "vegetarian", label: "Vejetaryen" },
     { value: "vegan", label: "Vegan" },
 ]

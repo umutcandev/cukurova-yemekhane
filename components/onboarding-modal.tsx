@@ -29,9 +29,9 @@ const ONBOARDING_STEPS = [
         video: "/onboarding/step1.mp4",
     },
     {
-        title: "Yapay zeka destekli menü analizi",
+        title: "Yapay zekâ destekli menü analizi",
         description:
-            "Günün menüsünü yapay zekaya analiz ettirin; besin değeri, denge ve öneriler hakkında anında yorum alın.",
+            "Günün menüsünü yapay zekâya analiz ettirin; besin değeri, denge ve öneriler hakkında anında yorum alın.",
         video: "/onboarding/step3.mp4",
     },
     {

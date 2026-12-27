@@ -99,7 +99,7 @@ export function AvatarUploader({
         }
 
         if (file.size > MAX_FILE_SIZE) {
-            toast.error("Dosya boyutu en fazla 10MB olabilir.")
+            toast.error("Dosya boyutu en fazla 10 MB olabilir.")
             return
         }
 

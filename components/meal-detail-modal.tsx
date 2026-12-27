@@ -56,7 +56,7 @@ function generateMealAiPrompt(
         ? ingredients.map((i) => `- ${i.name}: ${i.amount} ${i.unit}`).join("\n")
         : "(Malzeme listesi bulunamadı)"
 
-    return `Çukurova Üniversitesi yemekhanesi menüsünü en iyi bilen yapay zeka sensin. Aşağıdaki tek öğünü incele ve şu üç farklı karakter gibi yorumla:
+    return `Çukurova Üniversitesi yemekhanesi menüsünü en iyi bilen yapay zekâ sensin. Aşağıdaki tek öğünü incele ve şu üç farklı karakter gibi yorumla:
 
 1. **Şüpheci Diyetisyen:** Bu öğündeki "gizli tehlikeleri" veya "sağlıklı yanları" esprili bir dille anlat.
 2. **Gym Rat (Sporcu):** "Bu öğün basmak için yeterli mi?" sorusuna odaklan. Protein durumunu sorgula.
@@ -405,7 +405,7 @@ function MealDetailContent({
                             id={aiSectionId}
                             className="sr-only md:not-sr-only text-xs font-medium text-muted-foreground"
                         >
-                            Yapay Zeka ile Yorumla
+                            Yapay Zekâ ile Yorumla
                         </h4>
                         {ingredientsLoading ? (
                             <AiPromptGridSkeleton />

@@ -15,7 +15,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useTurkeyMinutes } from "@/hooks/use-turkey-minutes"
 import {
     CAFETERIA_HALLS,
-    PRICE_YEAR,
     SERVICE_DAY,
     formatSlotTime,
     type CafeteriaHall,
@@ -107,7 +106,7 @@ export function CafeteriaInfoCard({ isToday, closed }: CafeteriaInfoCardProps) {
         <Card className="mt-4 gap-0 bg-card px-3 py-2.5" role="region" aria-label="Yemek saatleri ve ücretleri">
             <div className="mb-3 flex items-center justify-between gap-2">
                 <DropdownMenu>
-                    <DropdownMenuTrigger suppressHydrationWarning className={TRIGGER_CLASSES} title="Salon seç">
+                    <DropdownMenuTrigger suppressHydrationWarning className={TRIGGER_CLASSES} title="Salon seçin">
                         {hall.name}
                         <ChevronDown className={CHEVRON_CLASSES} />
                     </DropdownMenuTrigger>
@@ -131,10 +130,10 @@ export function CafeteriaInfoCard({ isToday, closed }: CafeteriaInfoCardProps) {
                     <PopoverContent
                         align="end"
                         collisionPadding={8}
-                        aria-label={`${PRICE_YEAR} yemek ücretleri`}
+                        aria-label="Yemek ücretleri"
                         className="max-h-(--radix-popover-content-available-height) w-60 overflow-y-auto rounded-[calc(var(--radius-sm)+5px)] p-1"
                     >
-                        <p className="px-2 py-1.5 text-xs font-medium">{PRICE_YEAR} Yemek Ücretleri</p>
+                        <p className="px-2 py-1.5 text-xs font-medium">Yemek Ücretleri</p>
                         <dl>
                             {hall.prices.map(({ label, price }) => (
                                 <div key={label} className="flex items-center justify-between gap-4 px-2 py-1.5 text-xs">
