@@ -12,6 +12,7 @@
 import { eq } from "drizzle-orm";
 import * as schema from "../../../lib/db/schema.js";
 import {
+    ALLERGEN_DISCLAIMER,
     ALLERGEN_LABELS,
     CONFIDENCE_LABELS,
     DIET_CONFLICT_LABELS,
@@ -78,7 +79,7 @@ export function buildAllergenEmail(
             ? ""
             : `
         <p style="color: #9a3412; font-size: 13px; margin-top: 16px;">
-            Beslenme tercihinizle uyuşmayanlar:
+            Beslenme tercihinize uymayanlar:
             ${dietMeals.map((d) => `<strong>${safeTitle(d.meal.name)}</strong> (${d.label})`).join(", ")}
         </p>`;
 
@@ -87,7 +88,7 @@ export function buildAllergenEmail(
         date: today,
         userName,
         intro:
-            "Bugünkü menüde, uyarı almak istediğiniz alerjenlerden içeren yemekler var:",
+            "Bugünkü menüde seçtiğiniz alerjenleri içeren yemekler:",
         body: `
         <ul style="list-style: none; padding: 0; margin: 16px 0;">
             ${matchList}
@@ -97,16 +98,13 @@ export function buildAllergenEmail(
         ${dietBlock}`,
         footer: `
         <p style="color: #999; font-size: 11px;">
-            Bu bilgi yemekhanenin yayımladığı reçeteden otomatik olarak
-            türetilmiştir, resmî bir gıda etiketi değildir. Hazır ürünlerin içeriği ve mutfaktaki çapraz bulaşma bu listeye dâhil değildir.
-            Ciddi bir gıda alerjiniz varsa yemeği tüketmeden önce mutlaka yemekhane
-            yetkililerine danışın. Kaynak:
+            ${ALLERGEN_DISCLAIMER} Kaynak:
             <a href="https://yemekhane.cu.edu.tr" style="color: #999;">yemekhane.cu.edu.tr</a>
         </p>
 
         <p style="color: #999; font-size: 11px;">
             Bu e-postayı <a href="${SITE_URL}" style="color: #999;">cukurova.app</a> üzerinden alerjen
-            bildirimlerini açtığınız için alıyorsunuz. Kapatmak için
+            bildirimlerini açtığınız için aldınız. Kapatmak için
             <a href="${SITE_URL}/ayarlar" style="color: #999;">Ayarlar</a> sayfasını ziyaret edin.
         </p>`,
     });

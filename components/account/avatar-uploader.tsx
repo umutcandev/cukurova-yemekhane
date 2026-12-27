@@ -215,8 +215,8 @@ export function AvatarUploader({
                     <AlertDialogHeader>
                         <AlertDialogTitle>Fotoğrafı Kaldır</AlertDialogTitle>
                         <AlertDialogDescription>
-                            Yüklediğiniz profil fotoğrafı silinecek ve Google hesabınızdaki fotoğrafa
-                            geri dönülecek. Bu işlem geri alınamaz.
+                            Yüklediğiniz fotoğraf silinecek, yerine Google hesabınızdaki fotoğraf
+                            gelecek. Bu işlem geri alınamaz.
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>

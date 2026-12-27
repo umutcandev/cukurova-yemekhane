@@ -133,7 +133,7 @@ export function MobileBottomNav({
                             <DrawerHeader className="text-center">
                                 <DrawerTitle className="text-lg">Tarih Seçin</DrawerTitle>
                                 <DrawerDescription className="text-sm text-muted-foreground/80">
-                                    Menüsünü görüntülemek istediğiniz günü veya tarih aralığını seçin.
+                                    Menüsünü görmek istediğiniz günü veya tarih aralığını seçin.
                                 </DrawerDescription>
                             </DrawerHeader>
                             <div className="flex-1 overflow-y-auto px-4">
@@ -165,7 +165,7 @@ export function MobileBottomNav({
                             <DialogHeader>
                                 <DialogTitle>Tarih Seçin</DialogTitle>
                                 <DialogDescription className="text-sm text-muted-foreground/80">
-                                    Menüsünü görüntülemek istediğiniz günü veya tarih aralığını seçin.
+                                    Menüsünü görmek istediğiniz günü veya tarih aralığını seçin.
                                 </DialogDescription>
                             </DialogHeader>
                             <DatePicker

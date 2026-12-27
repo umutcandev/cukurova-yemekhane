@@ -58,6 +58,10 @@ export const ALLERGEN_ORDER: AllergenId[] = [
   "lupen",
 ];
 
+/** Uygulamada ve e-postalarda gösterilen ortak alerjen notu */
+export const ALLERGEN_DISCLAIMER =
+  "Uyarılar yemekhanenin reçetesinden otomatik çıkarılır, resmî gıda etiketi değildir. Hazır ürünlerin içeriğini ve çapraz bulaşmayı kapsamaz. Ciddi alerjiniz varsa yemeden önce mutlaka yemekhaneye danışın.";
+
 export const CONFIDENCE_LABELS: Record<Confidence, string> = {
   kesin: "kesin",
   muhtemel: "içerebilir",

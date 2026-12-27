@@ -66,7 +66,7 @@ export function NotificationsSection({
                             Favori yemek e-posta bildirimi
                         </p>
                         <p className="text-xs text-muted-foreground mt-0.5">
-                            Favori yemeğiniz menüde olduğunda e-posta ile bilgilendirilirsiniz.
+                            Favori yemeğiniz menüye girdiğinde e-posta alırsınız.
                         </p>
                     </div>
                     <Switch

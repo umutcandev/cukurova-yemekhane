@@ -126,8 +126,8 @@ export function AllergenNudgeCard({ onNavigate, className }: AllergenNudgeCardPr
             </p>
             <p className="mt-1 text-xs leading-snug text-pretty text-muted-foreground">
                 {isAuthenticated
-                    ? "Alerjenlerinizi seçin, öğünlerinizde bulunduğunda uyaralım."
-                    : "Giriş yapıp alerjenlerinizi seçin, öğünlerinizde bulunduğunda uyaralım."}
+                    ? "Alerjenlerinizi seçin, menüde çıktıklarında uyaralım."
+                    : "Giriş yapıp alerjenlerinizi seçin, menüde çıktıklarında uyaralım."}
             </p>
 
             <div className="mt-2.5 flex flex-wrap items-center gap-1.5">

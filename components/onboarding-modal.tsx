@@ -25,25 +25,25 @@ const ONBOARDING_STEPS = [
     {
         title: "Favori yemek bildirimleri",
         description:
-            "Sevdiğiniz yemekleri favorilere ekleyin, menüde yer aldığı gün e-posta ile bilgilendirelim. Artık favori yemeklerinizi kaçırmayın!",
+            "Sevdiğiniz yemekleri favorilere ekleyin, menüye girdikleri gün e-postayla haber verelim.",
         video: "/onboarding/step1.mp4",
     },
     {
         title: "Yapay zekâ destekli menü analizi",
         description:
-            "Günün menüsünü yapay zekâya analiz ettirin; besin değeri, denge ve öneriler hakkında anında yorum alın.",
+            "Günün menüsünü yapay zekâya analiz ettirin, besin değeri ve denge hakkında yorum ve öneri alın.",
         video: "/onboarding/step3.mp4",
     },
     {
-        title: "Yorumlar, beğeniler ve sosyal etkileşim",
+        title: "Yorumlar ve beğeniler",
         description:
-            "Günün menüsüne yorum yapın, diğer kullanıcıların düşüncelerini okuyun ya da tepkinizi gösterin.",
+            "Günün menüsüne yorum yapın, diğer yorumları okuyun veya tepkinizi gösterin.",
         video: "/onboarding/step4.mp4",
     },
     {
-        title: "Takvim, yemek arama ve daha fazlası",
+        title: "Takvim ve yemek arama",
         description:
-            "Takvimden istediğiniz günün menüsüne göz atın, aradığınız yemeği kolayca bulun. Hemen başlayın!",
+            "Takvimden istediğiniz günün menüsüne bakın, aradığınız yemeği kolayca bulun.",
         video: "/onboarding/step5.mp4",
     },
 ]

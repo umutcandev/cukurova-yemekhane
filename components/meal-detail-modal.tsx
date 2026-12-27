@@ -327,7 +327,7 @@ function MealDetailContent({
                         <p className="text-sm font-medium">{error}</p>
                         <p className="text-xs text-muted-foreground mt-1 text-pretty">
                             {notFound
-                                ? "Yemekhane yalnızca bu ayın menüsünü yayımlıyor. Bu yemek bu ay menüde yer almıyor."
+                                ? "Bu yemek bu ayın menüsünde yok. Yemekhane yalnızca bu ayın menüsünü yayımlıyor."
                                 : "Lütfen daha sonra tekrar deneyin"}
                         </p>
                     </div>
@@ -422,9 +422,9 @@ function MealDetailContent({
                 <div className="flex gap-2 rounded-md border border-border bg-muted/40 p-2.5">
                     <Info className="size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
                     <p className="text-xs text-muted-foreground text-pretty">
-                        Yemekhanenin sitesine şu an ulaşılamıyor. Aşağıdakiler{" "}
-                        <strong>{formatAge(mealDetail.fetchedAt)}</strong> alınmış son
-                        bilinen bilgiler. Reçete o zamandan beri değişmiş olabilir.
+                        Yemekhanenin sitesine şu an ulaşılamıyor. Bu bilgiler{" "}
+                        <strong>{formatAge(mealDetail.fetchedAt)}</strong> alındı, reçete o
+                        zamandan beri değişmiş olabilir.
                     </p>
                 </div>
             )}

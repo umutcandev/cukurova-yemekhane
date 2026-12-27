@@ -337,7 +337,7 @@ export function AllergenSection() {
 
                     <SettingCard
                         title="Alerjen e-posta uyarısı"
-                        description="Menüde seçtiğiniz alerjen veya tercihinize aykırı yemek varsa e-posta gelir."
+                        description="Menüde seçtiğiniz alerjeni içeren veya tercihinize uymayan yemek varsa e-posta alırsınız."
                     >
                         <Switch
                             checked={preferences.notifyAllergens}

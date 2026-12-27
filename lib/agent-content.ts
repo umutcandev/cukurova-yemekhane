@@ -56,8 +56,8 @@ export function formatDayMarkdown(day: DayMenu): string {
             "",
             ...allergens,
             "",
-            "Alerjen listesi malzeme adlarından otomatik çıkarılır ve yalnızca uyarı amaçlıdır;",
-            "listede görünmemesi yemeğin o alerjeni içermediği anlamına gelmez.",
+            "Alerjen listesi malzeme adlarından otomatik çıkarılır ve yalnızca uyarı amaçlıdır.",
+            "Listede görünmemesi yemeğin o alerjeni içermediği anlamına gelmez.",
         );
     }
 

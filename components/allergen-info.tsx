@@ -7,6 +7,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
+    ALLERGEN_DISCLAIMER,
     ALLERGEN_LABELS,
     CONFIDENCE_LABELS,
     DIET_CONFLICT_LABELS,
@@ -95,8 +96,8 @@ export function AllergenStrip({
         return (
             <div className={className}>
                 <Notice>
-                    Alerjen bilgisi şu an yüklenemedi. Bu,{" "}
-                    <strong>alerjen yok anlamına gelmez</strong>.
+                    Alerjen bilgisi yüklenemedi. Yemekte{" "}
+                    <strong>alerjen olabilir</strong>.
                 </Notice>
             </div>
         )
@@ -106,8 +107,7 @@ export function AllergenStrip({
         return (
             <div className={className}>
                 <Notice>
-                    Bu yemek için malzeme listesi yayımlanmamış, bu yüzden alerjen
-                    analizi yapılamıyor.
+                    Malzeme listesi yayımlanmadığı için alerjen analizi yapılamıyor.
                 </Notice>
             </div>
         )
@@ -122,9 +122,8 @@ export function AllergenStrip({
         <div className={cn("space-y-4", className)}>
             {conflict && (
                 <Notice>
-                    <strong className="text-foreground/80">{DIET_CONFLICT_LABELS[conflict]}.</strong> Beslenme
-                    tercihinizle uyuşmuyor. Reçetede görünmeyen hayvansal içerik
-                    (jelatin, bulyon vb.) ayrıca tespit edilemez.
+                    <strong className="text-foreground/80">{DIET_CONFLICT_LABELS[conflict]}</strong>, tercihinize uymuyor.
+                    Reçetede yazmayan jelatin, bulyon vb. tespit edilemez.
                 </Notice>
             )}
 
@@ -133,7 +132,7 @@ export function AllergenStrip({
                     <div className="mb-2 flex items-center gap-2">
                         <WarningGlyph />
                         <h4 className="text-xs font-medium text-foreground/80">
-                            Seçtiğiniz alerjenlerden bu yemekte var
+                            Bu yemekte seçtiğiniz alerjenler var
                         </h4>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -144,15 +143,15 @@ export function AllergenStrip({
                 </div>
             ) : (
                 <Notice>
-                    Yayımlanan reçetede seçtiğiniz alerjenler geçmiyor. Bu bir güvenlik
-                    güvencesi değildir, aşağıdaki notu okuyun.
+                    Seçtiğiniz alerjenler reçetede yok. Bu, güvenli olduğu anlamına
+                    gelmez, aşağıdaki notu okuyun.
                 </Notice>
             )}
 
             {wantsAllergens && others.length > 0 && (
                 <div className="rounded-lg border border-border bg-muted/30 p-3">
                     <h4 className="mb-2 text-xs font-medium text-muted-foreground">
-                        Yemekte tespit edilen diğer alerjenler
+                        Yemekteki diğer alerjenler
                     </h4>
                     <div className="flex flex-wrap gap-1.5">
                         {others.map((hit) => (
@@ -164,7 +163,7 @@ export function AllergenStrip({
 
             {unmapped.length > 0 && (
                 <Notice>
-                    Bu yemeğin bazı malzemeleri sınıflandırılamadı (
+                    Bazı malzemeler sınıflandırılamadı (
                     {unmapped.map((name) => toTitleCase(name)).join(", ")}). Alerjen
                     listesi <strong>eksik olabilir</strong>.
                 </Notice>
@@ -252,11 +251,7 @@ export function AllergenDisclaimer({ className }: { className?: string }) {
                 className
             )}
         >
-        Bu bilgi yemekhanenin yayımladığı reçeteden otomatik olarak
-        türetilmiştir, resmî bir gıda etiketi değildir.
-        Hazır ürünlerin içeriği ve mutfaktaki çapraz bulaşma bu listeye dâhil
-        değildir. Ciddi bir gıda alerjiniz varsa yemeği tüketmeden önce mutlaka
-        yemekhane yetkililerine danışın. Kaynak:{" "}
+        {ALLERGEN_DISCLAIMER} Kaynak:{" "}
             <a
                 href="https://yemekhane.cu.edu.tr"
                 target="_blank"

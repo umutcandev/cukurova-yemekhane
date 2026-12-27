@@ -97,7 +97,7 @@ export async function POST(request: NextRequest) {
 
         if (!mimeMatchesMagic) {
             return NextResponse.json(
-                { error: "Dosya içeriği ile dosya türü uyuşmuyor. Sadece gerçek resim dosyaları kabul edilir." },
+                { error: "Dosya içeriği türüyle uyuşmuyor. Geçerli bir resim dosyası yükleyin." },
                 { status: 400 }
             );
         }

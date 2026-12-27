@@ -18,7 +18,7 @@ export default function Error({
         <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
             <h2 className="text-xl font-medium">Bir hata oluştu</h2>
             <p className="text-sm text-muted-foreground">
-                Beklenmeyen bir sorun meydana geldi. Sayfayı yeniden yüklemeyi deneyin.
+                Sayfayı yeniden yüklemeyi deneyin.
             </p>
             <Button onClick={reset}>Tekrar dene</Button>
         </div>
